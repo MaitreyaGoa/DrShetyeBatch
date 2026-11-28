@@ -44,6 +44,7 @@
   .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .tools input,.tools select{padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font:500 13px Inter,sans-serif}
   .tools input{flex:1;min-width:160px}
+  #tt tbody tr{cursor:pointer}#tt tbody tr:hover td{background:#f3f6ff}
   .muted{color:var(--mut);font-size:12px}
   .gate{max-width:420px;margin:40px auto;text-align:center}
   .gate input{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:500 15px Inter,sans-serif;margin:10px 0}
@@ -93,7 +94,8 @@
   var CATS = [
     ["GSSC / Police Mocks", window.GSSC_TESTS], ["GPSC / JSO", window.GPSC_TESTS], ["Monthly Tests", window.MONTHLY_TESTS],
     ["Previous Year Papers", window.PYQ_TESTS], ["Part Tests", window.PART_TESTS], ["Topic Tests", window.TOPIC_TESTS],
-    ["Core Subject Tests", window.SPECIAL_TESTS], ["School Level", window.SCHOLARSHIP_TESTS], ["CAT Preparation", window.CAT_TESTS]
+    ["Core Subject Tests", window.SPECIAL_TESTS], ["School Level", window.SCHOLARSHIP_TESTS], ["CAT Preparation", window.CAT_TESTS],
+    ["Session Tests", window.SESSION_TESTS]
   ];
   var TESTS = [], seen = {};
   CATS.forEach(function (c) {
@@ -246,6 +248,11 @@
       '<div class="card"><h2>Tests <span class="tag">' + perList.length + ' live</span> <button class="btn" id="csvT" style="margin-left:auto">⬇ CSV</button></h2>' +
         '<div class="tools"><input id="tq" placeholder="Search test…"/><select id="tf"><option value="">All</option><option value="0">Never attempted</option><option value="1">Attempted</option></select></div>' +
         '<div class="scroll"><table id="tt"></table></div></div>' +
+      '<div class="card" id="drill"><h2>Test-wise results <span class="tag">who attempted · marks</span> <button class="btn" id="csvD" style="margin-left:auto">⬇ CSV</button></h2>' +
+        '<div class="tools"><select id="dsel" style="flex:1;min-width:240px"></select><input id="dq" placeholder="Search name…"/></div>' +
+        '<div id="dsum" class="muted" style="margin:0 0 8px"></div>' +
+        '<div class="scroll"><table id="dt"></table></div>' +
+        '<p class="muted">Tip: click any test in the Tests table above to open its results here.</p></div>' +
       '<div class="card"><h2>Students <span class="tag">' + stuList.length + '</span> <button class="btn" id="csvS" style="margin-left:auto">⬇ CSV</button></h2>' +
         '<div class="tools"><input id="sq" placeholder="Search student…"/></div>' +
         '<div class="scroll"><table id="st"></table></div>' +
@@ -260,6 +267,53 @@
       return (!q || p.title.toLowerCase().indexOf(q) >= 0) && (f === "" || (f === "0" ? p.n === 0 : p.n > 0));
     });
     $("tq").oninput = $("tf").onchange = function () { table.redraw("tt"); };
+    // ── test-wise drill-down ──
+    function secVal(r, keys) {
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (r[k] !== undefined && r[k] !== "") return r[k];
+        if (r.scores && r.scores[k] !== undefined && r.scores[k] !== "") return r.scores[k];
+      }
+      return "";
+    }
+    var SECS = [["Konkani", ["konkani", "Konkani"]], ["English", ["english", "English"]], ["Maths", ["maths", "Maths", "Numerical Ability"]], ["Reasoning", ["reasoning", "Reasoning"]]];
+    var byTest = {};
+    valid.forEach(function (r) { (byTest[r._test] = byTest[r._test] || []).push(r); });
+    var opts = perList.filter(function (p) { return p.n > 0; }).sort(function (x, y) { return y.last - x.last; });
+    $("dsel").innerHTML = opts.length ? opts.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.title) + " — " + p.n + " attempt" + (p.n === 1 ? "" : "s") + "</option>";
+    }).join("") : '<option value="">No attempts yet</option>';
+    var dRows = [], dCols = [];
+    function drawDrill() {
+      var id = $("dsel").value, t = byId[id] || { title: id, marks: 0 }, q = ($("dq").value || "").toLowerCase();
+      var list = (byTest[id] || []).slice().sort(function (x, y) { return (parseFloat(y.total) || 0) - (parseFloat(x.total) || 0) || (x._ts - y._ts); });
+      list.forEach(function (r, i) { r._rank = i + 1; r._tot = parseFloat(r.total) || 0; });
+      var used = SECS.filter(function (sc) { return list.some(function (r) { var v = secVal(r, sc[1]); return v !== "" && v !== 0 && v !== "0"; }); });
+      dRows = list.filter(function (r) { return !q || String(r.name).toLowerCase().indexOf(q) >= 0; });
+      dCols = [["#", "_rank", "num"], ["Student", function (r) { return String(r.name).trim(); }, "t", "name"],
+        ["Date & time", function (r) { return r._ts ? new Date(r._ts).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : String(r.timestamp || ""); }, "", "_ts"]]
+        .concat(used.map(function (sc) { return [sc[0], function (r) { return secVal(r, sc[1]); }, "num"]; }))
+        .concat([["Total", function (r) { return r._tot + (t.marks ? " / " + t.marks : ""); }, "num", "_tot"],
+                 ["%", function (r) { return Math.round(r._pct) + "%"; }, "num", "_pct"]]);
+      var uniq = {}; list.forEach(function (r) { uniq[r._n] = 1; });
+      var avg = list.length ? list.reduce(function (a, r) { return a + r._pct; }, 0) / list.length : 0;
+      $("dsum").innerHTML = list.length ? "<b>" + list.length + "</b> attempts · <b>" + Object.keys(uniq).length + "</b> students · average <b>" + Math.round(avg) + "%</b> · top <b>" + (parseFloat(list[0].total) || 0) + (t.marks ? " / " + t.marks : "") + "</b>" : "";
+      table("dt", dRows, dCols, "_tot", function () { return true; });
+    }
+    $("dsel").onchange = $("dq").oninput = drawDrill;
+    drawDrill();
+    $("csvD").onclick = function () {
+      var id = $("dsel").value, t = byId[id] || { title: id };
+      csv("results-" + id + ".csv", dCols.map(function (c) { return c[0]; }),
+        dRows.map(function (r) { return dCols.map(function (c) { var v = typeof c[1] === "function" ? c[1](r) : r[c[1]]; return String(v).replace(/<[^>]+>/g, ""); }); }));
+    };
+    document.getElementById("tt").addEventListener("click", function (e) {
+      var tr = e.target.closest("tbody tr"); if (!tr) return;
+      var title = (tr.cells[0] && tr.cells[0].textContent || "").trim();
+      var p = perList.filter(function (x) { return x.title === title && x.n > 0; })[0]; if (!p) return;
+      $("dsel").value = p.id; $("dq").value = ""; drawDrill();
+      document.getElementById("drill").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     table("st", stuList, [
       ["Student", "name", "t"], ["Attempts", "n", "num"], ["Different tests", "uniq", "num"],
       ["Avg %", function (s) { return Math.round(s.avg) + "%"; }, "num", "avg"], ["Best %", function (s) { return Math.round(s.best) + "%"; }, "num", "best"],

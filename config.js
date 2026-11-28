@@ -1645,6 +1645,17 @@ var SESSION_TESTS = [
     sections:    { "Maths": 5, "Reasoning": 5, "English": 5, "Konkani": 5 },
     questionsFile: "questions/session_28nov_pretest.js",
     live:        true
+  },
+  {
+    id:          "session_29nov_model",
+    title:       "28–29 Nov Session · CBT-I Model Paper (PYQ)",
+    description: "Task 2 · Full-length GSSC CBT-I pattern · 60 Q from official PYQs · Konkani 10 | English 20 | Numerical 15 | Reasoning 15",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 15, "Reasoning": 15 },
+    questionsFile: "questions/session_29nov_model.js",
+    live:        true
   }
 ];
 
