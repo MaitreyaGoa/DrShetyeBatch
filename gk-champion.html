@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Gyaan Champion – Crorepati GK Challenge · ExcelBicholim</title>
+<meta name="description" content="ExcelBicholim Gyaan Champion: a 15-question Crorepati-style GK game on India and Goa, with lifelines and a prize ladder up to ₹1 crore."/>
+<meta name="theme-color" content="#0B0626"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#F5C842;--gold2:#C8901A;--blue:#123A9C;--deep:#0B0626;--ok:#1DB954;--bad:#E23B3B;--sel:#F28C1B;--font:'Inter',system-ui,sans-serif;--display:'Plus Jakarta Sans','Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);color:#fff;background:var(--deep);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+/* stage */
+.stage{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 38%,#3B1683 0%,#1B0B4A 45%,#0B0626 80%)}
+.rays{position:absolute;left:50%;top:36%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(120,90,255,.10) 0deg 6deg,transparent 6deg 18deg);animation:spin 80s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.floor{position:absolute;left:50%;bottom:-30vh;width:160vw;height:60vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,120,255,.35),transparent 65%)}
+.spot{position:absolute;top:-10vh;width:30vw;height:90vh;background:linear-gradient(180deg,rgba(150,130,255,.18),transparent 80%);filter:blur(10px)}
+.spot.l{left:8vw;transform:rotate(14deg)}.spot.r{right:8vw;transform:rotate(-14deg)}
+/* layout */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1180px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.2px}
+.brand span{color:var(--gold)}
+.sp{flex:1}
+.tbtn{padding:8px 13px;border-radius:999px;border:1px solid rgba(245,200,66,.5);font-weight:700;font-size:12.5px;background:rgba(0,0,0,.25)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 30px;display:grid;grid-template-columns:1fr 270px;gap:18px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.ladder{display:none}.ladder.open{display:block;position:fixed;inset:60px 12px auto auto;width:250px;z-index:50;max-height:80vh;overflow:auto}}
+.ladbtn{display:none}@media(max-width:900px){.ladbtn{display:inline-flex}}
+/* emblem */
+.emb{width:min(190px,42vw);aspect-ratio:1;margin:6px auto 0;position:relative;display:grid;place-items:center}
+.emb .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#F5C842,#8A5A00,#FFE9A0,#C8901A,#F5C842);padding:5px;-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);animation:spin2 18s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.emb .core{width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A6BFF,#0D2C8C 60%,#081A55);box-shadow:0 0 40px rgba(90,140,255,.6),inset 0 0 0 3px rgba(245,200,66,.6);display:grid;place-items:center;text-align:center}
+.emb .core b{display:block;font-family:var(--display);font-size:clamp(26px,7vw,40px);color:var(--gold);letter-spacing:-1px;line-height:1}
+.emb .core small{display:block;font-size:10px;font-weight:800;letter-spacing:2px;margin-top:4px;color:#DCE6FF}
+.timer{position:absolute;inset:-14px;pointer-events:none}
+.timer circle{fill:none;stroke-width:6}
+/* lifelines */
+.lifes{display:flex;justify-content:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
+.life{width:66px;height:46px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 30%,#2453D6,#0B2470);display:grid;place-items:center;font-weight:800;font-size:12px;box-shadow:0 0 16px rgba(80,130,255,.45);position:relative}
+.life svg{width:24px;height:24px}
+.life.used{opacity:.35;filter:grayscale(1);pointer-events:none}
+.life.used:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:3px;background:var(--bad);transform:rotate(-20deg)}
+.life .lt{position:absolute;bottom:-17px;font-size:10px;font-weight:700;color:#C9D4FF;white-space:nowrap}
+/* question & options – lozenge */
+.lz{position:relative;filter:drop-shadow(0 0 8px rgba(80,130,255,.35))}
+.lz:before{content:"";position:absolute;left:-40px;right:-40px;top:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(245,200,66,.8),transparent);z-index:-1}
+.lzi{clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#F5C842,#9A6A0C);padding:2px}
+.lzc{clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);background:linear-gradient(180deg,#0E2C8A,#071B5C 55%,#04123F)}
+.qbox .lzc{padding:20px 7%;min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(16px,2.6vw,21px);line-height:1.4}
+.qhead{display:flex;justify-content:center;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.chip{padding:5px 14px;border-radius:999px;font-weight:800;font-size:12.5px;background:rgba(0,0,0,.35);border:1px solid rgba(245,200,66,.55);color:var(--gold)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:16px}
+@media(max-width:640px){.opts{grid-template-columns:1fr;gap:10px}}
+.opt{width:100%;text-align:left}
+.opt .lzc{padding:13px 8%;min-height:54px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;transition:background .2s}
+.opt .k{color:var(--gold);font-weight:800}
+.opt .k:before{content:"◆ ";font-size:10px;vertical-align:2px}
+.opt:hover:not([disabled]) .lzc{background:linear-gradient(180deg,#1A43B8,#0B2577)}
+.opt.sel .lzc{background:linear-gradient(180deg,#FFB347,#E07400)!important;color:#1A0B00}.opt.sel .k{color:#3A1A00}
+.opt.ok .lzc{background:linear-gradient(180deg,#3DDC75,#118A3A)!important;color:#fff}.opt.ok .k{color:#fff}
+.opt.ok{animation:flash .45s 3}
+.opt.bad .lzc{background:linear-gradient(180deg,#FF6B6B,#B01E1E)!important}
+.opt.gone{visibility:hidden}
+@keyframes flash{50%{filter:brightness(1.6) drop-shadow(0 0 16px #3DDC75)}}
+.bar{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:999px;font-weight:800;font-size:14.5px;background:linear-gradient(180deg,#F5C842,#C8901A);color:#1A0E00;box-shadow:0 8px 20px -8px rgba(245,200,66,.7);min-height:46px}
+.btn.ghost{background:rgba(0,0,0,.3);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.learn{margin:16px auto 0;max-width:760px;background:rgba(255,248,220,.96);color:#3A2A00;border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.55;display:none}
+.learn.on{display:block}
+.learn b{color:#7A4A00}
+/* ladder */
+.ladder{background:linear-gradient(180deg,rgba(8,20,70,.92),rgba(5,10,40,.92));border:2px solid rgba(245,200,66,.55);border-radius:18px;padding:12px;align-self:start;margin-top:10px}
+.ladder h4{text-align:center;font-family:var(--display);color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:6px}
+.rung{display:flex;justify-content:space-between;padding:5px 12px;border-radius:999px;font-weight:700;font-size:13.5px;color:#C9D4FF}
+.rung.safe{color:#fff}.rung.safe .amt{color:var(--gold)}
+.rung.done{color:#7E8AB8}
+.rung.cur{background:linear-gradient(90deg,#F5C842,#C8901A);color:#1A0E00}.rung.cur .amt{color:#1A0E00}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,3,20,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.panel{width:min(520px,100%);background:linear-gradient(180deg,#14287A,#0A1650);border:2px solid var(--gold);border-radius:22px;padding:24px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.panel h2{font-family:var(--display);color:var(--gold);font-size:1.5rem;margin-bottom:8px}
+.panel p{color:#DCE6FF;line-height:1.6;font-size:14.5px}
+.panel input{width:100%;margin:14px 0;padding:13px 16px;border-radius:14px;border:2px solid rgba(245,200,66,.6);background:rgba(0,0,0,.35);color:#fff;font:700 16px var(--font);text-align:center}
+.panel ul{text-align:left;margin:12px 0 4px 18px;color:#DCE6FF;font-size:13.5px;line-height:1.7}
+.poll{display:flex;align-items:flex-end;justify-content:center;gap:16px;height:170px;margin:16px 0 6px}
+.poll div{width:46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-weight:800}
+.poll i{display:block;width:100%;background:linear-gradient(180deg,#F5C842,#C8901A);border-radius:6px 6px 0 0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);height:0}
+.poll span{font-size:12px;margin-bottom:4px}
+.cheque{margin-top:6px;background:linear-gradient(135deg,#FFF7DA,#F5E3A6);color:#2A1C00;border-radius:16px;padding:18px;text-align:left;border:2px dashed #B8860B}
+.cheque .amt{font-family:var(--display);font-size:2rem;font-weight:800;color:#0B2470}
+.cheque small{display:block;color:#6B5418;font-weight:700;font-size:11.5px;letter-spacing:1px}
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-140px);background:linear-gradient(90deg,#F5C842,#C8901A);color:#1A0E00;padding:10px 20px;border-radius:999px;font-weight:800;z-index:70;transition:transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+footer{text-align:center;color:#8F9BC8;font-size:12px;padding:0 0 26px}
+@media (prefers-reduced-motion:reduce){.rays,.emb .ring{animation:none}.opt.ok{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><div class="rays"></div><div class="spot l"></div><div class="spot r"></div><div class="floor"></div></div>
+
+<div class="top">
+  <a href="session-28-29nov.html" class="brand">Gyaan <span>Champion</span></a>
+  <span class="sp"></span>
+  <button class="tbtn ladbtn" id="ladBtn">🏆 Ladder</button>
+  <button class="tbtn" id="sndBtn" aria-pressed="true">🔊 Sound</button>
+</div>
+
+<div class="wrap">
+  <main>
+    <div class="emb">
+      <svg class="timer" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" stroke="rgba(255,255,255,.08)"/><circle id="tArc" cx="50" cy="50" r="47" stroke="#F5C842" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="295.3" stroke-dashoffset="0"/></svg>
+      <div class="ring"></div>
+      <div class="core"><div><b id="embMain">EB</b><small id="embSub">GYAAN CHAMPION</small></div></div>
+    </div>
+
+    <div class="lifes">
+      <button class="life" id="l50" aria-label="Lifeline: 50-50">50:50<span class="lt">Fifty-Fifty</span></button>
+      <button class="life" id="lAud" aria-label="Lifeline: audience poll"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M10 20c0-3 3-5 6-5s6 2 6 5"/></svg><span class="lt">Audience Poll</span></button>
+      <button class="life" id="lPh" aria-label="Lifeline: phone a friend"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="lt">Phone a Friend</span></button>
+      <button class="life" id="lFl" aria-label="Lifeline: flip the question"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg><span class="lt">Flip Question</span></button>
+    </div>
+
+    <div class="qhead"><span class="chip" id="qNo">Question 1</span><span class="chip" id="qFor">for ₹1,000</span></div>
+    <div class="lz qbox"><div class="lzi"><div class="lzc" id="qText">Ready to take the hot seat?</div></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="learn" id="learn"></div>
+    <div class="bar">
+      <button class="btn" id="lockBtn" disabled>🔒 Lock answer</button>
+      <button class="btn" id="nextBtn" style="display:none">Next question →</button>
+      <button class="btn ghost" id="quitBtn">Quit & take winnings</button>
+    </div>
+  </main>
+
+  <aside class="ladder" id="ladder"><h4>PRIZE LADDER</h4><div id="rungs"></div></aside>
+</div>
+<footer>ExcelBicholim · Dr. Shetye Academic Programme · <a href="session-28-29nov.html"><b>← 28–29 Nov Session</b></a></footer>
+
+<!-- overlays -->
+<div class="ov on" id="ovStart"><div class="panel">
+  <h2>Gyaan Champion</h2>
+  <p>15 questions on <b>India &amp; Goa GK</b>. Each right answer takes you one step up the ladder to <b style="color:#F5C842">₹1 Crore</b>!</p>
+  <ul>
+    <li><b>₹10,000</b> and <b>₹3,20,000</b> are safe levels. Once you cross them, you keep that money.</li>
+    <li>Q1–5: 45 seconds · Q6–10: 60 seconds · Q11–15: no clock.</li>
+    <li>4 lifelines, each usable once: 50:50, Audience Poll, Phone a Friend and Flip Question.</li>
+    <li>Not sure? Quit and take home what you've won.</li>
+  </ul>
+  <input id="pname" maxlength="30" placeholder="Enter your name" aria-label="Your name"/>
+  <button class="btn" id="startBtn" style="width:100%">Take the hot seat 🎬</button>
+</div></div>
+
+<div class="ov" id="ovMsg"><div class="panel" id="msgPanel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+var PR=[1000,2000,3000,5000,10000,20000,40000,80000,160000,320000,640000,1250000,2500000,5000000,10000000];
+var SAFE={4:1,9:1};
+function inr(n){if(n>=10000000)return"₹"+(n/10000000)+" Crore";return"₹"+n.toLocaleString("en-IN");}
+
+// [question, options, correct index, learning note] — 3 per level, one is picked at random
+var BANK=[
+ [["What is the national animal of India?",["Lion","Tiger","Elephant","Peacock"],1,"The <b>Bengal tiger</b> is India's national animal; the peacock is the national bird."],
+  ["Which city is the capital of Goa?",["Margao","Vasco da Gama","Panaji","Mapusa"],2,"<b>Panaji</b> (Panjim) is Goa's capital, on the banks of the Mandovi."],
+  ["Which festival is known as the Festival of Lights?",["Holi","Diwali","Onam","Pongal"],1,"<b>Diwali</b> (Deepavali) means a row of lamps."]],
+ [["Who wrote India's national anthem 'Jana Gana Mana'?",["Bankim Chandra Chattopadhyay","Sarojini Naidu","Rabindranath Tagore","Mahatma Gandhi"],2,"<b>Rabindranath Tagore</b> wrote it. Bankim Chandra wrote the national song 'Vande Mataram'."],
+  ["What is the state animal of Goa?",["Gaur (Indian bison)","Tiger","Elephant","Spotted deer"],0,"Goa's state animal is the <b>Gaur</b>. State bird: Flame-throated (Ruby-throated) Bulbul."],
+  ["How many spokes does the Ashoka Chakra on the national flag have?",["12","20","24","32"],2,"The Ashoka Chakra has <b>24 spokes</b>."]],
+ [["In which year did Goa become a full-fledged state of India?",["1961","1963","1975","1987"],3,"Goa became India's 25th state on <b>30 May 1987</b>, now celebrated as Goa Statehood Day."],
+  ["Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Mercury"],1,"<b>Mars</b> looks red because of iron oxide (rust) on its surface."],
+  ["Who is known as the chief architect of the Indian Constitution?",["Jawaharlal Nehru","Dr. B. R. Ambedkar","Sardar Patel","Dr. Rajendra Prasad"],1,"<b>Dr. B. R. Ambedkar</b> chaired the Drafting Committee."]],
+ [["On which date is Goa Liberation Day celebrated?",["15 August","18 June","19 December","30 May"],2,"Goa was liberated on <b>19 December 1961</b>. 18 June is Goa Revolution Day and 30 May is Statehood Day."],
+  ["Who was the first Prime Minister of India?",["Lal Bahadur Shastri","Jawaharlal Nehru","Sardar Patel","Indira Gandhi"],1,"<b>Jawaharlal Nehru</b> served from 1947 to 1964."],
+  ["Which is the largest state of India by area?",["Madhya Pradesh","Maharashtra","Uttar Pradesh","Rajasthan"],3,"<b>Rajasthan</b> is the largest by area; Goa is the smallest state."]],
+ [["Dudhsagar Falls is on which river?",["Zuari","Mandovi","Chapora","Terekhol"],1,"Dudhsagar Falls is on the <b>Mandovi</b> river, on the Goa–Karnataka border."],
+  ["Who is popularly called the 'Missile Man of India'?",["Homi Bhabha","Vikram Sarabhai","Dr. A. P. J. Abdul Kalam","C. V. Raman"],2,"<b>Dr. A. P. J. Abdul Kalam</b> led India's missile programme and later became President."],
+  ["Kathakali is a classical dance form of which state?",["Kerala","Andhra Pradesh","Odisha","Manipur"],0,"<b>Kathakali</b> is from Kerala. Kuchipudi is from Andhra Pradesh and Odissi from Odisha."]],
+ [["In which year was Konkani added to the Eighth Schedule of the Constitution?",["1987","1961","1992","2003"],2,"The <b>71st Amendment (1992)</b> added Konkani, Manipuri and Nepali."],
+  ["Which Article of the Constitution abolishes untouchability?",["Article 14","Article 17","Article 21","Article 32"],1,"<b>Article 17</b> abolishes untouchability. Article 21 is the right to life and Article 32 is constitutional remedies."],
+  ["What was the name of India's first satellite?",["Rohini","Bhaskara","Aryabhata","INSAT-1A"],2,"<b>Aryabhata</b> was launched in 1975 with Soviet help."]],
+ [["Under the Goa Official Language Act, 1987, which is Goa's official language?",["Marathi","Konkani","Portuguese","English"],1,"<b>Konkani</b> is the official language; Marathi may also be used for official purposes."],
+  ["Who gave the slogan 'Jai Jawan, Jai Kisan'?",["Lal Bahadur Shastri","Subhas Chandra Bose","Bhagat Singh","Indira Gandhi"],0,"<b>Lal Bahadur Shastri</b> gave it during the 1965 war."],
+  ["Who founded the Indian National Congress in 1885?",["Dadabhai Naoroji","A. O. Hume","Bal Gangadhar Tilak","W. C. Bonnerjee"],1,"<b>A. O. Hume</b> founded it; W. C. Bonnerjee presided over its first session."]],
+ [["Goa Revolution Day (18 June 1946) is linked to which leader's call for civil liberties in Margao?",["Dr. Ram Manohar Lohia","T. B. Cunha","Mahatma Gandhi","Jawaharlal Nehru"],0,"<b>Dr. Ram Manohar Lohia</b> defied the Portuguese ban on public meetings in Margao on 18 June 1946."],
+  ["What is India's highest civilian award?",["Padma Vibhushan","Param Vir Chakra","Bharat Ratna","Padma Shri"],2,"<b>Bharat Ratna</b>. The Param Vir Chakra is the highest wartime gallantry award."],
+  ["Which Mughal emperor built the Red Fort in Delhi?",["Akbar","Shah Jahan","Aurangzeb","Humayun"],1,"<b>Shah Jahan</b> built it; he also built the Taj Mahal."]],
+ [["The Basilica of Bom Jesus in Old Goa holds the mortal remains of:",["St. Francis Xavier","St. Thomas","Fr. Agnelo","St. Joseph Vaz"],0,"The relics of <b>St. Francis Xavier</b> lie in the Basilica, a UNESCO World Heritage site."],
+  ["In which year was the Quit India Movement launched?",["1930","1942","1920","1947"],1,"It was launched on <b>8 August 1942</b>, with the slogan 'Do or Die'."],
+  ["Which is the longest river flowing in India?",["Godavari","Yamuna","Ganga","Brahmaputra"],2,"The <b>Ganga</b> (about 2,525 km); the Godavari is the longest in peninsular India."]],
+ [["Who was the first Chief Minister of Goa (Goa, Daman & Diu)?",["Pratapsingh Rane","Shashikala Kakodkar","Manohar Parrikar","Dayanand Bandodkar"],3,"<b>Dayanand Bandodkar</b> of the MGP became the first CM in 1963."],
+  ["Fundamental Duties were added to the Constitution by which Amendment?",["42nd","44th","24th","73rd"],0,"The <b>42nd Amendment (1976)</b> added 10 duties (now 11) in Article 51A."],
+  ["Who was the first President of India?",["Dr. S. Radhakrishnan","Dr. Rajendra Prasad","Zakir Husain","V. V. Giri"],1,"<b>Dr. Rajendra Prasad</b> served from 1950 to 1962."]],
+ [["Goa's historic Opinion Poll was held on:",["19 December 1961","16 January 1967","30 May 1987","22 August 1975"],1,"On <b>16 January 1967</b>, Goans voted against merger with Maharashtra. It is celebrated as Asmitai Dis."],
+  ["Who was the first woman Chief Minister of Goa?",["Shashikala Kakodkar","Sushila Sawant","Fatima Lobo","Sulochana Katkar"],0,"<b>Shashikala Kakodkar</b>, Bandodkar's daughter, became CM in 1973."],
+  ["The Battle of Plassey was fought in:",["1757","1764","1857","1707"],0,"<b>1757</b>: Robert Clive defeated Siraj-ud-Daulah. The Battle of Buxar was in 1764."]],
+ [["What was the code name of the Indian military operation that liberated Goa?",["Operation Polo","Operation Vijay","Operation Meghdoot","Operation Blue Star"],1,"<b>Operation Vijay</b> (December 1961). Operation Polo integrated Hyderabad in 1948."],
+  ["Who captured Goa for the Portuguese in 1510?",["Vasco da Gama","Francisco de Almeida","Afonso de Albuquerque","Pedro Álvares Cabral"],2,"<b>Afonso de Albuquerque</b> took Goa from the Bijapur Sultanate in 1510."],
+  ["Which Schedule of the Constitution lists the official languages of India?",["Seventh","Eighth","Ninth","Tenth"],1,"The <b>Eighth Schedule</b> lists 22 languages. The Tenth Schedule covers anti-defection."]],
+ [["Which is the highest peak in Goa?",["Sonsogor","Vagheri","Morlem","Catigao"],0,"<b>Sonsogor</b> (about 1,166 m) in Sattari taluka is Goa's highest peak."],
+  ["Who was the first Governor-General of independent India?",["C. Rajagopalachari","Lord Mountbatten","Lord Wavell","Lord Linlithgow"],1,"<b>Lord Mountbatten</b>. C. Rajagopalachari was the first (and last) Indian Governor-General."],
+  ["Who presided over the first session of the Indian National Congress (1885)?",["A. O. Hume","Dadabhai Naoroji","W. C. Bonnerjee","Surendranath Banerjee"],2,"<b>W. C. Bonnerjee</b> presided over the Bombay session of 1885."]],
+ [["Goa, Daman & Diu was made a Union Territory by which Constitutional Amendment (1962)?",["7th","10th","12th","14th"],2,"The <b>12th Amendment (1962)</b> included Goa, Daman & Diu in the First Schedule."],
+  ["Who was the first Konkani writer to receive the Jnanpith Award?",["Damodar Mauzo","Ravindra Kelekar","Bakibab Borkar","Manohar Rai Sardesai"],1,"<b>Ravindra Kelekar</b> (2006). Damodar Mauzo became the second, in 2022."],
+  ["On which date did the Constituent Assembly adopt the Constitution of India?",["26 January 1950","15 August 1947","26 November 1949","9 December 1946"],2,"It was adopted on <b>26 November 1949</b> (Constitution Day) and came into force on 26 January 1950."]],
+ [["Who is called the 'Father of Goan Nationalism'?",["T. B. Cunha","Dr. Ram Manohar Lohia","Luis de Menezes Bragança","Dayanand Bandodkar"],0,"<b>Tristão de Bragança Cunha (T. B. Cunha)</b> formed the Goa Congress Committee in 1928."],
+  ["'Shenoi Goembab', the father of modern Konkani literature, was the pen name of:",["Ravindra Kelekar","Waman Raghunath Varde Valaulikar","Bakibab Borkar","Madhav Manjunath Shanbhag"],1,"<b>Waman Raghunath Varde Valaulikar</b>. His birth anniversary (23 June) is observed as World Konkani Day."],
+  ["Gopakapattana, the Kadamba-era capital and port of Goa, is near present-day:",["Chandor","Old Goa","Goa Velha","Ponda"],2,"<b>Goa Velha</b>, on the Zuari. Chandor (Chandrapur) was the earlier Kadamba capital."]]
+];
+
+// ── sound (Web Audio, generated tones) ──
+var AC=null,snd=true;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function tone(f,d,t,type,v){var a=ac();if(!a||!snd)return;var o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v||.15,a.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05);}
+var S={q:function(){[392,523,659].forEach(function(f,i){tone(f,.35,i*.12,"triangle",.12);});},
+  lock:function(){tone(220,.6,0,"sawtooth",.06);tone(330,.6,0,"sine",.1);},
+  ok:function(){[523,659,784,1046].forEach(function(f,i){tone(f,.4,i*.1,"triangle",.16);});},
+  bad:function(){tone(180,.7,0,"sawtooth",.12);tone(140,.8,.15,"sawtooth",.1);},
+  tick:function(){tone(1000,.05,0,"square",.04);},
+  win:function(){[523,659,784,1046,784,1046,1318].forEach(function(f,i){tone(f,.5,i*.14,"triangle",.16);});}};
+$("sndBtn").onclick=function(){snd=!snd;this.textContent=snd?"🔊 Sound":"🔇 Sound";this.setAttribute("aria-pressed",snd);};
+$("ladBtn").onclick=function(){$("ladder").classList.toggle("open");};
+
+var G,timer=null;
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on");},2000);}
+function rungs(){var h="";for(var i=PR.length-1;i>=0;i--)h+='<div class="rung'+(SAFE[i]?" safe":"")+(i<G.lv?" done":"")+(i===G.lv?" cur":"")+'"><span>'+(i+1)+'</span><span class="amt">'+inr(PR[i])+"</span></div>";$("rungs").innerHTML=h;}
+function safeWin(){var w=0;for(var i=0;i<G.lv;i++)if(SAFE[i])w=PR[i];return w;}
+function curWin(){return G.lv>0?PR[G.lv-1]:0;}
+
+function start(){G={lv:0,name:($("pname").value||"").trim()||"Champion",used:{},sel:-1,locked:false,qs:BANK.map(function(set){var o=[0,1,2];for(var i=2;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t;}return o;}),slot:BANK.map(function(){return 0;}),cache:{}};
+  ["l50","lAud","lPh","lFl"].forEach(function(id){$(id).classList.remove("used");});$("ovStart").classList.remove("on");ask();}
+function Q(){var key=G.lv+"-"+G.slot[G.lv];if(G.cache[key])return G.cache[key];var src=BANK[G.lv][G.qs[G.lv][G.slot[G.lv]]],ord=[0,1,2,3];
+  for(var i=3;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t;}
+  return G.cache[key]=[src[0],ord.map(function(k){return src[1][k];}),ord.indexOf(src[2]),src[3]];}
+function ask(){var q=Q();G.sel=-1;G.locked=false;rungs();$("qNo").textContent="Question "+(G.lv+1)+" / 15";$("qFor").textContent="for "+inr(PR[G.lv])+(SAFE[G.lv]?" · SAFE LEVEL":"");
+  $("embMain").textContent=G.lv<5?"45":G.lv<10?"60":"∞";$("embSub").textContent=G.lv<10?"SECONDS":"NO TIME LIMIT";
+  $("qText").textContent=q[0];$("opts").innerHTML=q[1].map(function(o,i){return'<button class="opt lz" data-i="'+i+'"><div class="lzi"><div class="lzc"><span class="k">'+"ABCD"[i]+':</span> '+esc(o)+"</div></div></button>";}).join("");
+  $("learn").classList.remove("on");$("lockBtn").style.display="";$("lockBtn").disabled=true;$("nextBtn").style.display="none";$("quitBtn").disabled=false;
+  S.q();startTimer(G.lv<5?45:G.lv<10?60:0);}
+function startTimer(sec){clearInterval(timer);var arc=$("tArc");if(!sec){arc.style.strokeDashoffset=0;arc.style.stroke="#F5C842";return;}
+  var left=sec;arc.style.transition="none";arc.style.strokeDashoffset=0;arc.style.stroke="#F5C842";
+  timer=setInterval(function(){left--;$("embMain").textContent=left;arc.style.transition="stroke-dashoffset 1s linear";arc.style.strokeDashoffset=295.3*(1-left/sec);if(left<=10){arc.style.stroke="#E23B3B";S.tick();}
+    if(left<=0){clearInterval(timer);timeUp();}},1000);}
+function stopTimer(){clearInterval(timer);}
+$("opts").onclick=function(e){var b=e.target.closest(".opt");if(!b||G.locked||b.classList.contains("gone"))return;G.sel=+b.getAttribute("data-i");
+  Array.prototype.forEach.call(this.children,function(x){x.classList.remove("sel");});b.classList.add("sel");$("lockBtn").disabled=false;};
+$("lockBtn").onclick=function(){if(G.sel<0||G.locked)return;G.locked=true;stopTimer();this.disabled=true;$("quitBtn").disabled=true;S.lock();
+  var q=Q(),o=$("opts").children;setTimeout(function(){
+    o[q[2]].classList.remove("sel");o[q[2]].classList.add("ok");
+    $("learn").innerHTML="📘 "+q[3];$("learn").classList.add("on");
+    if(G.sel===q[2]){S.ok();G.lv++;rungs();if(G.lv===15){setTimeout(function(){end("win");},1500);return;}
+      if(SAFE[G.lv-1])toast("🛡️ "+inr(PR[G.lv-1])+" is now safe!");else toast("✅ You've won "+inr(PR[G.lv-1])+"!");
+      $("lockBtn").style.display="none";$("nextBtn").style.display="";}
+    else{o[G.sel].classList.remove("sel");o[G.sel].classList.add("bad");S.bad();setTimeout(function(){end("wrong");},2600);}
+  },1800);};
+$("nextBtn").onclick=ask;
+$("quitBtn").onclick=function(){if(G.locked)return;stopTimer();
+  msg('<h2>Quit the game?</h2><p>If you quit now you take home <b style="color:#F5C842">'+inr(curWin())+'</b>.</p><div class="bar"><button class="btn" id="qy">Yes, quit</button><button class="btn ghost" id="qn">Keep playing</button></div>');
+  $("qy").onclick=function(){end("quit");};$("qn").onclick=function(){closeMsg();if(G.lv<10)startTimer(Math.max(5,+$("embMain").textContent||10));};};
+function timeUp(){G.locked=true;var q=Q(),o=$("opts").children;o[q[2]].classList.add("ok");$("learn").innerHTML="⏰ Time's up! "+q[3];$("learn").classList.add("on");S.bad();setTimeout(function(){end("time");},2600);}
+
+// ── lifelines ──
+function use(id){if(G.locked||G.used[id])return false;G.used[id]=1;$(id).classList.add("used");return true;}
+function alive(){var q=Q(),r=[];Array.prototype.forEach.call($("opts").children,function(b,i){if(!b.classList.contains("gone"))r.push(i);});return r;}
+$("l50").onclick=function(){if(!use("l50"))return;var q=Q(),wrong=[0,1,2,3].filter(function(i){return i!==q[2];});wrong.splice(Math.floor(Math.random()*3),1);
+  wrong.forEach(function(i){var b=$("opts").children[i];b.classList.add("gone");if(G.sel===i){G.sel=-1;b.classList.remove("sel");$("lockBtn").disabled=true;}});toast("50:50 · two wrong answers removed");};
+$("lAud").onclick=function(){if(!use("lAud"))return;var q=Q(),al=alive(),base=G.lv<5?72:G.lv<10?52:36,v={},left=100;
+  var c=base+Math.floor(Math.random()*12);v[q[2]]=c;left-=c;var others=al.filter(function(i){return i!==q[2];});
+  others.forEach(function(i,k){var x=k===others.length-1?left:Math.floor(Math.random()*left*.7);v[i]=x;left-=x;});
+  if(G.lv>=10&&Math.random()<.3&&others.length){var t=others[0],s=v[t];v[t]=v[q[2]];v[q[2]]=s;}
+  msg('<h2>Audience Poll</h2><p>The audience has voted:</p><div class="poll">'+[0,1,2,3].map(function(i){return'<div><span>'+(al.indexOf(i)>=0?(v[i]||0)+"%":"–")+'</span><i data-h="'+(v[i]||0)+'"></i>'+"ABCD"[i]+"</div>";}).join("")+'</div><button class="btn" id="okB">Back to the game</button>');
+  setTimeout(function(){Array.prototype.forEach.call(document.querySelectorAll(".poll i"),function(i){i.style.height=i.getAttribute("data-h")+"%";});},60);pauseMsg();};
+$("lPh").onclick=function(){if(!use("lPh"))return;var q=Q(),al=alive(),acc=G.lv<5?.95:G.lv<10?.85:.65,right=Math.random()<acc,
+  pick=right?q[2]:al.filter(function(i){return i!==q[2];})[0],conf=right?(G.lv<10?85+Math.floor(Math.random()*12):55+Math.floor(Math.random()*20)):40+Math.floor(Math.random()*20);
+  var friends=["Rohan from Bicholim","Sneha from Sanquelim","Pooja from Mapusa","Akash from Mayem"],fr=friends[Math.floor(Math.random()*friends.length)];
+  msg('<h2>📞 Phone a Friend</h2><p>Calling <b>'+fr+'</b>…</p><p id="frSay" style="margin-top:12px;font-size:16px;color:#fff;min-height:48px">Ring… ring…</p><button class="btn" id="okB">Back to the game</button>');
+  setTimeout(function(){var s=$("frSay");if(s)s.innerHTML="\"Hmm… I think it's <b style='color:#F5C842'>"+"ABCD"[pick]+": "+esc(q[1][pick])+"</b>. I'm about <b>"+conf+"%</b> sure.\"";},1600);pauseMsg();};
+$("lFl").onclick=function(){if(G.locked||G.used.lFl)return;use("lFl");G.slot[G.lv]=1;toast("🔄 New question!");ask();};
+var paused=0;
+function pauseMsg(){stopTimer();paused=+$("embMain").textContent||0;$("okB").onclick=function(){closeMsg();if(G.lv<10&&paused>0)startTimer(paused);};}
+function msg(h){$("msgPanel").innerHTML=h;$("ovMsg").classList.add("on");}
+function closeMsg(){$("ovMsg").classList.remove("on");}
+
+function end(why){stopTimer();var amt=why==="quit"?curWin():why==="win"?PR[14]:safeWin();
+  if(why==="win")S.win();
+  var head=why==="win"?"🏆 CROREPATI CHAMPION!":why==="quit"?"Smart move!":why==="time"?"Time's up!":"Wrong answer!";
+  var line=why==="win"?"You answered all 15 questions correctly. Incredible!":why==="quit"?"You walked away safely after "+G.lv+" correct answers.":"You answered "+G.lv+" question"+(G.lv===1?"":"s")+" correctly"+(amt?" and fall back to your safe level.":".");
+  var d=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  msg('<h2>'+head+'</h2><p>'+line+'</p><div class="cheque"><small>EXCELBICHOLIM GYAAN BANK · '+esc(d)+'</small><div style="margin:8px 0 2px;font-weight:700">Pay: '+esc(G.name)+'</div><div class="amt">'+(amt?inr(amt):"₹0")+'</div><small>'+G.lv+' / 15 correct · 28–29 Nov Session</small></div>'+
+    '<p style="font-size:12.5px;margin-top:10px;opacity:.75">Screenshot your cheque and share it in the class group!</p><div class="bar"><button class="btn" id="again">Play again 🔁</button><a class="btn ghost" href="session-28-29nov.html">Session page</a></div>');
+  $("again").onclick=function(){closeMsg();$("ovStart").classList.add("on");$("pname").value=G.name==="Champion"?"":G.name;};}
+
+$("startBtn").onclick=function(){ac();start();};
+$("pname").addEventListener("keydown",function(e){if(e.key==="Enter")$("startBtn").click();});
+G={lv:0};rungs();
+})();
+</script>
+</body>
+</html>
