@@ -28,6 +28,7 @@
 
   var A = window.ExcelAuth = {
     user: null, profile: null,
+    guest: false,      // student chose "continue without sign-in" (needs test password)
     ready: false,      // first auth check finished
     ok: false,         // Firebase loaded and working
     _cbs: []
@@ -60,12 +61,16 @@
     return A.user ? (A.user.displayName || (A.user.email || "").split("@")[0]) : "";
   };
 
-  // Tests may start when: switch is off, Firebase failed (fail-open), or signed in.
+  // Tests may start when: signed in with Google (no password needed), or as a guest
+  // (name + test password). Guests and Firebase failures fall back to the password.
   A.canStart = function () {
     if (window.REQUIRE_GOOGLE_LOGIN === false) return true;
     if (!A.ok) return true;
-    return !!A.user;
+    return !!A.user || A.guest;
   };
+  // Password rule: signed in with Google = no password. Everyone else = password.
+  A.needsPassword = function () { return !A.user; };
+  A.setGuest = function (on) { A.guest = !!on; emit(); };
 
   // ── init ───────────────────────────────────────────────
   function init() {
@@ -217,7 +222,7 @@
     A.onChange(function (u) {
       if (!A.ok) { el.innerHTML = ""; return; }
       if (u) {
-        el.innerHTML = '<a class="xa-hdr xa-acc" href="account.html" title="My Account">' + avatar(u, A.name()) + "<span>My Account</span></a>";
+        el.innerHTML = '<a class="xa-hdr xa-acc" href="progress.html" title="My Account">' + avatar(u, A.name()) + "<span>My Account</span></a>";
       } else {
         el.innerHTML = '<button type="button" class="xa-hdr xa-in-btn">' + G_ICON + "<span>Sign in</span></button>";
         el.firstChild.onclick = function () { if (A.inAppBrowser()) { alert("Please open this site in Chrome to sign in."); return; } A.signIn().catch(function () {}); };
@@ -244,6 +249,7 @@
         box.style.display = "none";
         if (opts.nameInput) opts.nameInput.readOnly = false;
         setHidden(false);
+        if (opts.onMode) { try { opts.onMode(); } catch (e) { console.error(e); } }
         return;
       }
       box.style.display = "";
@@ -252,24 +258,38 @@
         box.className = "xa-gate";
         box.innerHTML = '<div class="xa-who">' + avatar(u, nm) +
           '<div class="xa-meta"><div>Signed in as <b>' + esc(nm) + '</b></div><div class="xa-mail">' + esc(u.email || "") + "</div></div></div>" +
-          '<div style="margin-top:6px;font-size:12px;color:#166534">Your result will be saved to <a href="account.html" style="color:#166534;font-weight:700">My Account</a>. ' +
+          '<div style="margin-top:6px;font-size:12px;color:#166534">Your result will be saved to <a href="progress.html" style="color:#166534;font-weight:700">My Progress</a>. ' +
           '<button type="button" class="xa-link" id="xaSwitch">Switch account</button></div>';
         document.getElementById("xaSwitch").onclick = function () { A.signOut(); };
         if (opts.nameInput) { opts.nameInput.value = nm; opts.nameInput.readOnly = true; opts.nameInput.title = "Change your name from My Account"; }
         setHidden(false);
+      } else if (A.guest) {
+        box.className = "xa-gate xa-out";
+        box.innerHTML = "<p><b>Guest mode.</b> Enter your name and the test password. Guest scores are not saved to an account.</p>";
+        var back = document.createElement("button"); back.type = "button"; back.className = "xa-link";
+        back.textContent = "Sign in with Google instead (no password)";
+        back.onclick = function () { A.setGuest(false); };
+        box.appendChild(back);
+        if (opts.nameInput) opts.nameInput.readOnly = false;
+        setHidden(false);
       } else {
         box.className = "xa-gate xa-out";
-        box.innerHTML = "<p><b>Sign in with Google to take this test.</b><br>Your scores and progress will be saved to your own account.</p>";
-        box.appendChild(A.googleButton("Sign in with Google"));
+        box.innerHTML = "<p><b>Sign in with Google — no password needed.</b><br>Your scores and progress are saved to My Account.</p>";
+        box.appendChild(A.googleButton("Continue with Google"));
         if (A.inAppBrowser()) {
           var w = document.createElement("div"); w.className = "xa-err";
           w.textContent = "You are inside the Instagram/Facebook app. Tap ⋮ → \"Open in Chrome\" first, then sign in.";
           box.appendChild(w);
         }
         if (A.lastError) { var er = document.createElement("div"); er.className = "xa-err"; er.textContent = A.lastError; box.appendChild(er); }
+        var g = document.createElement("button"); g.type = "button"; g.className = "xa-link";
+        g.textContent = "Continue without sign-in (needs test password)";
+        g.onclick = function () { A.setGuest(true); };
+        box.appendChild(g);
         if (opts.nameInput) { opts.nameInput.value = ""; }
         setHidden(true);
       }
+      if (opts.onMode) { try { opts.onMode(); } catch (e) { console.error(e); } }
     });
   };
 

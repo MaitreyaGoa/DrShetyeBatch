@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Mock Tests – ExcelBicholim · Dr Shetye Academic Programme</title>
+  <meta name="description" content="All ExcelBicholim mock tests by exam — GSSC CBT-II, CBT-I LDC, GPSC JSO, CAT, previous year papers and monthly tests."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#0b1f66"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Excel Bicholim"/>
+  <script src="/pwa.js" defer></script>
+</head>
+<body data-page="tests">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page">
+<div class="page-head">
+  <span class="eyebrow">1 · Mock Tests</span>
+  <h1 class="section-title">Every mock, by exam</h1>
+  <p class="section-sub">Pick your exam on the left. Sign in with Google to see which tests you have attempted — no password needed.</p>
+</div>
+<div class="layout">
+  <aside class="rail glass" aria-label="Exams">
+    <label class="rail-search"><span aria-hidden="true">🔍</span><input id="testSearch" type="search" placeholder="Search all tests" aria-label="Search all tests"/></label>
+    <div class="rlist" id="railList"></div>
+    <div class="rnote" style="margin:10px 8px 6px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(27,42,107,.25);font-size:11.5px;color:var(--muted);line-height:1.45">New recruitments are added at the top of their group. Older ones stay below, still open.</div>
+  </aside>
+  <div class="main-col" id="mainCol"><div class="empty-box">Loading tests…</div></div>
+</div>
+</main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="tests-page.js"></script>
+</body>
+</html>

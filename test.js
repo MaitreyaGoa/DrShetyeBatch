@@ -53,7 +53,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ExcelAuth.gate({
       mount: document.getElementById("loginForm"),
       nameInput: document.getElementById("studentName"),
-      hide: [document.getElementById("loginForm")]
+      hide: [document.getElementById("loginForm")],
+      onMode: applyPasswordMode
     });
   }
 
@@ -66,6 +67,8 @@ document.addEventListener("DOMContentLoaded", function () {
 // requirePassword: true  to that test's entry in config.js.
 function passwordNeeded() {
   if (!currentTest) return false;
+  // Signed in with Google = no password. Guests (or sign-in unavailable) = password.
+  if (window.ExcelAuth && ExcelAuth.user) return false;
   if (currentTest.requirePassword === true) return true;
   return window.REQUIRE_PASSWORDS === true;
 }

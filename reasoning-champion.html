@@ -109,7 +109,7 @@ footer{text-align:center;color:#8F9BC8;font-size:12px;padding:0 0 26px}
 <div class="stage" aria-hidden="true"><div class="rays"></div><div class="spot l"></div><div class="spot r"></div><div class="floor"></div></div>
 
 <div class="top">
-  <a href="session-28-29nov.html" class="brand">Reasoning <span>Champion</span></a>
+  <a href="study.html" class="brand">Reasoning <span>Champion</span></a>
   <span class="sp"></span>
   <button class="tbtn ladbtn" id="ladBtn">🏆 Ladder</button>
   <button class="tbtn" id="sndBtn" aria-pressed="true">🔊 Sound</button>
@@ -143,7 +143,7 @@ footer{text-align:center;color:#8F9BC8;font-size:12px;padding:0 0 26px}
 
   <aside class="ladder" id="ladder"><h4>PRIZE LADDER</h4><div id="rungs"></div></aside>
 </div>
-<footer>ExcelBicholim · Dr. Shetye Academic Programme · <a href="session-28-29nov.html"><b>← 28–29 Nov Session</b></a></footer>
+<footer>ExcelBicholim · Dr. Shetye Academic Programme · <a href="study.html"><b>← Study Material</b></a></footer>
 
 <!-- overlays -->
 <div class="ov on" id="ovStart"><div class="panel">
@@ -300,7 +300,7 @@ function end(why){stopTimer();var amt=why==="quit"?curWin():why==="win"?PR[14]:s
   var line=why==="win"?"You answered all 15 questions correctly. Incredible!":why==="quit"?"You walked away safely after "+G.lv+" correct answers.":"You answered "+G.lv+" question"+(G.lv===1?"":"s")+" correctly"+(amt?" and fall back to your safe level.":".");
   var d=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
   msg('<h2>'+head+'</h2><p>'+line+'</p><div class="cheque"><small>EXCELBICHOLIM REASONING BANK · '+esc(d)+'</small><div style="margin:8px 0 2px;font-weight:700">Pay: '+esc(G.name)+'</div><div class="amt">'+(amt?inr(amt):"₹0")+'</div><small>'+G.lv+' / 15 correct · 28–29 Nov Session</small></div>'+
-    '<p style="font-size:12.5px;margin-top:10px;opacity:.75">Screenshot your cheque and share it in the class group!</p><div class="bar"><button class="btn" id="again">Play again 🔁</button><a class="btn ghost" href="session-28-29nov.html">Session page</a></div>');
+    '<p style="font-size:12.5px;margin-top:10px;opacity:.75">Screenshot your cheque and share it in the class group!</p><div class="bar"><button class="btn" id="again">Play again 🔁</button><a class="btn ghost" href="study.html">Study Material</a></div>');
   $("again").onclick=function(){closeMsg();$("ovStart").classList.add("on");$("pname").value=G.name==="Champion"?"":G.name;};}
 
 $("startBtn").onclick=function(){ac();start();};

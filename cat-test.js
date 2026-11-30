@@ -31,8 +31,13 @@
   document.title = TEST.title + " – Dr Shetye Academic Program";
   $("loginTitle").textContent = TEST.title;
   $("loginSub").textContent = TEST.description + " · " + Math.round(TEST.duration / 60) + " min";
-  var needPw = TEST.requirePassword === true || window.REQUIRE_PASSWORDS === true;
-  if (!needPw) $("pwField").classList.add("hidden");
+  var needPw = false;
+  function applyPw() {
+    var signedIn = window.ExcelAuth && ExcelAuth.user;
+    needPw = !signedIn && (TEST.requirePassword === true || window.REQUIRE_PASSWORDS === true);
+    $("pwField").classList.toggle("hidden", !needPw);
+  }
+  applyPw();
 
   var sc = document.createElement("script");
   sc.src = TEST.questionsFile;
@@ -41,7 +46,7 @@
   document.body.appendChild(sc);
 
   if (window.ExcelAuth) {
-    ExcelAuth.gate({ mount: $("catLoginForm"), nameInput: $("candName"), hide: [$("catLoginForm"), $("resumeBox")] });
+    ExcelAuth.gate({ mount: $("catLoginForm"), nameInput: $("candName"), hide: [$("catLoginForm"), $("resumeBox")], onMode: applyPw });
   }
 
   ["candName", "candPw"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") signIn(); }); });

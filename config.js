@@ -6,9 +6,9 @@ var REQUIRE_PASSWORDS = true;
 // ╔══════════════════════════════════════════════════════════╗
 // ║         Dr Shetye Academic Program – MASTER CONFIG       ║
 // ║  Edit this file to control tests, PDFs, question bank    ║
+// ║  Admin access: Google sign-in only (see admin-gate.js)   ║
 // ╚══════════════════════════════════════════════════════════╝
 
-var ADMIN_PASSWORD = "shetye@admin";
 var SCRIPT_URL     = "https://script.google.com/macros/s/AKfycbwc7NM-tgwtxCjZOOyLaFnLe41spGbr-0hzmYChly6cXjbzV4jrXSmelLxXN9IxPK2ZBA/exec";
 
 // ──────────────────────────────────────────────────────────
@@ -1524,78 +1524,11 @@ var TOPIC_TESTS = [
 //    stdClass: "10" | "9" | "8" | "7" | "6"
 //    subject: used for grouping within class tab
 // ──────────────────────────────────────────────────────────
-var SCHOLARSHIP_TESTS = [
-  {
-    id:          "scholar_ntse_mat1",
-    stdClass:    "ntse",
-    subject:     "MAT",
-    title:       "NTSE MAT Mock Test 1 — Advanced",
-    description: "Mental Ability Test · 100 Questions · Advanced Level",
-    password:    "excelbicholim",
-    duration:    7200,
-    totalMarks:  100,
-    sections:    { "Mental Ability Test": 100 },
-    questionsFile: "questions/scholar_ntse_mat1.js",
-    live:        true
-  },
-  {
-    id: "scholar_cls10_apt1", stdClass: "10", subject: "Aptitude",
-    title: "Class 10 Aptitude Test 1",
-    description: "Number System · Algebra · Geometry · Statistics · Logic · 50 Questions",
-    password: "excelbicholim", duration: 3000, totalMarks: 50,
-    sections: { "Aptitude": 50 },
-    questionsFile: "questions/scholar_cls10_apt1.js", live: true
-  },
-  {
-    id: "scholar_cls9_apt1", stdClass: "9", subject: "Aptitude",
-    title: "Class 9 Aptitude Test 1",
-    description: "Number System · Polynomials · Geometry · Statistics · 50 Questions",
-    password: "excelbicholim", duration: 3000, totalMarks: 50,
-    sections: { "Aptitude": 50 },
-    questionsFile: "questions/scholar_cls9_apt1.js", live: true
-  },
-  {
-    id: "scholar_cls8_apt1", stdClass: "8", subject: "Aptitude",
-    title: "Class 8 Aptitude Test 1",
-    description: "Rational Numbers · Algebra · Mensuration · Proportion · 50 Questions",
-    password: "excelbicholim", duration: 3000, totalMarks: 50,
-    sections: { "Aptitude": 50 },
-    questionsFile: "questions/scholar_cls8_apt1.js", live: true
-  },
-  {
-    id: "scholar_cls7_apt1", stdClass: "7", subject: "Aptitude",
-    title: "Class 7 Aptitude Test 1",
-    description: "Integers · Fractions · Equations · Geometry · Percentage · 50 Questions",
-    password: "excelbicholim", duration: 3000, totalMarks: 50,
-    sections: { "Aptitude": 50 },
-    questionsFile: "questions/scholar_cls7_apt1.js", live: true
-  }
-];
+// Scholarship & Olympiad tests — removed from the portal (Dec 2026). Kept empty so older pages keep working.
+var SCHOLARSHIP_TESTS = [];
 // ──────────────────────────────────────────────────────────
-var SPECIAL_TESTS = [
-  {
-    id:          "sci10_cbse",
-    title:       "Std 10 Science — CBSE Special Test 1",
-    description: "100 Questions · Chemistry · Biology · Physics · Environment",
-    password:    "excelbicholim",
-    duration:    5400,
-    totalMarks:  100,
-    sections:    { "Chemistry": 31, "Biology": 31, "Physics": 31, "Environment": 7 },
-    questionsFile: "questions/science10_cbse.js",
-    live:        true
-  },
-  {
-    id:          "sci10_cbse_pyq",
-    title:       "Std 10 Science — CBSE PYQ Test 2",
-    description: "100 PYQ Questions from CBSE Board 2019–2025 · Chemistry · Biology · Physics · Environment",
-    password:    "excelbicholim",
-    duration:    5400,
-    totalMarks:  100,
-    sections:    { "Chemistry": 31, "Biology": 31, "Physics": 31, "Environment": 7 },
-    questionsFile: "questions/science10_cbse_pyq.js",
-    live:        true
-  }
-];
+// Std 10 core subject tests — removed from the portal (Dec 2026). Kept empty so older pages keep working.
+var SPECIAL_TESTS = [];
 
 // ── ALL_TESTS: used by test.js to find every test by ID ──
 // FULL_TESTS itself stays as fulltest1-7 only (for homepage display)
@@ -1632,32 +1565,10 @@ var CAT_TESTS = [
 ];
 
 // ──────────────────────────────────────────────────────────
-// SESSION TESTS  (opened from session pages, e.g. session-28-29nov.html — not listed on the homepage)
+// SESSION TESTS — removed
 // ──────────────────────────────────────────────────────────
-var SESSION_TESTS = [
-  {
-    id:          "session_28nov_pretest",
-    title:       "28–29 Nov Session · Pre-Test",
-    description: "Task 1 · Maths · Reasoning · English · Konkani · 20 Questions · No negative marking",
-    password:    "excelbicholim",
-    duration:    1500,
-    totalMarks:  20,
-    sections:    { "Maths": 5, "Reasoning": 5, "English": 5, "Konkani": 5 },
-    questionsFile: "questions/session_28nov_pretest.js",
-    live:        true
-  },
-  {
-    id:          "session_29nov_model",
-    title:       "28–29 Nov Session · CBT-I Model Paper (PYQ)",
-    description: "Task 2 · Full-length GSSC CBT-I pattern · 60 Q from official PYQs · Konkani 10 | English 20 | Numerical 15 | Reasoning 15",
-    password:    "excelbicholim",
-    duration:    4500,
-    totalMarks:  60,
-    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 15, "Reasoning": 15 },
-    questionsFile: "questions/session_29nov_model.js",
-    live:        true
-  }
-];
+// 28–29 Nov session tests — removed (Dec 2026). Kept empty so older pages keep working.
+var SESSION_TESTS = [];
 
 var ALL_TESTS = (GSSC_TESTS       || [])
   .concat(GPSC_TESTS         || [])
@@ -1670,3 +1581,70 @@ var ALL_TESTS = (GSSC_TESTS       || [])
   .concat(SCHOLARSHIP_TESTS  || [])
   .concat(CAT_TESTS          || [])
   .concat(SESSION_TESTS      || []);
+
+
+// ══════════════════════════════════════════════════════════
+// SITE STRUCTURE (Dec 2026) — 5 sections: Mock Tests · Study
+// Material · Classes · My Progress · Results.
+// To add a NEW recruitment: put its tests in GSSC_TESTS / GPSC_TESTS
+// as usual, then add one entry at the TOP of its body in EXAM_GROUPS.
+// Older recruitments stay listed below it.
+// ══════════════════════════════════════════════════════════
+var EXAM_GROUPS = [
+  { key: "cbt2", body: "GSSC", short: "CBT-II · Advt. 2/2026", title: "GSSC CBT-II Mock Series",
+    tag: "GSSC Advt. No. 2 of 2026", sub: "Goa Police, Jail, Forest & technical posts — post-wise mocks on the official CBT-II pattern.",
+    pattern: "Police Constable pattern: Reasoning 10 · Numerical Ability 10 · English 20 · History of Goa 20 — 60 marks · 75 min · no negative marking",
+    from: "GSSC_TESTS", match: /^gssc_(cbt2|police_cbt2)_/, posts: true,
+    pyq: /^pyq_(gssc1|gssc2|psi2026|pc2026)$/, study: ["history", "geography", "traffic", "maths", "reasoning", "english"] },
+  { key: "ldc", body: "GSSC", short: "CBT-I LDC · Advt. 3/2026", title: "GSSC CBT-I · LDC / Group C",
+    tag: "GSSC Advt. No. 3 of 2026", sub: "LDC · DTP Operator · DEO · Junior Assistant — full mocks and sectional sets.",
+    from: "GSSC_TESTS", match: /^ldc_mock/, extraFrom: "PART_TESTS", extraMatch: /_ldc/, extraLabel: "Sectional sets",
+    pyq: /^pyq_(ldc2025|jan25|jul25a|jul25b|jul25c|grpc2026b|cbt2026|may26a|may26b|lab2026|gssc3)$/, study: ["maths", "reasoning", "english", "konkani"] },
+  { key: "jso", body: "GPSC", short: "JSO Pre-Screening", title: "GPSC JSO Pre-Screening",
+    tag: "GPSC", sub: "Junior Scale Officer pre-screening — reasoning and English comprehension.",
+    from: "GPSC_TESTS", pyq: /^pyq_gpsc_/, study: ["reasoning", "english"] },
+  { key: "cat", body: "Other exams", short: "CAT / IIM", title: "CAT Preparation",
+    tag: "CAT / IIM", sub: "Full-length CAT mocks in the real CAT exam interface.", from: "CAT_TESTS" },
+  { key: "pyq", body: "Across all exams", short: "Previous Year Papers", title: "Previous Year Papers",
+    tag: "Official papers", sub: "Official GSSC & GPSC question papers, as timed tests.", from: "PYQ_TESTS" },
+  { key: "monthly", body: "Across all exams", short: "Monthly Full Tests", title: "Monthly Full Tests",
+    tag: "Full length", sub: "100 marks · English, Reasoning, Maths and GK · 90 minutes.", from: "MONTHLY_TESTS" }
+];
+
+// Study Material subjects. Core subjects read notes from police-study-notes.js;
+// worksheets come from police-study-data.js (by subject name). Add a new
+// subject here when its material is ready.
+var STUDY_SUBJECTS = [
+  { id: "history",   group: "core",     name: "History of Goa",   notes: "history",   sheets: "General History of Goa",
+    img: "notes-img/history-010.webp", desc: "15 chapters · master timeline · 100 one-liners" },
+  { id: "geography", group: "core",     name: "Geography of Goa", notes: "geography",
+    img: "notes-img/geography-005.webp", desc: "14 chapters · quick facts · 100 one-liners" },
+  { id: "traffic",   group: "core",     name: "Traffic Rules",    notes: "traffic",
+    img: "notes-img/traffic-005.webp", desc: "Signs, rules of the road, documents, penalties · for PC Driver" },
+  { id: "maths",     group: "aptitude", name: "Maths",            sheets: "Numerical Ability", tests: "maths",
+    vis: "x² + 2x = 15", visBg: "#EAF0FF", visFg: "#1B2A6B", book: "GOA SSC Maths Reference Book", desc: "Number system to mensuration" },
+  { id: "reasoning", group: "aptitude", name: "Reasoning",        sheets: "Reasoning", tests: "reasoning",
+    vis: "A → C → E → ?", visBg: "#FFF4D6", visFg: "#9A6B00", desc: "Series, coding, relations, directions and more" },
+  { id: "english",   group: "aptitude", name: "English",          sheets: "English", tests: "english",
+    vis: "Aa", visBg: "#E8F5EC", visFg: "#1E7A35", visFont: "Georgia,serif", book: "GOA SSC English Reference Book", desc: "Grammar, vocabulary and reading comprehension" },
+  { id: "konkani",   group: "aptitude", name: "Konkani",          tests: "konkani",
+    vis: "कोंकणी", visBg: "#FDECEC", visFg: "#B3141A", desc: "Coming soon", soon: true }
+];
+
+// Results section — newest first. Add a new result portal at the top.
+var RESULT_PORTALS = [
+  { group: "GSSC Advt. No. 3 of 2026 · LDC", title: "LDC CBT-I Provisional Result — Rank Finder",
+    desc: "LDC · DTP Operator · DEO · Junior Assistant — search your name and see your rank", url: "LDCresult.html", style: "red", badge: "Latest" },
+  { group: "GSSC Advt. No. 2 of 2026 · Goa Police, Jail & Forest", title: "CBT-II Eligibility Analyser",
+    desc: "Your rank in all 11 lists · seats · cut-offs · rank after higher-post removal", url: "CBT2eligibility.html", style: "dark", badge: "CBT-II" },
+  { group: "GSSC Advt. No. 2 of 2026 · Goa Police, Jail & Forest", title: "PET Eligibility Lists",
+    desc: "All posts in one place · search, filter and sort", url: "PCresult.html", style: "glass", badge: "PET" },
+  { group: "ExcelBicholim", title: "ExcelBicholim Merit List",
+    desc: "GSSC CBT-I results & rank search — see where you stand", url: "results.html", style: "glass", badge: "Merit" }
+];
+
+// Classes section — student selections / achievements. Add one line per
+// student, newest first, e.g.
+//   { name: "Student Name", post: "Police Constable", exam: "GSSC 2026" },
+// The Achievements block on classes.html shows only when this list has entries.
+var ACHIEVEMENTS = [];

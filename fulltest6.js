@@ -3,7 +3,6 @@
 // ║  Edit this file to control tests, PDFs, question bank    ║
 // ╚══════════════════════════════════════════════════════════╝
 
-var ADMIN_PASSWORD = "shetye@admin";
 var SCRIPT_URL     = "https://script.google.com/macros/s/AKfycbwc7NM-tgwtxCjZOOyLaFnLe41spGbr-0hzmYChly6cXjbzV4jrXSmelLxXN9IxPK2ZBA/exec";
 
 // ──────────────────────────────────────────────────────────

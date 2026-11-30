@@ -18,7 +18,7 @@
     { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "My Account", "short_name": "My Account", "url": "/account.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "GSSC Mock Tests", "short_name": "Mock Tests", "url": "/index.html#sec-gssc", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "My Progress", "short_name": "Progress", "url": "/progress.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "GSSC Mock Tests", "short_name": "Mock Tests", "url": "/tests.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

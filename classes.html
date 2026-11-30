@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Classes – ExcelBicholim · Dr Shetye Academic Programme</title>
+  <meta name="description" content="ExcelBicholim daily classes 6:30–8:30 PM in Bicholim — Maths, English, Reasoning, General Studies and History of Goa for GSSC & GPSC."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#0b1f66"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Excel Bicholim"/>
+  <script src="/pwa.js" defer></script>
+</head>
+<body data-page="classes">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page">
+<div class="page-head">
+  <span class="eyebrow">3 · Classes</span>
+  <h1 class="section-title">Classes &amp; achievements</h1>
+  <p class="section-sub">Free daily classes in Bicholim for GSSC, GPSC and Goa Police exams.</p>
+</div>
+
+<div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">
+  <div class="green-card" style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-size:11px;font-weight:800;letter-spacing:1.2px;opacity:.85">DAILY CLASSES</span>
+    <div style="font-family:var(--display);font-size:clamp(2rem,4vw,2.6rem);font-weight:800;letter-spacing:-1px">6:30 – 8:30 PM</div>
+    <div style="font-size:13px;opacity:.92">Maths · English · Reasoning · General Studies · History of Goa — GSSC &amp; GPSC</div>
+    <span class="live-state" id="liveState" style="align-self:flex-start;margin-top:6px"><span class="dot"></span><span id="liveText">Classes every day</span></span>
+    <a class="wa-join" href="https://whatsapp.com/channel/0029VbCxs1P9RZAT256BYG1P" target="_blank" rel="noopener" style="margin-top:auto;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;display:flex;justify-content:space-between;font-size:13px;font-weight:600">💬 Daily questions on WhatsApp <b>Join →</b></a>
+  </div>
+  <div class="dark-card" style="display:flex;flex-direction:column;gap:6px">
+    <span class="tag">Sunday Marathon</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.1rem)">Full-day free class</h2>
+    <p>8 hours of teaching with a portal test the same day, at Lamgao School / Shiksha Vision's Skill Academy, Bicholim.</p>
+    <p style="color:var(--gold);font-weight:700;margin-top:auto">Dates are announced on the WhatsApp channel.</p>
+  </div>
+  <div class="card-g" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <div class="statbox"><div class="n">500<em>+</em></div><div class="l">Students enrolled</div></div>
+    <div class="statbox"><div class="n">400<em>+</em></div><div class="l">WhatsApp community</div></div>
+    <div class="statbox"><div class="n" id="liveTests">–</div><div class="l">Tests live on the portal</div></div>
+    <div class="statbox"><div class="n">100<em>%</em></div><div class="l">Free for students</div></div>
+  </div>
+</div>
+
+<section id="achBox" style="display:none;margin-top:26px">
+  <div class="cap">Achievements</div>
+  <div class="grid-auto" id="achGrid"></div>
+</section>
+
+<div class="cap" style="margin-top:30px">Life at the Programme</div>
+<div class="grid-auto">
+  <img class="ph" src="images/gallery-1.jpg" alt="Students at the Dr Shetye Academic Programme" loading="lazy"/>
+  <img class="ph" src="images/gallery-2.jpg" alt="Lecture session" loading="lazy"/>
+  <img class="ph" src="images/gallery-3.jpg" alt="Students writing an exam" loading="lazy"/>
+  <img class="ph" src="images/gallery-4.jpg" alt="Full batch photo" loading="lazy"/>
+</div>
+
+<div class="card-g" style="margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+  <div style="flex:1 1 260px"><div style="font-family:var(--display);font-weight:800;font-size:18px;color:var(--navy-2)">Want to join the classes?</div><div class="muted" style="font-size:13.5px">Message the Academic Coordinator, Maitreya Hinde.</div></div>
+  <a class="btn-cta green" href="https://wa.me/917358425108" target="_blank" rel="noopener">WhatsApp 7358425108</a>
+  <a class="btn-cta ghost" href="tel:+917358425108">Call</a>
+</div>
+</main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function classState() {
+    var now = new Date(), ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+    var m = ist.getHours() * 60 + ist.getMinutes(), st = document.getElementById("liveState"), tx = document.getElementById("liveText");
+    if (m >= 1110 && m < 1230) { st.classList.add("on"); tx.textContent = "Class in progress now"; }
+    else { st.classList.remove("on"); tx.textContent = m < 1110 ? "Next class today · 6:30 PM" : "Next class tomorrow · 6:30 PM"; }
+  }
+  classState(); setInterval(classState, 60000);
+  var live = (window.ALL_TESTS || []).concat(window.CAT_TESTS || []).filter(function (t) { return t.live; }).length;
+  document.getElementById("liveTests").textContent = live || "–";
+  var a = window.ACHIEVEMENTS || [];
+  if (a.length) {
+    document.getElementById("achBox").style.display = "";
+    document.getElementById("achGrid").innerHTML = a.map(function (x) {
+      return '<div class="statbox" style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFF4D6,#FFE29A);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">🏅</div>' +
+        '<div><div style="font-weight:700">' + esc(x.name) + '</div><div class="muted" style="font-size:12.5px">' + esc([x.post, x.exam].filter(Boolean).join(" · ")) + "</div></div></div>";
+    }).join("");
+  }
+})();
+</script>
+</body>
+</html>

@@ -53,6 +53,7 @@
   .chart svg{display:block;width:100%;height:auto}
   .note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:10px 12px;font-size:13px}
 </style>
+<style id="ebAdmGateCss">body>*:not(#ebAdmGate){display:none!important}</style>
 </head>
 <body>
 <header class="hdr"><div class="hdr-in">
@@ -63,13 +64,7 @@
 </div></header>
 
 <main id="app">
-  <div class="card gate">
-    <h2 style="justify-content:center">Admin access</h2>
-    <p class="muted">Enter the admin password (same as the ⚙ Admin button).</p>
-    <input type="password" id="pw" placeholder="Admin password"/>
-    <button class="btn pri" id="go" style="width:100%;justify-content:center">Open analytics</button>
-    <div class="err" id="pwErr"></div>
-  </div>
+  <div class="card">Loading…</div>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -78,6 +73,7 @@
 <script src="config.js"></script>
 <script>var REQUIRE_GOOGLE_LOGIN = false;</script>
 <script src="auth.js"></script>
+<script src="admin-gate.js"></script>
 <script>
 (function () {
   "use strict";
@@ -107,14 +103,8 @@
   });
   var byId = {}; TESTS.forEach(function (t) { byId[t.id] = t; });
 
-  // ── gate (same password as homepage Admin) ──
-  function tryOpen() {
-    if ($("pw").value === window.ADMIN_PASSWORD) { try { sessionStorage.setItem("eb-an", "1"); } catch (e) {} start(); }
-    else $("pwErr").textContent = "Wrong password";
-  }
-  $("go").onclick = tryOpen;
-  $("pw").addEventListener("keydown", function (e) { if (e.key === "Enter") tryOpen(); });
-  try { if (sessionStorage.getItem("eb-an") === "1") start(); } catch (e) {}
+  // ── gate: admin Google account only (admin-gate.js) ──
+  window.addEventListener("eb-admin-ok", start);
 
   // ── dates in the Sheet come as ISO or "21/11/2026, 7:05:12 pm" ──
   function parseTs(v) {

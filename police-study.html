@@ -247,7 +247,7 @@ footer b{color:var(--navy)}
     <span class="sep"></span>
     <div class="tt">Goa Police CBT-II Study Hub<small>Notes · Daily practice · Self-tests</small></div>
     <span class="sp"></span>
-    <a class="pill-btn home" href="/">🏠 <span class="t">Home</span></a>
+    <a class="pill-btn home" href="study.html">📚 <span class="t">Study Material</span></a>
     <a class="pill-btn wa" href="https://wa.me/917358425108?text=Hi%2C%20I%20need%20help%20with%20Goa%20Police%20CBT-II%20study%20material" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
@@ -310,6 +310,12 @@ footer b{color:var(--navy)}
 <div class="toast" id="toast"></div>
 <div class="zoom" id="zoom"><button class="x" aria-label="Close">×</button><img alt=""/></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="study-progress.js"></script>
 <script src="police-study-data.js"></script>
 <script src="police-study-notes.js" onerror="window.PS_NOTES_MISSING=true"></script>
 <script>
@@ -373,9 +379,9 @@ $("#q").addEventListener("input",renderGrid);
 
 /* ---------- sheet ---------- */
 var cur=null, curTab="learn", curLvl="all", test=null, timerId=null;
-function openSheet(code,tab){
+function openSheet(code,tab,lvl){
   var i=byCode(code); if(i<0){location.hash="";return;}
-  cur=SHEETS[i]; curTab=tab||"learn"; curLvl="all"; stopTest();
+  cur=SHEETS[i]; curTab=tab||"learn"; curLvl=/^L[123]$/.test(lvl||"")?lvl:"all"; stopTest();
   $("#shCode").className="code s-"+cur.code[0]; $("#shCode").textContent=cur.code;
   $("#shTitle").textContent=cur.title; $("#shSub").textContent=cur.subject+" · Goa Police CBT-II daily practice · 50 questions";
   $("#prevSheet").onclick=function(){location.hash="#ws/"+SHEETS[(i-1+SHEETS.length)%SHEETS.length].code;};
@@ -502,6 +508,7 @@ function finishTest(){
   if(!test||test.done) return; test.done=true; if(timerId){clearInterval(timerId);timerId=null;}
   var n=test.idx.length,r=0,w=0;
   test.idx.forEach(function(i){ if(test.ans[i]===undefined) return; if(test.ans[i]===cur.q[i][2]) r++; else w++; });
+  if(window.EBStudy) EBStudy.markTest(cur.code,r,n);
   // also record into practice progress (first attempts only)
   var p=prog[cur.code]=prog[cur.code]||{}; test.idx.forEach(function(i){ if(test.ans[i]!==undefined && p[i]===undefined) p[i]=test.ans[i]; }); save();
   var pct=Math.round(r*100/n), col=pct>=70?"var(--green)":pct>=45?"var(--amber)":"var(--red)";
@@ -527,6 +534,7 @@ function openNotes(id){
 function showChapter(id,i){
   qstat={r:0,t:0};
   var nb=(window.PS_NOTES||{})[id]; if(!nb) return; i=Math.max(0,Math.min(nb.chapters.length-1,i|0));
+  if(window.EBStudy) EBStudy.markRead(id,i);
   $("#doc").innerHTML='<div class="ch-count">Chapter '+(i+1)+' of '+nb.chapters.length+'</div>'+nb.chapters[i].html+'<div style="display:flex;justify-content:space-between;gap:10px;margin-top:26px">'+
     (i>0?'<a class="btn ghost" href="#notes/'+id+'/'+(i-1)+'">‹ Previous</a>':'<span></span>')+
     (i<nb.chapters.length-1?'<a class="btn" href="#notes/'+id+'/'+(i+1)+'">Next chapter ›</a>':'<span></span>')+'</div>';
@@ -560,7 +568,7 @@ var lastNotes=null;
 function route(){
   var h=location.hash.replace(/^#/,""), parts=h.split("/");
   ["home","sheet","notes"].forEach(function(v){$("#v-"+v).classList.remove("on");});
-  if(parts[0]==="ws"&&parts[1]){ $("#v-sheet").classList.add("on"); if(!cur||cur.code!==parts[1]) openSheet(parts[1],parts[2]); window.scrollTo(0,0); }
+  if(parts[0]==="ws"&&parts[1]){ $("#v-sheet").classList.add("on"); if(!cur||cur.code!==parts[1]||(parts[2]&&parts[2]!==curTab)) openSheet(parts[1],parts[2],parts[3]); window.scrollTo(0,0); }
   else if(parts[0]==="notes"&&parts[1]){ $("#v-notes").classList.add("on"); if(lastNotes!==parts[1]){openNotes(parts[1]);lastNotes=parts[1];} if(parts[2]!==undefined) showChapter(parts[1],+parts[2]); window.scrollTo(0,0); }
   else { stopTest(); cur=null; lastNotes=null; $("#v-home").classList.add("on"); renderHome(); if(h==="practice") setTimeout(function(){$("#practice").scrollIntoView();},50); }
 }
