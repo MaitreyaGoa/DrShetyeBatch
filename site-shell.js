@@ -28,7 +28,7 @@
       '<a href="index.html" class="brand" aria-label="ExcelBicholim home">' +
         '<img src="images/excelbicholim-wordmark.png" class="brand-logo" alt="ExcelBicholim.in" width="167" height="44"/>' +
         '<span class="brand-divider"></span>' +
-        '<span class="brand-patron"><img src="images/dr-shetye-photo.jpg" alt="Dr. Chandrkant P. Shetye"/>' +
+        '<span class="brand-patron">' +
         "<span><b>Dr Shetye Academic Programme</b>GSSC · GPSC · Govt Exams</span></span>" +
       "</a>" +
       '<nav class="main-nav" aria-label="Main">' + navLinks() + "</nav>" +
