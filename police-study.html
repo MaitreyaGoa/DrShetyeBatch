@@ -87,6 +87,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdro
 .code{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px;color:#fff;flex:none}
 .s-N{background:linear-gradient(135deg,#2A3F96,#0071E3)}.s-R{background:linear-gradient(135deg,#7B3FE4,#B56BFF)}
 .s-E{background:linear-gradient(135deg,#24963F,#34C759)}.s-H{background:linear-gradient(135deg,#C27C0E,#E8B634)}
+.s-K{background:linear-gradient(135deg,#B3141A,#E5484D)}
 .ws-card h4{font-family:var(--display);font-size:1rem;color:var(--navy);line-height:1.2}
 .ws-card small{color:var(--muted);font-size:12px;font-weight:600}
 .bar{height:7px;border-radius:9px;background:rgba(27,42,107,.08);overflow:hidden}
@@ -271,7 +272,7 @@ footer b{color:var(--navy)}
   <div class="sec-h"><div><div class="eyebrow">Study notes</div><h2>Read the subject notes</h2><p>Full chapter-wise notes, timelines and MCQs — readable on any phone.</p></div></div>
   <div class="notes-grid" id="notesGrid"></div>
 
-  <div class="sec-h" id="practice"><div><div class="eyebrow">Daily practice</div><h2>Interactive worksheets</h2><p>Each sheet: concept notes + 50 questions in 3 levels (Easy · Medium · Advanced).</p></div></div>
+  <div class="sec-h" id="practice"><div><div class="eyebrow">Daily practice</div><h2>Interactive worksheets</h2><p>Each sheet: concept notes + practice questions in 3 levels (Easy · Medium · Advanced).</p></div></div>
   <div class="toolbar">
     <div id="subChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <label class="search"><span>🔎</span><input id="q" placeholder="Search a topic — e.g. Percentages, Synonyms, Kadambas"/></label>
@@ -327,8 +328,10 @@ var NOTES_META = [
   {id:"geography",ico:"🌴", bg:"linear-gradient(135deg,#E3F7E9,#C5EFD2)", title:"General Geography of Goa", desc:"Location, physiography, rivers, climate, soils, forests, wildlife, agriculture, mining, talukas and quick facts."},
   {id:"traffic",  ico:"🚦", bg:"linear-gradient(135deg,#E0F2FF,#BFE3FF)", title:"Traffic Rules & Vehicle Maintenance", desc:"Road signs, rules of the road, licences & documents, MV Act penalties and engine/chassis maintenance — for PC Driver."}
 ];
-var SUBJ = [["all","All"],["Numerical Ability","🔢 Numerical"],["Reasoning","🧩 Reasoning"],["English","🔤 English"],["General History of Goa","🏰 History of Goa"]];
-var LEVELS = [["L1","LEVEL 1 · EASY",0,15],["L2","LEVEL 2 · MEDIUM",15,35],["L3","LEVEL 3 · ADVANCED",35,50]];
+var SUBJ = [["all","All"],["Numerical Ability","🔢 Numerical"],["Reasoning","🧩 Reasoning"],["English","🔤 English"],["Konkani","🅺 Konkani"],["General History of Goa","🏰 History of Goa"]];
+var LEVELS = [["L1","LEVEL 1 · EASY",0,.3],["L2","LEVEL 2 · MEDIUM",.3,.7],["L3","LEVEL 3 · ADVANCED",.7,1]];
+/* level ranges scale with the sheet length (50 Qs: 0–15, 15–35, 35–50; 30 Qs: 0–9, 9–21, 21–30) */
+function lr(L,n){ n=n||cur.q.length; return [Math.round(L[2]*n),Math.round(L[3]*n)]; }
 
 /* ---------- storage (safe) ---------- */
 var KEY="psProgress.v1", prog={};
@@ -371,8 +374,8 @@ function renderGrid(){
   if(!list.length){$("#wsGrid").innerHTML='<div class="empty">No worksheet matches “'+esc(q)+'”.</div>';return;}
   $("#wsGrid").innerHTML=list.map(function(s){
     var st=stats(s.code),pct=Math.round(st.done*100/s.q.length);
-    return '<a class="ws-card glass" href="#ws/'+s.code+'"><div class="ws-top"><div class="code s-'+s.code[0]+'">'+s.code+'</div><div><h4>'+esc(s.title)+'</h4><small>'+esc(s.subject)+' · 50 Qs</small></div></div>'+
-      '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="ws-foot"><span>'+(st.done? st.done+'/50 tried · '+st.right+' correct':'Not started')+'</span><span>'+(pct===100?'✅ Done':pct+'%')+'</span></div></a>';
+    return '<a class="ws-card glass" href="#ws/'+s.code+'"><div class="ws-top"><div class="code s-'+s.code[0]+'">'+s.code+'</div><div><h4>'+esc(s.title)+'</h4><small>'+esc(s.subject)+' · '+s.q.length+' Qs</small></div></div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="ws-foot"><span>'+(st.done? st.done+'/'+s.q.length+' tried · '+st.right+' correct':'Not started')+'</span><span>'+(pct===100?'✅ Done':pct+'%')+'</span></div></a>';
   }).join("");
 }
 $("#q").addEventListener("input",renderGrid);
@@ -383,7 +386,7 @@ function openSheet(code,tab,lvl){
   var i=byCode(code); if(i<0){location.hash="";return;}
   cur=SHEETS[i]; curTab=tab||"learn"; curLvl=/^L[123]$/.test(lvl||"")?lvl:"all"; stopTest();
   $("#shCode").className="code s-"+cur.code[0]; $("#shCode").textContent=cur.code;
-  $("#shTitle").textContent=cur.title; $("#shSub").textContent=cur.subject+" · Goa Police CBT-II daily practice · 50 questions";
+  $("#shTitle").textContent=cur.title; $("#shSub").textContent=cur.subject+" · Goa Police CBT-II daily practice · "+cur.q.length+" questions";
   $("#prevSheet").onclick=function(){location.hash="#ws/"+SHEETS[(i-1+SHEETS.length)%SHEETS.length].code;};
   $("#nextSheet").onclick=function(){location.hash="#ws/"+SHEETS[(i+1)%SHEETS.length].code;};
   renderTab();
@@ -441,7 +444,7 @@ function listHTML(mode){
   LEVELS.forEach(function(L){
     if(mode==="practice" && curLvl!=="all" && curLvl!==L[0]) return;
     h+='<div class="lvl-h"><span class="'+L[0]+'">'+L[1]+'</span><i></i></div>';
-    for(var i=L[2];i<L[3];i++){
+    var R=lr(L); for(var i=R[0];i<R[1];i++){
       var pk=cur.q[i][4];
       if(pk && pk!==lastP) h+=passageHTML(pk);
       lastP=pk; h+=qHTML(i,mode);
@@ -451,8 +454,8 @@ function listHTML(mode){
 }
 function renderPractice(){
   var st=stats(cur.code);
-  var lv='<button class="lvl'+(curLvl==="all"?' on':'')+'" data-l="all">All 50</button>'+LEVELS.map(function(L){return '<button class="lvl'+(curLvl===L[0]?' on':'')+'" data-l="'+L[0]+'">'+L[0].replace("L","Level ")+'</button>';}).join("");
-  $("#pane").innerHTML='<div class="pbar glass"><span class="stat">Tried <b id="pDone">'+st.done+'</b>/50</span><span class="stat">Correct <b id="pRight" style="color:var(--green)">'+st.right+'</b></span><span class="sp"></span>'+lv+'<button class="btn ghost" id="pReset">↺ Reset</button></div><div id="qs">'+listHTML("practice")+'</div>';
+  var lv='<button class="lvl'+(curLvl==="all"?' on':'')+'" data-l="all">All '+cur.q.length+'</button>'+LEVELS.map(function(L){return '<button class="lvl'+(curLvl===L[0]?' on':'')+'" data-l="'+L[0]+'">'+L[0].replace("L","Level ")+'</button>';}).join("");
+  $("#pane").innerHTML='<div class="pbar glass"><span class="stat">Tried <b id="pDone">'+st.done+'</b>/'+cur.q.length+'</span><span class="stat">Correct <b id="pRight" style="color:var(--green)">'+st.right+'</b></span><span class="sp"></span>'+lv+'<button class="btn ghost" id="pReset">↺ Reset</button></div><div id="qs">'+listHTML("practice")+'</div>';
   Array.prototype.forEach.call(document.querySelectorAll(".pbar .lvl"),function(b){b.onclick=function(){curLvl=b.getAttribute("data-l");renderPractice();};});
   $("#pReset").onclick=function(){ if(confirm("Clear your answers for "+cur.code+"?")){ delete prog[cur.code]; save(); renderPractice(); toast("Progress cleared"); } };
   $("#qs").onclick=function(e){
@@ -461,7 +464,7 @@ function renderPractice(){
     (prog[cur.code]=prog[cur.code]||{})[i]=k; save();
     var card=$("#q"+i), tmp=document.createElement("div"); tmp.innerHTML=qHTML(i,"practice"); card.replaceWith(tmp.firstChild);
     var st=stats(cur.code); $("#pDone").textContent=st.done; $("#pRight").textContent=st.right;
-    if(st.done===50) toast("🎉 Sheet complete — "+st.right+"/50 correct!");
+    if(st.done===cur.q.length) toast("🎉 Sheet complete — "+st.right+"/"+cur.q.length+" correct!");
   };
 }
 /* ---------- timed test ---------- */
@@ -470,14 +473,12 @@ function renderTestIntro(){
   $("#pane").innerHTML='<div class="result glass"><div style="font-size:40px">⏱</div><h3>Timed self-test</h3>'+
    '<p style="color:var(--muted);margin-top:6px;max-width:520px;margin-inline:auto;font-size:14px;line-height:1.6">Answers are hidden until you submit — just like the real CBT. Choose a length. Time is about 1 minute 12 seconds per question (CBT-II: 100 questions in 120 minutes).</p>'+
    '<div class="row" style="margin-top:16px">'+
-   '<button class="btn" data-n="L1">Level 1 · 15 Qs · 18 min</button>'+
-   '<button class="btn" data-n="L2">Level 2 · 20 Qs · 24 min</button>'+
-   '<button class="btn" data-n="L3">Level 3 · 15 Qs · 18 min</button>'+
-   '<button class="btn gold" data-n="all">Full sheet · 50 Qs · 60 min</button></div></div>';
+   LEVELS.map(function(L){ var R=lr(L), n=R[1]-R[0]; return '<button class="btn" data-n="'+L[0]+'">Level '+L[0].slice(1)+' · '+n+' Qs · '+Math.round(n*1.2)+' min</button>'; }).join("")+
+   '<button class="btn gold" data-n="all">Full sheet · '+cur.q.length+' Qs · '+Math.round(cur.q.length*1.2)+' min</button></div></div>';
   Array.prototype.forEach.call(document.querySelectorAll("#pane [data-n]"),function(b){b.onclick=function(){startTest(b.getAttribute("data-n"));};});
 }
 function startTest(which){
-  var idx=[]; LEVELS.forEach(function(L){ if(which==="all"||which===L[0]) for(var i=L[2];i<L[3];i++) idx.push(i); });
+  var idx=[]; LEVELS.forEach(function(L){ if(which==="all"||which===L[0]){ var R=lr(L); for(var i=R[0];i<R[1];i++) idx.push(i); } });
   test={idx:idx,ans:{},left:Math.round(idx.length*72),done:false};
   var h='<div class="pbar glass"><span class="timer" id="tm"></span><span class="stat">Answered <b id="tA">0</b>/'+idx.length+'</span><span class="sp"></span><button class="btn green" id="tSub">Submit test</button></div><div id="qs">';
   var lastP=null;

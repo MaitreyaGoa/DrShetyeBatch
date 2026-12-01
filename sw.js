@@ -2,7 +2,7 @@
    Strategy: NETWORK FIRST for everything on excelbicholim.in, so new tests and
    config.js changes appear immediately. The cache is only used when offline.
    Bump VERSION only if you change this file's logic. */
-var VERSION = "eb-v5";
+var VERSION = "eb-v6";
 var CORE = [
   "/", "/index.html", "/site.css", "/pages.css", "/site-shell.js", "/styles.css", "/config.js",
   "/tests.html", "/tests-page.js", "/study.html", "/study-page.js", "/study-progress.js",

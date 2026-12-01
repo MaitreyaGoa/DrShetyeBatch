@@ -312,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var pr = EBStudy.practice(), tried = 0; Object.keys(pr).forEach(function(k){ tried += pr[k]; });
     var r = document.getElementById('hpRead'), p = document.getElementById('hpPrac'), note = document.getElementById('hpNote');
     if (r) r.style.width = (all ? Math.round(read * 100 / all) : 0) + '%';
-    if (p) p.style.width = Math.min(100, Math.round(tried * 100 / 900)) + '%';
+    if (p) p.style.width = Math.min(100, Math.round(tried * 100 / 1620)) + '%';
     if (note) note.textContent = (window.ExcelAuth && ExcelAuth.user) ? (read + ' chapters read · ' + tried + ' practice questions tried') : 'Sign in with Google to save your progress';
   }
   homeProgress();
