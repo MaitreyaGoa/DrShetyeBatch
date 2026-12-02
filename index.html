@@ -11,9 +11,16 @@
   <link rel="stylesheet" href="site.css"/>
   <style>
   /* Home: five section tiles */
-  .t-s7{grid-column:span 7;} .t-s5{grid-column:span 5;} .t-s4{grid-column:span 4;}
-  @media(max-width:1060px){.t-s7,.t-s5{grid-column:span 12;}.t-s4{grid-column:span 6;}}
-  @media(max-width:640px){.t-s4{grid-column:span 12;}}
+  .t-s7{grid-column:span 7;} .t-s5{grid-column:span 5;} .t-s4{grid-column:span 4;} .t-s6{grid-column:span 6;}
+  .t-tet{color:#fff;text-decoration:none;position:relative;overflow:hidden}
+  .t-tet.g{background:radial-gradient(420px 220px at 100% 0%,rgba(232,182,52,.35),transparent 60%),linear-gradient(135deg,#0E1A4A,#1B2A6B 55%,#2A3F96)}
+  .t-tet.c{background:radial-gradient(420px 220px at 100% 0%,rgba(52,199,89,.3),transparent 60%),linear-gradient(135deg,#0B3B2E,#13614A 55%,#1E7A5C)}
+  .t-tet p{color:rgba(255,255,255,.82);font-size:13px;line-height:1.5}
+  .t-tet .chiprow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff}
+  .t-tet .when{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:#E8B634;color:#0E1A4A}
+  .t-tet .big{position:absolute;right:18px;top:14px;font-size:44px;opacity:.9}
+  @media(max-width:1060px){.t-s7,.t-s5{grid-column:span 12;}.t-s4,.t-s6{grid-column:span 6;}}
+  @media(max-width:640px){.t-s4,.t-s6{grid-column:span 12;}}
   .sec-tile{display:flex;flex-direction:column;gap:8px;}
   .sec-tile .num{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;}
   .sec-tile h3{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.6px;line-height:1.1;}
@@ -131,6 +138,24 @@
         <h3>Learn → Practise → Test</h3>
         <div class="subj" style="font-size:12.5px;opacity:.9">Notes, practice at three levels with instant answers, then timed tests.</div>
         <div class="chiprow"><span>Maths</span><span>Reasoning</span><span>English</span><span>Konkani</span><span>History of Goa</span><span>Geography of Goa</span><span>Traffic Rules</span></div>
+      </a>
+
+      <!-- Teacher Eligibility Tests: GTET & CTET portal (tet.html) -->
+      <a href="tet.html#gtet" class="tile t-tet g t-s6 sec-tile reveal">
+        <span class="big" aria-hidden="true">🌴</span>
+        <span class="num" style="color:var(--gold)">For Goa teachers · GTET</span>
+        <h3>GTET — Goa TET</h3>
+        <p>Exam guide, study notes, practice and full mocks for Paper I &amp; Paper II — English + Konkani/Marathi.</p>
+        <div class="chiprow"><span>Apply 1–15 Dec</span><span>Exam 9–10 Jan 2027</span><span>Full mocks</span></div>
+        <span class="when">Open GTET portal →</span>
+      </a>
+      <a href="tet.html#ctet" class="tile t-tet c t-s6 sec-tile reveal">
+        <span class="big" aria-hidden="true">🎓</span>
+        <span class="num" style="color:#9BE7B5">For teachers · CTET</span>
+        <h3>CTET — Central TET</h3>
+        <p>CBSE pattern, previous year papers, notes and full mocks with Konkani or Marathi as Language II.</p>
+        <div class="chiprow"><span>Exam 12–13 Dec 2026</span><span>Previous papers</span><span>Full mocks</span></div>
+        <span class="when" style="background:#34C759;color:#0B3B2E">Open CTET portal →</span>
       </a>
 
       <!-- 3 · Classes -->

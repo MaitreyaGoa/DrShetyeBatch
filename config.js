@@ -1570,6 +1570,159 @@ var CAT_TESTS = [
 // 28–29 Nov session tests — removed (Dec 2026). Kept empty so older pages keep working.
 var SESSION_TESTS = [];
 
+// ══════════════════════════════════════════════════════════
+// TEACHER ELIGIBILITY TESTS — GTET (GBSHSE) & CTET (CBSE)
+// Full study portal: tet.html · 150 Qs · 150 min · 1 mark each · no negative marking
+// Each mock comes in Konkani / Marathi Language-II versions; Paper II also in
+// Maths & Science / Social Studies streams. Listed bottom-up (pages show newest-first).
+// ══════════════════════════════════════════════════════════
+var TET_TESTS = [
+  {
+    id:          "tet_ctet_p2_m1_ss_mar",
+    title:       "CTET Paper II Mock 1 · Social Studies (Marathi)",
+    description: "CTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Marathi 30 · Social Studies 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Marathi (Language II)": 30, "Social Studies": 60 },
+    questionsFile: "questions/tet_ctet_p2_m1_ss_mar.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_ctet_p2_m1_ss_kon",
+    title:       "CTET Paper II Mock 1 · Social Studies (Konkani)",
+    description: "CTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Konkani 30 · Social Studies 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Konkani (Language II)": 30, "Social Studies": 60 },
+    questionsFile: "questions/tet_ctet_p2_m1_ss_kon.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_ctet_p2_m1_ms_mar",
+    title:       "CTET Paper II Mock 1 · Maths & Science (Marathi)",
+    description: "CTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Marathi 30 · Maths & Science 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Marathi (Language II)": 30, "Mathematics": 30, "Science": 30 },
+    questionsFile: "questions/tet_ctet_p2_m1_ms_mar.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_ctet_p2_m1_ms_kon",
+    title:       "CTET Paper II Mock 1 · Maths & Science (Konkani)",
+    description: "CTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Konkani 30 · Maths & Science 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Konkani (Language II)": 30, "Mathematics": 30, "Science": 30 },
+    questionsFile: "questions/tet_ctet_p2_m1_ms_kon.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_ctet_p1_m1_mar",
+    title:       "CTET Paper I Mock 1 (Marathi)",
+    description: "CTET Paper I · Classes I–V · CDP 30 · English 30 · Marathi 30 · Maths 30 · EVS 30 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Marathi (Language II)": 30, "Mathematics": 30, "Environmental Studies": 30 },
+    questionsFile: "questions/tet_ctet_p1_m1_mar.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_ctet_p1_m1_kon",
+    title:       "CTET Paper I Mock 1 (Konkani)",
+    description: "CTET Paper I · Classes I–V · CDP 30 · English 30 · Konkani 30 · Maths 30 · EVS 30 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Konkani (Language II)": 30, "Mathematics": 30, "Environmental Studies": 30 },
+    questionsFile: "questions/tet_ctet_p1_m1_kon.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_gtet_p2_m1_ss_mar",
+    title:       "GTET Paper II Mock 1 · Social Studies (Marathi)",
+    description: "GTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Marathi 30 · Social Studies 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Marathi (Language II)": 30, "Social Studies": 60 },
+    questionsFile: "questions/tet_gtet_p2_m1_ss_mar.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_gtet_p2_m1_ss_kon",
+    title:       "GTET Paper II Mock 1 · Social Studies (Konkani)",
+    description: "GTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Konkani 30 · Social Studies 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Konkani (Language II)": 30, "Social Studies": 60 },
+    questionsFile: "questions/tet_gtet_p2_m1_ss_kon.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_gtet_p2_m1_ms_mar",
+    title:       "GTET Paper II Mock 1 · Maths & Science (Marathi)",
+    description: "GTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Marathi 30 · Maths & Science 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Marathi (Language II)": 30, "Mathematics": 30, "Science": 30 },
+    questionsFile: "questions/tet_gtet_p2_m1_ms_mar.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_gtet_p2_m1_ms_kon",
+    title:       "GTET Paper II Mock 1 · Maths & Science (Konkani)",
+    description: "GTET Paper II · Classes VI–VIII · CDP 30 · English 30 · Konkani 30 · Maths & Science 60 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Konkani (Language II)": 30, "Mathematics": 30, "Science": 30 },
+    questionsFile: "questions/tet_gtet_p2_m1_ms_kon.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_gtet_p1_m1_mar",
+    title:       "GTET Paper I Mock 1 (Marathi)",
+    description: "GTET Paper I · Classes I–V · CDP 30 · English 30 · Marathi 30 · Maths 30 · EVS 30 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Marathi (Language II)": 30, "Mathematics": 30, "Environmental Studies": 30 },
+    questionsFile: "questions/tet_gtet_p1_m1_mar.js",
+    added:       "2026-12-03",
+    live:        true
+  },
+  {
+    id:          "tet_gtet_p1_m1_kon",
+    title:       "GTET Paper I Mock 1 (Konkani)",
+    description: "GTET Paper I · Classes I–V · CDP 30 · English 30 · Konkani 30 · Maths 30 · EVS 30 · 150 Qs · No negative marking",
+    password:    "excelbicholim",
+    duration:    9000,
+    totalMarks:  150,
+    sections:    { "Child Development & Pedagogy": 30, "English (Language I)": 30, "Konkani (Language II)": 30, "Mathematics": 30, "Environmental Studies": 30 },
+    questionsFile: "questions/tet_gtet_p1_m1_kon.js",
+    added:       "2026-12-03",
+    live:        true
+  }
+];
+
 var ALL_TESTS = (GSSC_TESTS       || [])
   .concat(GPSC_TESTS         || [])
   .concat(DAILY_TESTS        || [])
@@ -1580,6 +1733,7 @@ var ALL_TESTS = (GSSC_TESTS       || [])
   .concat(SPECIAL_TESTS      || [])
   .concat(SCHOLARSHIP_TESTS  || [])
   .concat(CAT_TESTS          || [])
+  .concat(TET_TESTS          || [])
   .concat(SESSION_TESTS      || []);
 
 
@@ -1603,6 +1757,14 @@ var EXAM_GROUPS = [
   { key: "jso", body: "GPSC", short: "JSO Pre-Screening", title: "GPSC JSO Pre-Screening",
     tag: "GPSC", sub: "Junior Scale Officer pre-screening — reasoning and English comprehension.",
     from: "GPSC_TESTS", pyq: /^pyq_gpsc_/, study: ["reasoning", "english"] },
+  { key: "gtet", body: "Teacher Eligibility (TET)", short: "GTET · Goa TET", title: "GTET — Goa Teacher Eligibility Test",
+    tag: "GBSHSE · GTET January 2027", sub: "Paper I (Classes I–V) and Paper II (Classes VI–VIII) full mocks on the official pattern. Notes, practice and exam guide: excelbicholim.in/tet.html",
+    pattern: "150 MCQs · 150 marks · 2½ hours · no negative marking · English (Language I) + Konkani or Marathi (Language II) · pass 60% (55% SC/ST/OBC/PwD)",
+    from: "TET_TESTS", match: /^tet_gtet_/ },
+  { key: "ctet", body: "Teacher Eligibility (TET)", short: "CTET · Central TET", title: "CTET — Central Teacher Eligibility Test",
+    tag: "CBSE · CTET", sub: "Paper I and Paper II full mocks on the CBSE pattern, with Konkani or Marathi as Language II. Notes, practice and exam guide: excelbicholim.in/tet.html#ctet",
+    pattern: "150 MCQs · 150 marks · 2½ hours · no negative marking · pass 60%",
+    from: "TET_TESTS", match: /^tet_ctet_/ },
   { key: "cat", body: "Other exams", short: "CAT / IIM", title: "CAT Preparation",
     tag: "CAT / IIM", sub: "Full-length CAT mocks in the real CAT exam interface.", from: "CAT_TESTS" },
   { key: "pyq", body: "Across all exams", short: "Previous Year Papers", title: "Previous Year Papers",
