@@ -1633,10 +1633,12 @@ var STUDY_SUBJECTS = [
 
 // Results section — newest first. Add a new result portal at the top.
 var RESULT_PORTALS = [
+  { group: "GSSC Advt. No. 2 of 2026 · Goa Police & Forest", title: "CBT-II Eligibility — All 7 Official Lists (1 Dec)",
+    desc: "PC Male · PC Female · PC Armed · Platoon Cdr · Forest Guard · Round Forester · RFO — rank finder, cut-offs, seats · CBT-II 20 Dec", url: "PCcbt2.html", style: "red", badge: "New · 1 Dec 2026" },
   { group: "GSSC Advt. No. 3 of 2026 · LDC", title: "LDC CBT-I Provisional Result — Rank Finder",
-    desc: "LDC · DTP Operator · DEO · Junior Assistant — search your name and see your rank", url: "LDCresult.html", style: "red", badge: "Latest" },
+    desc: "LDC · DTP Operator · DEO · Junior Assistant — search your name and see your rank", url: "LDCresult.html", style: "glass", badge: "LDC" },
   { group: "GSSC Advt. No. 2 of 2026 · Goa Police, Jail & Forest", title: "CBT-II Eligibility Analyser",
-    desc: "Your rank in all 11 lists · seats · cut-offs · rank after higher-post removal", url: "CBT2eligibility.html", style: "dark", badge: "CBT-II" },
+    desc: "Your rank in all 11 lists · PC Male now from the official 1 Dec list · rank after higher-post removal", url: "CBT2eligibility.html", style: "dark", badge: "CBT-II" },
   { group: "GSSC Advt. No. 2 of 2026 · Goa Police, Jail & Forest", title: "PET Eligibility Lists",
     desc: "All posts in one place · search, filter and sort", url: "PCresult.html", style: "glass", badge: "PET" },
   { group: "ExcelBicholim", title: "ExcelBicholim Merit List",
