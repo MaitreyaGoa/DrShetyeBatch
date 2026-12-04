@@ -93,7 +93,7 @@
     }
     if (s.wordpower) {
       h += '<div class="lvl-h">VOCABULARY · SYNONYMS · ANTONYMS</div><a class="lrow" href="word-power.html" style="background:linear-gradient(90deg,#E8F5EC,#fff);border-color:#BFE3C8">' +
-        '<span>🧠 <b>Word Power</b> — vocabulary through roots<br/><small class="muted" style="font-weight:500">20 lessons · 250+ words · games &amp; tests</small></span><span class="r" style="color:var(--green)">Open →</span></a>';
+        '<span>🧠 <b>Word Power</b> — vocabulary through roots<br/><small class="muted" style="font-weight:500">30 lessons · 380+ words · games &amp; tests</small></span><span class="r" style="color:var(--green)">Open →</span></a>';
     }
     if (s.book) {
       var b = (window.PDF_RESOURCES || []).filter(function (r) { return r.title === s.book; })[0];
