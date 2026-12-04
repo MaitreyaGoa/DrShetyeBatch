@@ -1788,7 +1788,7 @@ var STUDY_SUBJECTS = [
   { id: "reasoning", group: "aptitude", name: "Reasoning",        sheets: "Reasoning", tests: "reasoning",
     vis: "A → C → E → ?", visBg: "#FFF4D6", visFg: "#9A6B00", desc: "11 topics · Series to syllogism, calendar & clock" },
   { id: "english",   group: "aptitude", name: "English",          sheets: "English", tests: "english",
-    vis: "Aa", visBg: "#E8F5EC", visFg: "#1E7A35", visFont: "Georgia,serif", book: "GOA SSC English Reference Book", desc: "10 topics · Comprehension, grammar, vocabulary, voice & narration" },
+    vis: "Aa", visBg: "#E8F5EC", visFg: "#1E7A35", visFont: "Georgia,serif", book: "GOA SSC English Reference Book", wordpower: true, desc: "10 topics · Comprehension, grammar, vocabulary, voice & narration" },
   { id: "konkani",   group: "aptitude", name: "Konkani",          sheets: "Konkani", tests: "konkani",
     vis: "कोंकणी", visBg: "#FDECEC", visFg: "#B3141A", desc: "6 topics · Script, vocabulary, grammar, sentences, literature & culture" }
 ];

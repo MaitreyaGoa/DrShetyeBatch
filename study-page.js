@@ -91,6 +91,10 @@
       h += ws.map(function (w) { return '<a class="lrow" href="police-study.html#ws/' + w.code + '/learn"><span>' + esc(w.title) + '</span><span class="r muted">Concepts →</span></a>'; }).join("");
       if (!ws.length && s.sheets) h += '<div class="muted">Loading topics…</div>';
     }
+    if (s.wordpower) {
+      h += '<div class="lvl-h">VOCABULARY · SYNONYMS · ANTONYMS</div><a class="lrow" href="word-power.html" style="background:linear-gradient(90deg,#E8F5EC,#fff);border-color:#BFE3C8">' +
+        '<span>🧠 <b>Word Power</b> — vocabulary through roots<br/><small class="muted" style="font-weight:500">10 lessons · 120+ words · games &amp; tests</small></span><span class="r" style="color:var(--green)">Open →</span></a>';
+    }
     if (s.book) {
       var b = (window.PDF_RESOURCES || []).filter(function (r) { return r.title === s.book; })[0];
       if (b) h += '<div class="lvl-h">REFERENCE BOOK</div><a class="lrow" href="' + esc(b.url) + '" target="_blank" rel="noopener"><span>📘 ' + esc(b.title) + '</span><span class="r muted">Open PDF ↗</span></a>';
