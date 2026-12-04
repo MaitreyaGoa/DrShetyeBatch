@@ -134,7 +134,7 @@
     h += '<div class="cap" style="margin-top:22px">Revise everything</div><div class="wp-grid">' +
       '<a class="card-g wp-les" href="#roots"><div class="n">INDEX</div><h3>All roots</h3><p>Every root from every lesson in one table</p></a>' +
       '<a class="card-g wp-les" href="#flash/all"><div class="n">FLASHCARDS</div><h3>All words</h3><p>Shuffle and revise every word</p></a>' +
-      '<a class="card-g wp-les" href="#mega"><div class="n">TEST</div><h3>Grand test · 25 Qs</h3><p>Mixed questions from all lessons</p></a></div>';
+      '<a class="card-g wp-les" href="#mega"><div class="n">TEST</div><h3>Grand test · 30 Qs</h3><p>Mixed questions from all lessons</p></a></div>';
     app.innerHTML = h;
   }
 
@@ -300,13 +300,22 @@
       return q("The root “" + r[0] + "” means —", [r[1]].concat(distract(allRoots.map(function (x) { return x[1]; }), r[1], 3)), r[1], "Seen in: " + r[3] + ".");
     });
   }
+  // every term that shares a synonym/antonym group with w — never used as a wrong option
+  var GROUPS = null;
+  function related(w) {
+    if (!GROUPS) { GROUPS = []; L.forEach(function (x) { x.words.forEach(function (v) { GROUPS.push([v.w].concat(v.syn || [])); if (v.ant && v.ant.length) GROUPS.push(v.ant.slice()); GROUPS.push([v.w].concat(v.ant || [])); }); }); }
+    var mine = {}; [w.w].concat(w.syn || [], w.ant || []).forEach(function (t) { mine[t.toLowerCase()] = 1; });
+    var out = {};
+    GROUPS.forEach(function (g) { if (g.some(function (t) { return mine[t.toLowerCase()]; })) g.forEach(function (t) { out[t.toLowerCase()] = 1; }); });
+    return Object.keys(out);
+  }
   function synQs(l, n) {
     var out = [], ws = shuffle(l.words.filter(function (w) { return (w.syn && w.syn.length) || (w.ant && w.ant.length); }));
     var pool = []; L.forEach(function (x) { x.words.forEach(function (w) { pool = pool.concat(w.syn || [], w.ant || [], [w.w]); }); });
     ws.forEach(function (w) {
       var useAnt = w.ant && w.ant.length && (!w.syn.length || Math.random() < .5);
-      var list = useAnt ? w.ant : w.syn, ans = list[0], avoid = (w.syn || []).concat(w.ant || [], [w.w]);
-      var d = distract(pool.filter(function (x) { return avoid.indexOf(x) < 0; }), ans, 3);
+      var list = useAnt ? w.ant : w.syn, ans = list[0], avoid = related(w);
+      var d = distract(pool.filter(function (x) { return avoid.indexOf(x.toLowerCase()) < 0; }), ans, 3);
       out.push(q("Choose the " + (useAnt ? "ANTONYM (opposite)" : "SYNONYM (similar meaning)") + " of “" + w.w + "”.", [ans].concat(d), ans, w.w + ": " + w.m));
     });
     return out.slice(0, n);
@@ -368,7 +377,7 @@
     else if (h[0] === "g") game(+h[1], h[2]);
     else if (h[0] === "roots") rootsIndex();
     else if (h[0] === "flash") { app.innerHTML = crumb("Flashcards") + '<h1 class="section-title" style="font-size:clamp(1.4rem,3vw,2rem)">All flashcards</h1><div id="body"></div>'; flash(allWords(), document.getElementById("body"), "#"); }
-    else if (h[0] === "mega") { app.innerHTML = crumb("Grand test") + '<h1 class="section-title" style="font-size:clamp(1.4rem,3vw,2rem)">Grand test · Lessons 1–' + L.length + '</h1><div id="body"></div>'; test(null, document.getElementById("body"), buildTest(L, 25), function (r, n) { mark("mega", "test", [r, n]); }, "#"); }
+    else if (h[0] === "mega") { app.innerHTML = crumb("Grand test") + '<h1 class="section-title" style="font-size:clamp(1.4rem,3vw,2rem)">Grand test · Lessons 1–' + L.length + '</h1><div id="body"></div>'; test(null, document.getElementById("body"), buildTest(L, 30), function (r, n) { mark("mega", "test", [r, n]); }, "#"); }
     else home();
   }
   window.addEventListener("hashchange", route);
