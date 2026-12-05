@@ -61,6 +61,24 @@
         '<span class="bar" style="display:block;margin-top:6px"><i style="width:' + p + '%"></i></span><small class="muted">' + esc(parts.join(" · ")) + "</small></span>" +
         '<span class="r" style="font-weight:800;color:var(--navy)">' + p + "%</span></a>";
     });
+    // Course modules saved through EBStudy.setMod (Word Power, English in 10 Days)
+    function modRow(href, name, p, detail) {
+      return '<a class="lrow" href="' + href + '" style="flex-wrap:wrap"><span style="flex:1 1 200px">' + esc(name) +
+        '<span class="bar" style="display:block;margin-top:6px"><i style="width:' + p + '%"></i></span><small class="muted">' + esc(detail) + "</small></span>" +
+        '<span class="r" style="font-weight:800;color:var(--navy)">' + p + "%</span></a>";
+    }
+    if (S.getMod) {
+      var e10 = S.getMod("eng10"), eRead = 0, eTest = 0, eSum = 0;
+      for (var di = 1; di <= 10; di++) { var dd = e10["d" + di] || {}; if (dd.read) eRead++; if (dd.test) { eTest++; eSum += dd.test[0] / dd.test[1]; } }
+      if (eRead || e10.mock) {
+        var eDet = eRead + "/10 days studied · " + eTest + "/10 day tests" + (eTest ? " (avg " + Math.round(eSum * 100 / eTest) + "%)" : "") + (e10.mock && e10.mock.test ? " · mock best " + e10.mock.test[0] + "/" + e10.mock.test[1] : "");
+        rows += modRow("english-cbt2.html", "English in 10 Days (CBT-II)", Math.round((eRead + eTest) * 5), eDet);
+      }
+      var wp = S.getMod("wp"), wl = Object.keys(wp).filter(function (k) { return /^\d+$/.test(k); }), wStart = 0, wPass = 0, wGames = 0;
+      wl.forEach(function (k) { var r = wp[k] || {}; if (r.read) wStart++; if (r.test && r.test[0] >= 8) wPass++; wGames += Object.keys(r.games || {}).length; });
+      var wTotal = (window.WP_TOTAL || 100);
+      if (wStart || wPass) rows += modRow("word-power.html", "Word Power (vocabulary)", Math.round(wPass * 100 / wTotal), wPass + "/" + wTotal + " lessons passed · " + wStart + " started · " + wGames + " games done" + (wp.mega && wp.mega.test ? " · grand test best " + wp.mega.test[0] + "/" + wp.mega.test[1] : ""));
+    }
     return { rows: rows, chaptersRead: chaptersRead, chaptersAll: chaptersAll, qDone: qDone, qAll: qAll };
   }
 

@@ -92,6 +92,8 @@
       if (!ws.length && s.sheets) h += '<div class="muted">Loading topics…</div>';
     }
     if (s.wordpower) {
+      h += '<div class="lvl-h">CBT-II ENGLISH · 10-DAY COURSE</div><a class="lrow" href="english-cbt2.html" style="background:linear-gradient(90deg,#EAF0FF,#fff);border-color:#C9D6FF">' +
+        '<span>📘 <b>English in 10 Days</b> — complete CBT-II English course<br/><small class="muted" style="font-weight:500">Grammar · vocabulary · error spotting · cloze · comprehension · 262 questions · full mock</small></span><span class="r" style="color:var(--navy)">Open →</span></a>';
       h += '<div class="lvl-h">VOCABULARY · SYNONYMS · ANTONYMS</div><a class="lrow" href="word-power.html" style="background:linear-gradient(90deg,#E8F5EC,#fff);border-color:#BFE3C8">' +
         '<span>🧠 <b>Word Power</b> — vocabulary through roots<br/><small class="muted" style="font-weight:500">100 lessons · 1,290+ words · games &amp; tests</small></span><span class="r" style="color:var(--green)">Open →</span></a>';
     }

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>English in 10 Days – CBT-II English · ExcelBicholim</title>
+  <meta name="description" content="10-day English study module for GSSC CBT-II (Test of English Language & Comprehension): grammar, vocabulary, error spotting, cloze, comprehension, practice and timed tests."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#0b1f66"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Excel Bicholim"/>
+  <script src="/pwa.js" defer></script>
+  <style>
+    .e-crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+    .e-crumb a{color:var(--navy-3);text-decoration:none;font-weight:600}
+    .e-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+    .e-day{display:block;text-decoration:none;color:var(--ink);position:relative;padding:16px}
+    .e-day .n{font:800 12px var(--font);color:var(--green);letter-spacing:1px}
+    .e-day h3{font:800 16.5px var(--display);color:var(--navy-2);margin:4px 0}
+    .e-day p{font-size:12.5px;color:var(--muted);margin:0}
+    .e-day .st{position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:700}
+    .ok{color:var(--green)} .bad{color:#C62828} .muted{color:var(--muted)}
+    .e-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px;position:sticky;top:calc(var(--head-h) + 4px);z-index:5;padding:6px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);width:fit-content;max-width:100%}
+    .note{margin-top:12px;padding:16px}
+    .note h3{font:800 17px var(--display);color:var(--navy-2);margin:0 0 8px}
+    .note p,.note li{font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+    .note ul,.note ol{padding-left:20px;margin:6px 0}
+    .note li{margin:4px 0}
+    .nt{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0;display:block;overflow-x:auto}
+    .nt th,.nt td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .nt th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);background:rgba(16,24,40,.03)}
+    .tip{background:#E8F5EC;border-radius:10px;padding:9px 11px;color:#1E5B2E;font-size:13.5px!important}
+    .goal{border-left:4px solid var(--gold);background:rgba(255,248,225,.85);font-size:14px;line-height:1.55}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .chips a{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#EAF0FF;color:var(--navy);text-decoration:none}
+    .psg{background:#FFFDF5;border:1px solid #F1E4B8;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;color:var(--ink-2);margin-bottom:10px;max-height:46vh;overflow:auto}
+    .qtxt{font-size:15.5px;font-weight:600;line-height:1.5;margin:4px 0 6px;white-space:pre-line}
+    .opt{display:block;width:100%;text-align:left;padding:11px 13px;margin:7px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 14.5px var(--font);color:var(--ink);cursor:pointer}
+    .opt.sel{border-color:var(--blue);background:#E6F4FF}
+    .opt.right{border-color:var(--green);background:#E8F5EC}
+    .opt.wrong{border-color:#C62828;background:#FDECEC}
+    .opt:disabled{cursor:default}
+    .why{font-size:13.5px;color:var(--ink-2);background:#F4F6FB;border-radius:10px;padding:9px 11px;margin-top:6px}
+    .bar{height:6px;border-radius:9px;background:rgba(16,24,40,.08);overflow:hidden}
+    .bar i{display:block;height:100%;background:var(--green)}
+    .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap}
+    .btn{border:0;border-radius:12px;padding:10px 16px;font:700 14px var(--font);cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-block}
+    .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+    .btn.gold{background:var(--gold);color:var(--navy-2)}
+    .timer{font:800 15px var(--display);color:var(--navy-2)}
+    .timer.low{color:#C62828}
+    .pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .pal button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--font);cursor:pointer}
+    .pal button.done{background:#E6F4FF;border-color:var(--blue)}
+    .pal button.cur{outline:2px solid var(--navy)}
+    .score{font:800 34px var(--display);color:var(--navy-2)}
+    .rv{border-bottom:1px solid var(--line);padding:10px 0}
+    .rv:last-child{border-bottom:0}
+  </style>
+</head>
+<body data-page="study">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page" id="app"></main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="study-progress.js"></script>
+<script src="english-cbt2-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var E = window.ENG10, D = E.days, app = document.getElementById("app"), ES = window.EBStudy;
+  var timerId = null;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // ── progress: saved via study-progress.js (this phone + Google account → My Progress) ──
+  var LKEY = "eb_eng10_v1";
+  function P() { if (ES) return ES.getMod("eng10"); try { return JSON.parse(localStorage.getItem(LKEY)) || {}; } catch (e) { return {}; } }
+  function save(p) { if (ES) return ES.setMod("eng10", p); try { localStorage.setItem(LKEY, JSON.stringify(p)); } catch (e) {} }
+  function mark(key, field, val) {
+    var p = P(); p[key] = p[key] || {};
+    if (field === "test" || field === "prac") { var o = p[key][field]; if (!o || val[0] / val[1] >= o[0] / o[1]) p[key][field] = val; }
+    else p[key][field] = val;
+    p[key].at = Date.now(); save(p);
+  }
+  if (ES) ES.onChange(function () { if (!location.hash || location.hash === "#") home(); });
+
+  // Prepare a question for display: shuffle options, except A/B/C/D answer-part questions (kept in order).
+  function prep(q) {
+    var parts = q.o.every(function (x) { return /^[A-D]$/.test(x); });
+    var o = parts ? q.o.slice().sort() : shuffle(q.o);
+    return { q: q.q, p: q.p, e: q.e, o: o, a: o.indexOf(q.o[0]), parts: parts };
+  }
+  function label(x, k) { return x.parts ? "Part " + x.o[k] + (x.o[k] === "D" ? " (No error)" : "") : String.fromCharCode(65 + k) + ". " + esc(x.o[k]); }
+  function crumb(extra) { return '<div class="e-crumb"><a href="study.html">Study Material</a> › <a href="study.html#english">English</a> › ' + (extra ? '<a href="#">English in 10 Days</a> › ' + extra : "English in 10 Days") + "</div>"; }
+  function dayOf(id) { return D.filter(function (d) { return d.id === id; })[0]; }
+  function passage(d, pid) { return pid && d.passages && d.passages[pid] ? '<div class="psg"><b>Passage ' + esc(pid) + "</b><br/>" + esc(d.passages[pid]) + "</div>" : ""; }
+
+  // ── home ──
+  function home() {
+    stopTimer();
+    var p = P(), done = 0;
+    D.forEach(function (d) { if ((p["d" + d.id] || {}).test) done++; });
+    var h = crumb() + '<span class="eyebrow">English · CBT-II</span><h1 class="section-title">English in 10 Days</h1>' +
+      '<p class="section-sub">A complete, day-by-day course for the <b>Test of English Language &amp; Comprehension (20 marks)</b> in GSSC CBT-II — Police Constable, Armed Police, Warden, Matron, Platoon Commander, Forest Guard and other Advt. 2/2026 posts.</p>' +
+      '<div class="card-g goal"><b>How to use it.</b> ' + esc(E.plan) + ' Each day: <b>Learn</b> the notes → <b>Practice</b> with instant explanations → <b>Test</b> (timed). Finish with the <b>Full Mock</b>: 20 questions in 20 minutes. Your progress shows in <a href="progress.html">My Progress</a>.</div>' +
+      '<div class="cap" style="margin-top:18px">Your progress · ' + done + " of 10 days tested</div>" +
+      '<div class="bar" style="max-width:320px"><i style="width:' + done * 10 + '%"></i></div><div class="e-grid">';
+    h += D.map(function (d) {
+      var r = p["d" + d.id] || {}, st = "";
+      if (r.test) st = '<span class="st ' + (r.test[0] / r.test[1] >= 0.7 ? "ok" : "muted") + '">' + (r.test[0] / r.test[1] >= 0.7 ? "✓ " : "") + r.test[0] + "/" + r.test[1] + "</span>";
+      else if (r.read) st = '<span class="st muted">Started</span>';
+      return '<a class="card-g e-day" href="#d/' + d.id + '">' + st + '<div class="n">DAY ' + d.id + " · " + esc(d.tag).toUpperCase() + "</div><h3>" + esc(d.title) + "</h3><p>" +
+        d.notes.length + " lessons · " + (d.practice || []).length + " practice · " + (d.test || []).length + "-question test</p></a>";
+    }).join("");
+    var m = p.mock || {};
+    h += '<a class="card-g e-day" href="#mock" style="background:linear-gradient(135deg,#1B2A6B,#2A3F96);color:#fff">' +
+      (m.test ? '<span class="st" style="color:#FFD86B">Best ' + m.test[0] + "/" + m.test[1] + "</span>" : "") +
+      '<div class="n" style="color:#FFD86B">FULL MOCK</div><h3 style="color:#fff">CBT-II English Mock · 20 Qs</h3><p style="color:rgba(255,255,255,.8)">20 minutes · all topics · just like the exam section</p></a></div>' +
+      '<div class="card-g" style="margin-top:14px;font-size:14px">🧠 Build vocabulary daily with <a href="word-power.html"><b>Word Power</b></a> — 100 lessons of root-based vocabulary with games.</div>';
+    app.innerHTML = h;
+  }
+
+  // ── day page ──
+  var TABS = [["learn", "1 · Learn"], ["practice", "2 · Practice"], ["test", "3 · Test"]];
+  function day(id, tab) {
+    stopTimer();
+    var d = dayOf(id); if (!d) return home();
+    tab = tab || "learn";
+    app.innerHTML = crumb("Day " + d.id) + '<span class="eyebrow">Day ' + d.id + " of 10 · " + esc(d.tag) + "</span>" +
+      '<h1 class="section-title" style="font-size:clamp(1.4rem,3vw,2.1rem)">' + esc(d.title) + "</h1>" +
+      '<div class="e-tabs">' + TABS.map(function (t) { return '<a class="pill' + (t[0] === tab ? " on" : "") + '" href="#d/' + d.id + "/" + t[0] + '">' + t[1] + "</a>"; }).join("") + "</div>" +
+      '<div id="body"></div>';
+    var b = document.getElementById("body");
+    if (tab === "learn") learn(d, b);
+    else if (tab === "practice") practice(d, b);
+    else runTest(d.test, d, b, "d" + d.id, 60 * d.test.length, "#d/" + d.id + "/learn");
+  }
+
+  function learn(d, b) {
+    mark("d" + d.id, "read", 1);
+    var h = '<div class="card-g goal"><b>🎯 Today\'s goal:</b> ' + esc(d.goal) + "</div>";
+    h += d.notes.map(function (n) { return '<div class="card-g note"><h3>' + esc(n.h) + "</h3>" + n.html + "</div>"; }).join("");
+    if (d.links) {
+      var ids = [].concat.apply([], d.links), W = window.WP_TITLES || {};
+      h += '<div class="card-g note"><h3>🧠 Extra practice in Word Power</h3><p>Play the games in these lessons to lock in today\'s vocabulary:</p><div class="chips">' +
+        ids.map(function (i) { return '<a href="word-power.html#l/' + i + '">Lesson ' + i + "</a>"; }).join("") + "</div></div>";
+    }
+    if (d.passages) h += '<div class="card-g note"><h3>📄 Passages used in today\'s questions</h3>' + Object.keys(d.passages).map(function (k) { return passage(d, k); }).join("") + "</div>";
+    h += '<div class="nav-row"><a class="btn ghost" href="#">← All days</a><a class="btn" href="#d/' + d.id + '/practice">Start practice →</a></div>';
+    b.innerHTML = h; window.scrollTo(0, 0);
+  }
+
+  // ── practice: instant feedback ──
+  function practice(d, b) {
+    var qs = d.practice.map(prep), i = 0, right = 0;
+    function draw() {
+      var x = qs[i];
+      b.innerHTML = '<div class="card-g"><div class="bar"><i style="width:' + Math.round(i * 100 / qs.length) + '%"></i></div>' +
+        '<div class="muted" style="font-size:12px;margin:10px 0 6px">Practice ' + (i + 1) + " of " + qs.length + " · Score " + right + "</div>" + passage(d, x.p) +
+        '<p class="qtxt">' + esc(x.q) + "</p>" + x.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + label(x, k) + "</button>"; }).join("") +
+        '<div id="why"></div><div class="nav-row"><a class="btn ghost" href="#d/' + d.id + '/learn">Notes</a><button class="btn" id="nx" style="display:none">' + (i === qs.length - 1 ? "See result" : "Next →") + "</button></div></div>";
+      b.querySelectorAll(".opt").forEach(function (btn) {
+        btn.onclick = function () {
+          var k = +btn.getAttribute("data-k");
+          b.querySelectorAll(".opt").forEach(function (o) { o.disabled = true; });
+          b.querySelectorAll(".opt")[x.a].classList.add("right");
+          if (k === x.a) right++; else btn.classList.add("wrong");
+          document.getElementById("why").innerHTML = '<div class="why">' + (k === x.a ? '<b class="ok">✓ Correct.</b> ' : '<b class="bad">✗ Answer: ' + (x.parts ? "Part " + x.o[x.a] : esc(x.o[x.a])) + ".</b> ") + esc(x.e) + "</div>";
+          document.getElementById("nx").style.display = "";
+        };
+      });
+      document.getElementById("nx").onclick = function () {
+        i++; if (i < qs.length) { draw(); window.scrollTo(0, 0); return; }
+        mark("d" + d.id, "prac", [right, qs.length]);
+        b.innerHTML = result(right, qs.length, "Practice complete") +
+          '<div class="nav-row" style="justify-content:center"><a class="btn ghost" href="#d/' + d.id + '/practice" id="again">Practise again</a><a class="btn" href="#d/' + d.id + '/test">Take the timed test →</a></div>';
+        document.getElementById("again").onclick = function (e) { e.preventDefault(); practice(d, b); };
+      };
+    }
+    draw();
+  }
+
+  // ── timed test (no feedback until submit) ──
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function runTest(list, d, b, key, secs, back) {
+    stopTimer();
+    var qs = list.map(prep), ans = qs.map(function () { return -1; }), i = 0, left = secs, finished = false;
+    function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function draw() {
+      var x = qs[i];
+      b.innerHTML = '<div class="card-g"><div class="nav-row" style="margin-top:0"><span class="muted" style="font-size:12.5px">Question ' + (i + 1) + " of " + qs.length + '</span><span class="timer" id="tm">⏱ ' + fmt(left) + "</span></div>" +
+        passage(d, x.p) + '<p class="qtxt">' + esc(x.q) + "</p>" +
+        x.o.map(function (o, k) { return '<button class="opt' + (ans[i] === k ? " sel" : "") + '" data-k="' + k + '">' + label(x, k) + "</button>"; }).join("") +
+        '<div class="nav-row"><button class="btn ghost" id="pv"' + (i ? "" : " disabled") + '>← Prev</button>' +
+        (i < qs.length - 1 ? '<button class="btn" id="nx">Next →</button>' : '<button class="btn gold" id="sub">Submit test</button>') + "</div>" +
+        '<div class="pal">' + qs.map(function (_, k) { return '<button data-j="' + k + '" class="' + (ans[k] >= 0 ? "done" : "") + (k === i ? " cur" : "") + '">' + (k + 1) + "</button>"; }).join("") + "</div>" +
+        (i < qs.length - 1 ? '<div class="nav-row"><span></span><button class="btn gold" id="sub">Submit test</button></div>' : "") + "</div>";
+      b.querySelectorAll(".opt").forEach(function (btn) { btn.onclick = function () { ans[i] = +btn.getAttribute("data-k"); draw(); }; });
+      b.querySelectorAll(".pal button").forEach(function (pb) { pb.onclick = function () { i = +pb.getAttribute("data-j"); draw(); }; });
+      var pv = document.getElementById("pv"), nx = document.getElementById("nx");
+      if (pv) pv.onclick = function () { if (i) { i--; draw(); } };
+      if (nx) nx.onclick = function () { i++; draw(); };
+      document.getElementById("sub").onclick = function () {
+        var blank = ans.filter(function (a) { return a < 0; }).length;
+        if (blank && !confirmBox(blank)) return;
+        finish();
+      };
+    }
+    function confirmBox(n) { return window.confirm(n + " question" + (n > 1 ? "s are" : " is") + " unanswered. There is no negative marking — submit anyway?"); }
+    function finish() {
+      if (finished) return; finished = true; stopTimer();
+      var right = 0; qs.forEach(function (x, k) { if (ans[k] === x.a) right++; });
+      mark(key, "test", [right, qs.length]);
+      var rv = qs.map(function (x, k) {
+        var ok = ans[k] === x.a;
+        return '<div class="rv"><div class="muted" style="font-size:12px">Q' + (k + 1) + " · " + (ok ? '<b class="ok">Correct</b>' : ans[k] < 0 ? '<b class="bad">Not answered</b>' : '<b class="bad">Wrong</b>') + "</div>" +
+          '<div style="font-weight:600;font-size:14px;margin:3px 0;white-space:pre-line">' + esc(x.q) + "</div>" +
+          (ok ? "" : ans[k] >= 0 ? '<div style="font-size:13.5px" class="bad">Your answer: ' + (x.parts ? "Part " + x.o[ans[k]] : esc(x.o[ans[k]])) + "</div>" : "") +
+          '<div style="font-size:13.5px" class="ok">Correct answer: ' + (x.parts ? "Part " + x.o[x.a] : esc(x.o[x.a])) + '</div><div class="why">' + esc(x.e) + "</div></div>";
+      }).join("");
+      b.innerHTML = result(right, qs.length, key === "mock" ? "Mock complete" : "Test complete") +
+        '<div class="nav-row" style="justify-content:center"><button class="btn ghost" id="again">Retake</button><a class="btn" href="' + back + '">Back</a>' +
+        (key !== "mock" && +key.slice(1) < 10 ? '<a class="btn gold" href="#d/' + (+key.slice(1) + 1) + '">Next day →</a>' : "") + "</div>" +
+        '<div class="card-g" style="margin-top:14px"><h3 style="font:800 16px var(--display);color:var(--navy-2);margin:0 0 6px">Review answers</h3>' + rv + "</div>";
+      document.getElementById("again").onclick = function () { runTest(list, d, b, key, secs, back); };
+      window.scrollTo(0, 0);
+    }
+    timerId = setInterval(function () {
+      left--; var t = document.getElementById("tm");
+      if (t) { t.textContent = "⏱ " + fmt(Math.max(0, left)); if (left <= 60) t.classList.add("low"); }
+      if (left <= 0) finish();
+    }, 1000);
+    draw();
+  }
+
+  function result(r, n, title) {
+    var pct = Math.round(r * 100 / n);
+    var msg = pct >= 80 ? "Excellent — exam-ready on this topic." : pct >= 60 ? "Good. Revise the explanations for the ones you missed." : "Go back to the notes, then try again — you'll improve quickly.";
+    return '<div class="card-g" style="text-align:center"><div class="muted" style="font-weight:700">' + title + '</div><div class="score">' + r + " / " + n + '</div><p style="font-weight:700;color:var(--navy-2);margin:4px 0">' + pct + "% · " + msg + '</p><p class="muted" style="font-size:12.5px;margin:0">Best score saved to My Progress (sign in with Google to see it on any phone).</p></div>';
+  }
+
+  function mock() {
+    stopTimer();
+    var d10 = dayOf(10);
+    app.innerHTML = crumb("Full Mock") + '<span class="eyebrow">CBT-II English · Full mock</span><h1 class="section-title" style="font-size:clamp(1.4rem,3vw,2.1rem)">20 questions · 20 minutes</h1>' +
+      '<p class="section-sub">Covers every topic from Days 1–10. Comprehension questions use the Day 10 passages. No negative marking — answer every question.</p><div id="body"></div>';
+    runTest(d10.mock, d10, document.getElementById("body"), "mock", 20 * 60, "#");
+  }
+
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "").split("/");
+    window.scrollTo(0, 0);
+    if (h[0] === "d") day(+h[1], h[2]);
+    else if (h[0] === "mock") mock();
+    else home();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@
   var CHAPTERS = { history: 17, geography: 16, traffic: 15 };
 
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
-  var S = read(KEY); S.read = S.read || {}; S.tests = S.tests || {}; S.remotePractice = S.remotePractice || {};
+  var S = read(KEY); S.read = S.read || {}; S.tests = S.tests || {}; S.remotePractice = S.remotePractice || {}; S.mods = S.mods || {};
 
   function practiceLocal() {
     var p = read(PKEY), out = {};
@@ -34,7 +34,7 @@
     pushT = setTimeout(function () {
       try {
         firebase.firestore().collection("users").doc(A.user.uid)
-          .set({ study: { read: S.read, tests: S.tests, practice: practice(), updatedAt: Date.now() } }, { merge: true })
+          .set({ study: { read: S.read, tests: S.tests, practice: practice(), mods: S.mods, updatedAt: Date.now() } }, { merge: true })
           .catch(function () {});
       } catch (e) {}
     }, 600);
@@ -51,9 +51,28 @@
           if (!a || (b && (b.at || 0) > (a.at || 0))) S.tests[k] = b;
         });
         S.remotePractice = st.practice || {};
+        Object.keys(st.mods || {}).forEach(function (m) { S.mods[m] = mergeMod(S.mods[m] || {}, st.mods[m] || {}); });
         saveLocal(); push(); emit();
       }).catch(function () {});
     } catch (e) {}
+  }
+
+  // Module progress (Word Power, English 10-Day …): { itemId: { read, games:{}, test:[r,n], at } }
+  function better(a, b) { if (!a) return b; if (!b) return a; return (b[0] / (b[1] || 1)) > (a[0] / (a[1] || 1)) ? b : a; }
+  function mergeMod(a, b) {
+    var out = {};
+    Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
+      var x = a[k] || {}, y = b[k] || {}, o = {};
+      if (typeof x !== "object" || typeof y !== "object") { out[k] = x || y; return; }
+      Object.keys(x).concat(Object.keys(y)).forEach(function (f) {
+        if (f === "test" || f === "prac") o[f] = better(x[f], y[f]);
+        else if (f === "games") { o.games = {}; Object.keys(x.games || {}).concat(Object.keys(y.games || {})).forEach(function (g) { o.games[g] = 1; }); }
+        else if (f === "at") o.at = Math.max(x.at || 0, y.at || 0);
+        else o[f] = x[f] || y[f];
+      });
+      out[k] = o;
+    });
+    return out;
   }
 
   var cbs = [];
@@ -67,6 +86,9 @@
     markTest: function (code, r, n) { S.tests[code] = { r: r, n: n, at: Date.now() }; save(); emit(); },
     test: function (code) { return S.tests[code] || null; },
     practice: practice,
+    getMod: function (name) { return JSON.parse(JSON.stringify(S.mods[name] || {})); },
+    setMod: function (name, obj) { S.mods[name] = obj || {}; save(); emit(); },
+    mergeMod: function (name, obj) { S.mods[name] = mergeMod(S.mods[name] || {}, obj || {}); save(); emit(); },
     onChange: function (cb) { cbs.push(cb); }
   };
 
