@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>CBT-II 14-Day Plan (6–19 Dec) · Target 45+ · ExcelBicholim</title>
+  <meta name="description" content="Date-wise 3-hour daily study plan, tracker and daily tests for GSSC CBT-II (20 Dec 2026): History/Geography of Goa or Traffic Rules, English, Reasoning and Numerical Ability."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="site.css"/>
+  <link rel="stylesheet" href="pages.css"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="theme-color" content="#0b1f66"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Excel Bicholim"/>
+  <script src="/pwa.js" defer></script>
+  <style>
+    .c-crumb{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+    .c-crumb a{color:var(--navy-3);text-decoration:none;font-weight:600}
+    .muted{color:var(--muted)} .ok{color:var(--green)} .bad{color:#C62828}
+    .hero{background:linear-gradient(135deg,#0B1F66,#2A3F96);color:#fff;border-radius:20px;padding:18px;display:grid;gap:10px}
+    .hero h1{font:800 clamp(1.4rem,4vw,2.2rem) var(--display);margin:0;color:#fff}
+    .hero .cd{display:flex;gap:10px;flex-wrap:wrap}
+    .hero .cd div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;min-width:84px;text-align:center}
+    .hero .cd b{display:block;font:800 26px var(--display);color:#FFD86B}
+    .hero .cd span{font-size:11.5px;opacity:.85}
+    .tracks{display:flex;gap:6px;flex-wrap:wrap}
+    .tracks button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:700 13px var(--font);cursor:pointer;color:var(--ink)}
+    .tracks button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .target{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}
+    .target div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+    .target b{font:800 22px var(--display);color:var(--navy-2)}
+    .target small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+    .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+    .dcard{display:block;text-decoration:none;color:var(--ink);padding:14px 14px 12px;position:relative}
+    .dcard .dt{font:800 12px var(--font);letter-spacing:.8px;color:var(--green)}
+    .dcard h3{font:800 16px var(--display);color:var(--navy-2);margin:4px 0}
+    .dcard p{font-size:12.5px;color:var(--muted);margin:0}
+    .dcard.today{outline:2.5px solid var(--gold);box-shadow:0 8px 24px rgba(232,182,52,.25)}
+    .dcard .st{position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:800}
+    .bar{height:6px;border-radius:9px;background:rgba(16,24,40,.08);overflow:hidden;margin-top:8px}
+    .bar i{display:block;height:100%;background:var(--green)}
+    .blk{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px;margin-top:10px;align-items:start}
+    .blk .ck{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:#fff;cursor:pointer;font:900 16px var(--font);color:#fff;display:grid;place-items:center;margin-top:2px}
+    .blk.done .ck{background:var(--green);border-color:var(--green)}
+    .blk h3{font:800 15.5px var(--display);color:var(--navy-2);margin:0}
+    .blk .tm{font:800 11.5px var(--font);color:var(--green);letter-spacing:.6px}
+    .blk ul{margin:6px 0 0;padding-left:18px}
+    .blk li{font-size:14px;line-height:1.6;color:var(--ink-2);margin:3px 0}
+    .blk.done h3{text-decoration:line-through;text-decoration-color:rgba(46,125,50,.5)}
+    .lnk{display:inline-block;margin:6px 6px 0 0;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:#EAF0FF;color:var(--navy);text-decoration:none}
+    .lnk.gold{background:var(--gold);color:var(--navy-2)}
+    .tip{background:#FFF8E1;border-left:4px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;margin-top:10px}
+    .btn{border:0;border-radius:12px;padding:10px 16px;font:700 14px var(--font);cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-block}
+    .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+    .btn.gold{background:var(--gold);color:var(--navy-2)}
+    .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+    .qtxt{font-size:15.5px;font-weight:600;line-height:1.5;margin:6px 0;white-space:pre-line}
+    .opt{display:block;width:100%;text-align:left;padding:11px 13px;margin:7px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 14.5px var(--font);color:var(--ink);cursor:pointer}
+    .opt.sel{border-color:var(--blue);background:#E6F4FF}
+    .pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .pal button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--font);cursor:pointer}
+    .pal button.done{background:#E6F4FF;border-color:var(--blue)}
+    .pal button.cur{outline:2px solid var(--navy)}
+    .timer{font:800 15px var(--display);color:var(--navy-2)} .timer.low{color:#C62828}
+    .sec{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--green);text-transform:uppercase}
+    .score{font:800 34px var(--display);color:var(--navy-2)}
+    .rv{border-bottom:1px solid var(--line);padding:10px 0} .rv:last-child{border-bottom:0}
+    .why{font-size:13.5px;color:var(--ink-2);background:#F4F6FB;border-radius:10px;padding:8px 10px;margin-top:5px}
+    .nt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+    .nt th,.nt td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    .nt th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  </style>
+</head>
+<body data-page="study">
+<div class="ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div></div>
+<div id="shellHeader"></div>
+<script src="site-shell.js"></script>
+<main class="page" id="app"><p class="muted">Loading your plan…</p></main>
+<div id="shellFooter"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="study-progress.js"></script>
+<script src="cbt2-plan-data.js"></script>
+<script src="english-cbt2-data.js"></script>
+<script src="police-study-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PLAN = window.CBT2PLAN, BANK = window.CBT2BANK, TITLES = window.CBT2TITLES, ENG = window.ENG10, SHEETS = window.PS_SHEETS || [];
+  var ES = window.EBStudy, app = document.getElementById("app"), timerId = null;
+  var TRACKS = {
+    history:   { name: "History of Goa",   short: "History",   posts: "Police Constable (Male/Female) · PC Armed · Platoon Commander · Asst. Superintendent · Warden · Matron · Lascar · Escort", mock: "gssc_cbt2_groupA_mock" },
+    geography: { name: "Geography of Goa", short: "Geography", posts: "Round Forester · Forest Guard", mock: "gssc_cbt2_forest_mock" },
+    traffic:   { name: "Traffic Rules & Vehicle Maintenance", short: "Traffic Rules", posts: "Police Constable Driver (Grade-III)", mock: "gssc_cbt2_pcdriver_mock" }
+  };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // ── dates (India time) ──
+  function todayISO() { var d = new Date(Date.now() + 5.5 * 3600e3); return d.toISOString().slice(0, 10); }
+  function fmtDate(iso, long) {
+    var d = new Date(iso + "T00:00:00Z"), M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], WL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    return long ? WL[d.getUTCDay()] + ", " + d.getUTCDate() + " " + M[d.getUTCMonth()] : W[d.getUTCDay()] + " " + d.getUTCDate() + " " + M[d.getUTCMonth()];
+  }
+  function daysBetween(a, b) { return Math.round((new Date(b + "T00:00:00Z") - new Date(a + "T00:00:00Z")) / 864e5); }
+  function todayDay() { var t = todayISO(); var d = PLAN.days.filter(function (x) { return x.date === t; })[0]; if (d) return d; return t < PLAN.start ? PLAN.days[0] : null; }
+
+  // ── progress (study-progress.js → My Progress + Google account) ──
+  var LKEY = "eb_cbt2plan_v1";
+  function P() { if (ES) return ES.getMod("cbt2plan"); try { return JSON.parse(localStorage.getItem(LKEY)) || {}; } catch (e) { return {}; } }
+  function save(p) { if (ES) return ES.setMod("cbt2plan", p); try { localStorage.setItem(LKEY, JSON.stringify(p)); } catch (e) {} }
+  function track() { var t = P().track; return TRACKS[t] ? t : "history"; }
+  function setTrack(t) { var p = P(); p.track = t; save(p); }
+  function dayRec(date) { return P()[date] || {}; }
+  function setBlock(date, k, v) { var p = P(); p[date] = p[date] || {}; if (v) p[date][k] = 1; else delete p[date][k]; p[date].at = Date.now(); save(p); }
+  function setTest(date, r, n) { var p = P(); p[date] = p[date] || {}; var o = p[date].test; if (!o || r / n >= o[0] / o[1]) p[date].test = [r, n]; p[date].t = 1; p[date].at = Date.now(); save(p); }
+
+  // ── blocks of a day ──
+  function sheetTitle(code) { var s = SHEETS.filter(function (x) { return x.code === code; })[0]; return s ? s.title : code; }
+  function chLinks(sub, list) { return list.map(function (i) { return '<a class="lnk" href="police-study.html#notes/' + sub + "/" + i + '">' + esc(TITLES[sub][i]) + "</a>"; }).join(""); }
+  function engDay(k) { return ENG.days[k - 1]; }
+  function blocks(d) {
+    var tr = track(), T = TRACKS[tr], ch = d.subj[tr], B = [];
+    var chNames = ch.map(function (i) { return TITLES[tr][i]; });
+    if (!d.mock) {
+      B.push({ k: "s", icon: "🏛", t: T.short + " — " + (ch.length > 1 ? ch.length + " chapters" : "1 chapter"), min: 55, items: [
+        "Read: " + chNames.map(esc).join(" · "),
+        "While reading, write <b>10–15 one-line facts</b> (names, dates, places) in a separate revision notebook.",
+        "Solve the <b>Practice MCQs</b> at the end of each chapter and mark the ones you got wrong.",
+        "Spend the last 5 minutes revising yesterday's one-line facts."], links: chLinks(tr, ch) });
+      var ed = engDay(d.eng);
+      B.push({ k: "e", icon: "📘", t: "English — Day " + d.eng + ": " + ed.title, min: 45, items: [
+        "<b>Learn</b> (25 min): read all the notes for Day " + d.eng + " carefully — tables and examples.",
+        "<b>Practice</b> (20 min): 15 questions with instant explanations. Note every rule you got wrong."],
+        links: '<a class="lnk" href="english-cbt2.html#d/' + d.eng + '/learn">Open Day ' + d.eng + " notes</a>" + '<a class="lnk" href="english-cbt2.html#d/' + d.eng + '/practice">Practice</a>' + '<a class="lnk" href="english-cbt2.html#d/' + d.eng + '/test">Timed test (optional)</a>' });
+      B.push({ k: "r", icon: "🧩", t: "Reasoning — " + d.reas.map(sheetTitle).join(" + "), min: 30, items: [
+        "Read the concept sheet and worked examples (10 min).",
+        "Solve <b>15 practice questions</b> (20 min) — write every step; check answers and explanations."],
+        links: d.reas.map(function (c) { return '<a class="lnk" href="police-study.html#ws/' + c + '">' + esc(c + " · " + sheetTitle(c)) + "</a>"; }).join("") });
+      B.push({ k: "n", icon: "🔢", t: "Numerical Ability — " + d.num.map(sheetTitle).join(" + "), min: 30, items: [
+        "Learn the formulas and shortcuts on the sheet (10 min) — copy them into your formula page.",
+        "Solve <b>15 practice questions</b> (20 min) without a calculator."],
+        links: d.num.map(function (c) { return '<a class="lnk" href="police-study.html#ws/' + c + '">' + esc(c + " · " + sheetTitle(c)) + "</a>"; }).join("") });
+      B.push({ k: "t", icon: "📝", t: "Daily Test — 20 questions, 20 minutes", min: 20, test: true, items: [
+        "6 " + T.short + " · 6 English · 4 Reasoning · 4 Numerical — from today's topics.",
+        "After the test, read the explanation of every wrong answer and write the correct fact in your notebook."] });
+    } else {
+      var mid = T.mock + d.mock;
+      B.push({ k: "m", icon: "🎯", t: "Full CBT-II Mock " + d.mock + " — 60 questions, 75 minutes", min: 75, items: [
+        "Sit at a table with a clock. No phone, no notes, no breaks — exactly like the exam.",
+        "Follow the exam-day time plan: English 20 min → " + T.short + " 20 min → Reasoning 15 min → Numerical 15 min → review 5 min.",
+        "No negative marking: answer every question."], links: '<a class="lnk gold" href="test.html?id=' + mid + '">Start Mock ' + d.mock + " (password: excelbicholim)</a>" });
+      B.push({ k: "a", icon: "🔍", t: "Mock analysis", min: 25, items: [
+        "For every wrong or guessed answer, write: <b>topic → correct answer → why</b>.",
+        "Count your score by section and compare with the 45+ target below. Pick your 2 weakest topics."] });
+      B.push({ k: "s", icon: "🏛", t: T.short + " revision", min: 40, items: [
+        "Revise: " + chNames.map(esc).join(" · "),
+        "Revise from your one-line-facts notebook first; open the chapter only for the topics you got wrong in the mock."], links: chLinks(tr, ch) });
+      var engTask = d.eng === "mock" ? ["Take the <b>English Full Mock</b> (20 Qs, 20 min) and review it.", "Revise the error-spotting checklist (Day 6)."]
+        : d.eng === "rev1" ? ["Revise English Days 1–5 (articles, tenses, prepositions, voice, narration) — notes only.", "Play Word Power Lesson 80 (most-tested words)."]
+        : d.eng === "rev2" ? ["Revise English Days 6–9 (error spotting, vocabulary, idioms, jumbles).", "Play Word Power Lessons 59–60 (words often confused)."]
+        : ["Revise the comprehension strategy (Day 10) and your English mistake list.", "Read the idiom and one-word lists once more (Days 7–8)."];
+      var engLinks = d.eng === "mock" ? '<a class="lnk" href="english-cbt2.html#mock">English Full Mock</a><a class="lnk" href="english-cbt2.html#d/6/learn">Day 6 notes</a>'
+        : d.eng === "rev1" ? '<a class="lnk" href="english-cbt2.html#d/2/learn">Day 2</a><a class="lnk" href="english-cbt2.html#d/4/learn">Day 4</a><a class="lnk" href="english-cbt2.html#d/5/learn">Day 5</a><a class="lnk" href="word-power.html#l/80">Word Power 80</a>'
+        : d.eng === "rev2" ? '<a class="lnk" href="english-cbt2.html#d/6/learn">Day 6</a><a class="lnk" href="english-cbt2.html#d/7/learn">Day 7</a><a class="lnk" href="english-cbt2.html#d/8/learn">Day 8</a><a class="lnk" href="word-power.html#l/59">Word Power 59</a>'
+        : '<a class="lnk" href="english-cbt2.html#d/10/learn">Day 10</a><a class="lnk" href="english-cbt2.html#d/7/learn">Day 7</a><a class="lnk" href="english-cbt2.html#d/8/learn">Day 8</a>';
+      B.push({ k: "e", icon: "📘", t: "English revision", min: 25, items: engTask, links: engLinks });
+      B.push({ k: "t", icon: "📝", t: "Daily Test — 20 questions (mixed revision)", min: 15, test: true, items: ["Mixed questions from everything covered so far. Aim for 16/20 or more."] });
+    }
+    return B;
+  }
+
+  // ── seeded random (same paper for every student on a given day) ──
+  function rng(seed) { var h = 2166136261; for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function take(pool, n, r, seen) { var out = []; shuffle(pool, r).forEach(function (q) { if (out.length < n && !seen[q.q]) { seen[q.q] = 1; out.push(q); } }); return out; }
+  function buildTest(d) {
+    var tr = track(), r = rng(d.date + tr), seen = {}, idx = PLAN.days.indexOf(d);
+    var covered = PLAN.days.slice(0, idx + 1);
+    // subject
+    var subPool = [];
+    d.subj[tr].forEach(function (i) { (BANK[tr][i] || []).forEach(function (q) { subPool.push({ q: q[0], o: q[1], e: "From " + TITLES[tr][i] + ".", sec: TRACKS[tr].short }); }); });
+    var qs = take(subPool, 6, r, seen);
+    if (qs.length < 6) {
+      var more = []; covered.forEach(function (x) { x.subj[tr].forEach(function (i) { (BANK[tr][i] || []).forEach(function (q) { more.push({ q: q[0], o: q[1], e: "From " + TITLES[tr][i] + ".", sec: TRACKS[tr].short }); }); }); });
+      qs = qs.concat(take(more, 6 - qs.length, r, seen));
+    }
+    // English
+    var engDays = typeof d.eng === "number" ? [d.eng] : d.eng === "rev1" ? [1, 2, 3, 4, 5] : d.eng === "rev2" ? [6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    var ePool = []; engDays.forEach(function (k) { var ed = ENG.days[k - 1]; (ed.practice || []).concat(ed.test || []).forEach(function (q) { if (!q.p) ePool.push({ q: q.q, o: q.o, e: q.e, sec: "English", parts: q.o.every(function (x) { return /^[A-D]$/.test(x); }) }); }); });
+    qs = qs.concat(take(ePool, 6, r, seen));
+    // Reasoning & Numerical
+    function sheetPool(codes, sec) { var p = []; codes.forEach(function (c) { var s = SHEETS.filter(function (x) { return x.code === c; })[0]; if (s) s.q.forEach(function (q) { if (!q[4]) p.push({ q: q[0], o: [q[1][q[2]]].concat(q[1].filter(function (_, k) { return k !== q[2]; })), e: q[3] || "", sec: sec }); }); }); return p; }
+    var rc = d.reas.length ? d.reas : [].concat.apply([], covered.map(function (x) { return x.reas; }));
+    var nc = d.num.length ? d.num : [].concat.apply([], covered.map(function (x) { return x.num; }));
+    qs = qs.concat(take(sheetPool(rc, "Reasoning"), 4, r, seen)).concat(take(sheetPool(nc, "Numerical"), 4, r, seen));
+    return qs.map(function (q) {
+      var o = q.parts ? q.o.slice().sort() : shuffle(q.o, r);
+      return { q: q.q, o: o, a: o.indexOf(q.o[0]), e: q.e, sec: q.sec, parts: q.parts };
+    });
+  }
+
+  // ── views ──
+  function crumb(x) { return '<div class="c-crumb"><a href="study.html">Study Material</a> › ' + (x ? '<a href="#">CBT-II 14-Day Plan</a> › ' + x : "CBT-II 14-Day Plan") + "</div>"; }
+  function stats() {
+    var p = P(), done = 0, total = 0, tests = 0, sum = 0;
+    PLAN.days.forEach(function (d) { var b = blocks(d), r = p[d.date] || {}; total += b.length; b.forEach(function (x) { if (r[x.k]) done++; }); if (r.test) { tests++; sum += r.test[0] / r.test[1]; } });
+    return { done: done, total: total, tests: tests, avg: tests ? Math.round(sum * 100 / tests) : 0 };
+  }
+  function home() {
+    stopTimer();
+    var tr = track(), T = TRACKS[tr], t = todayISO(), left = daysBetween(t, PLAN.exam), st = stats(), td = todayDay(), p = P();
+    var h = crumb() + '<div class="hero"><div style="font:800 12px var(--font);letter-spacing:1px;color:#FFD86B">GSSC CBT-II · SUNDAY 20 DECEMBER 2026</div>' +
+      "<h1>14-Day Plan to score 45+ / 60</h1>" +
+      '<div style="font-size:14px;opacity:.9;line-height:1.5">3 hours a day, date by date, from 6 to 19 December. Every day has a fixed timetable, the exact chapters and sheets to study, a 20-question daily test and a tracker. The last four days have full CBT-II mocks.</div>' +
+      '<div class="cd"><div><b>' + Math.max(0, left) + '</b><span>days to exam</span></div><div><b>' + st.done + "/" + st.total + '</b><span>blocks done</span></div><div><b>' + st.tests + '/14</b><span>daily tests</span></div><div><b>' + (st.tests ? st.avg + "%" : "—") + '</b><span>test average</span></div></div></div>';
+    h += '<div class="card-g" style="margin-top:12px"><b style="color:var(--navy-2)">Your CBT-II subject paper</b><div class="tracks" style="margin-top:8px">' +
+      Object.keys(TRACKS).map(function (k) { return '<button data-tr="' + k + '" class="' + (k === tr ? "on" : "") + '">' + esc(TRACKS[k].short) + "</button>"; }).join("") +
+      '</div><div class="muted" style="font-size:12.5px;margin-top:6px">For: ' + esc(T.posts) + ". Reasoning (10), Numerical (10) and English (20) are common to all.</div></div>";
+    if (td) {
+      var b = blocks(td), r = p[td.date] || {}, n = b.filter(function (x) { return r[x.k]; }).length;
+      h += '<a class="card-g dcard today" href="#day/' + td.n + '" style="margin-top:12px"><div class="dt">' + (td.date === t ? "TODAY · " : "STARTS ") + esc(fmtDate(td.date, true)).toUpperCase() + " · DAY " + td.n + "</div><h3>" + esc(td.theme) + "</h3><p>" + n + " of " + b.length + ' blocks done · tap to open today\'s timetable</p><div class="bar"><i style="width:' + Math.round(n * 100 / b.length) + '%"></i></div></a>';
+    } else if (t >= PLAN.exam) {
+      h += '<a class="card-g dcard today" href="#exam" style="margin-top:12px"><div class="dt">EXAM DAY</div><h3>All the best! Open the exam-day plan</h3><p>75-minute time plan and checklist</p></a>';
+    }
+    h += '<div class="cap" style="margin-top:20px">Score plan for 45+</div><div class="target">' +
+      '<div><b>16/20</b><small>' + esc(T.short) + " — finish all chapters by 16 Dec; revise one-liners and the timeline daily.</small></div>" +
+      "<div><b>16/20</b><small>English — grammar rules (Days 1–6) give 10+ marks; vocabulary and comprehension give the rest.</small></div>" +
+      "<div><b>7/10</b><small>Reasoning — series, coding, blood relations, directions are the easy marks.</small></div>" +
+      "<div><b>6/10</b><small>Numerical — percentages, profit &amp; loss, averages, ratio, time &amp; work.</small></div></div>" +
+      '<div class="tip"><b>Rule of the plan:</b> never skip the daily test. If you miss a day, do the missed day\'s subject block first the next morning and continue with the plan — don\'t restart.</div>';
+    h += '<div class="cap" style="margin-top:20px">Date-wise plan</div><div class="cal">' + PLAN.days.map(function (d) {
+      var b = blocks(d), r = p[d.date] || {}, n = b.filter(function (x) { return r[x.k]; }).length, cls = d.date === t ? " today" : "";
+      var stt = r.test ? '<span class="st ' + (r.test[0] >= 16 ? "ok" : "muted") + '">' + r.test[0] + "/" + r.test[1] + "</span>" : n ? '<span class="st muted">' + n + "/" + b.length + "</span>" : "";
+      var sub = d.subj[tr].map(function (i) { return TITLES[tr][i].replace(/^\d+\.\s*/, ""); });
+      return '<a class="card-g dcard' + cls + '" href="#day/' + d.n + '">' + stt + '<div class="dt">DAY ' + d.n + " · " + esc(fmtDate(d.date)).toUpperCase() + "</div><h3>" + esc(d.theme) + "</h3><p>" +
+        (d.mock ? "Mock " + d.mock + " · " : "") + esc(sub.slice(0, 2).join(" · ")) + (sub.length > 2 ? " +" + (sub.length - 2) + " more" : "") + "</p>" + '<div class="bar"><i style="width:' + Math.round(n * 100 / b.length) + '%"></i></div></a>';
+    }).join("") + '<a class="card-g dcard" href="#exam" style="background:linear-gradient(135deg,#1B2A6B,#2A3F96);color:#fff"><div class="dt" style="color:#FFD86B">SUN 20 DEC · EXAM DAY</div><h3 style="color:#fff">CBT-II</h3><p style="color:rgba(255,255,255,.8)">Time plan, checklist and last-minute tips</p></a></div>';
+    app.innerHTML = h;
+    app.querySelectorAll("[data-tr]").forEach(function (bt) { bt.onclick = function () { setTrack(bt.getAttribute("data-tr")); home(); }; });
+  }
+
+  function day(n) {
+    stopTimer();
+    var d = PLAN.days[n - 1]; if (!d) return home();
+    var b = blocks(d), r = dayRec(d.date), tot = b.reduce(function (a, x) { return a + x.min; }, 0), done = b.filter(function (x) { return r[x.k]; }).length;
+    var h = crumb("Day " + d.n) + '<span class="eyebrow">Day ' + d.n + " of 14 · " + esc(fmtDate(d.date, true)) + " · " + daysBetween(d.date, PLAN.exam) + " days to exam</span>" +
+      '<h1 class="section-title" style="font-size:clamp(1.4rem,3vw,2.1rem)">' + esc(d.theme) + "</h1>" +
+      '<div class="card-g" style="margin-top:8px"><div class="nav-row" style="margin-top:0"><b style="color:var(--navy-2)">Today\'s 3-hour timetable · ' + tot + " min</b><span class=\"muted\" style=\"font-size:13px\">" + done + "/" + b.length + ' done</span></div><div class="bar"><i style="width:' + Math.round(done * 100 / b.length) + '%"></i></div>' +
+      '<div class="tip" style="margin-top:10px">💡 ' + esc(d.tip) + "</div></div>";
+    var clock = 0;
+    h += b.map(function (x) {
+      var from = clock; clock += x.min;
+      return '<div class="card-g blk' + (r[x.k] ? " done" : "") + '"><button class="ck" data-k="' + x.k + '" aria-label="Mark done">' + (r[x.k] ? "✓" : "") + "</button><div>" +
+        '<div class="tm">' + x.icon + " " + x.min + " MIN · " + (from ? "after " + Math.floor(from / 60) + "h " + (from % 60) + "m" : "start") + "</div><h3>" + esc(x.t) + "</h3><ul>" + x.items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>" +
+        (x.links ? "<div>" + x.links + "</div>" : "") + (x.test ? '<div style="margin-top:8px"><a class="btn gold" href="#test/' + d.n + '">' + (r.test ? "Retake daily test (best " + r.test[0] + "/" + r.test[1] + ")" : "Start daily test") + "</a></div>" : "") + "</div></div>";
+    }).join("");
+    h += '<div class="nav-row">' + (d.n > 1 ? '<a class="btn ghost" href="#day/' + (d.n - 1) + '">← Day ' + (d.n - 1) + "</a>" : '<a class="btn ghost" href="#">All days</a>') +
+      (d.n < 14 ? '<a class="btn" href="#day/' + (d.n + 1) + '">Day ' + (d.n + 1) + " →</a>" : '<a class="btn" href="#exam">Exam day →</a>') + "</div>";
+    app.innerHTML = h;
+    app.querySelectorAll(".ck").forEach(function (c) { c.onclick = function () { var k = c.getAttribute("data-k"); setBlock(d.date, k, !dayRec(d.date)[k]); day(n); }; });
+  }
+
+  // ── daily test (timed, review at end) ──
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function test(n) {
+    stopTimer();
+    var d = PLAN.days[n - 1]; if (!d) return home();
+    var qs = buildTest(d), ans = qs.map(function () { return -1; }), i = 0, left = (d.mock ? 15 : 20) * 60, finished = false;
+    app.innerHTML = crumb('<a href="#day/' + d.n + '">Day ' + d.n + "</a> › Daily test") + '<span class="eyebrow">Daily test · ' + esc(fmtDate(d.date, true)) + '</span><h1 class="section-title" style="font-size:clamp(1.3rem,3vw,1.9rem)">' + qs.length + " questions · " + left / 60 + ' minutes</h1><div id="body"></div>';
+    var b = document.getElementById("body");
+    function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function lab(x, k) { return x.parts ? "Part " + x.o[k] + (x.o[k] === "D" ? " (No error)" : "") : String.fromCharCode(65 + k) + ". " + esc(x.o[k]); }
+    function draw() {
+      var x = qs[i];
+      b.innerHTML = '<div class="card-g"><div class="nav-row" style="margin-top:0"><span class="sec">' + esc(x.sec) + " · Q" + (i + 1) + "/" + qs.length + '</span><span class="timer" id="tm">⏱ ' + fmt(left) + "</span></div>" +
+        '<p class="qtxt">' + esc(x.q) + "</p>" + x.o.map(function (o, k) { return '<button class="opt' + (ans[i] === k ? " sel" : "") + '" data-k="' + k + '">' + lab(x, k) + "</button>"; }).join("") +
+        '<div class="nav-row"><button class="btn ghost" id="pv"' + (i ? "" : " disabled") + ">← Prev</button>" + (i < qs.length - 1 ? '<button class="btn" id="nx">Next →</button>' : "") + '<button class="btn gold" id="sub">Submit</button></div>' +
+        '<div class="pal">' + qs.map(function (_, k) { return '<button data-j="' + k + '" class="' + (ans[k] >= 0 ? "done" : "") + (k === i ? " cur" : "") + '">' + (k + 1) + "</button>"; }).join("") + "</div></div>";
+      b.querySelectorAll(".opt").forEach(function (bt) { bt.onclick = function () { ans[i] = +bt.getAttribute("data-k"); if (i < qs.length - 1) i++; draw(); }; });
+      b.querySelectorAll(".pal button").forEach(function (pb) { pb.onclick = function () { i = +pb.getAttribute("data-j"); draw(); }; });
+      var pv = document.getElementById("pv"), nx = document.getElementById("nx");
+      if (pv) pv.onclick = function () { if (i) { i--; draw(); } };
+      if (nx) nx.onclick = function () { i++; draw(); };
+      document.getElementById("sub").onclick = function () { var bl = ans.filter(function (a) { return a < 0; }).length; if (bl && !window.confirm(bl + " unanswered. No negative marking — submit anyway?")) return; finish(); };
+    }
+    function finish() {
+      if (finished) return; finished = true; stopTimer();
+      var right = 0, bySec = {};
+      qs.forEach(function (x, k) { bySec[x.sec] = bySec[x.sec] || [0, 0]; bySec[x.sec][1]++; if (ans[k] === x.a) { right++; bySec[x.sec][0]++; } });
+      setTest(d.date, right, qs.length);
+      var pct = Math.round(right * 100 / qs.length);
+      var h = '<div class="card-g" style="text-align:center"><div class="score">' + right + " / " + qs.length + '</div><p style="font-weight:700;color:var(--navy-2);margin:4px 0">' + pct + "% · " +
+        (pct >= 80 ? "On track for 45+. Keep going!" : pct >= 60 ? "Close — revise the explanations below and retake tomorrow morning." : "Revise today's notes again before moving on.") +
+        '</p><table class="nt" style="max-width:360px;margin:8px auto 0"><tr><th>Section</th><th>Score</th></tr>' + Object.keys(bySec).map(function (s) { return "<tr><td>" + esc(s) + "</td><td><b>" + bySec[s][0] + "/" + bySec[s][1] + "</b></td></tr>"; }).join("") + "</table>" +
+        '<p class="muted" style="font-size:12.5px">Saved to My Progress.</p><div class="nav-row" style="justify-content:center"><a class="btn ghost" href="#test/' + d.n + '" id="again">Retake</a><a class="btn" href="#day/' + d.n + '">Back to Day ' + d.n + "</a></div></div>";
+      h += '<div class="card-g" style="margin-top:12px"><b style="color:var(--navy-2)">Review</b>' + qs.map(function (x, k) {
+        var ok = ans[k] === x.a, A = function (j) { return x.parts ? "Part " + x.o[j] : esc(x.o[j]); };
+        return '<div class="rv"><div class="sec">' + esc(x.sec) + " · Q" + (k + 1) + " · " + (ok ? '<span class="ok">Correct</span>' : '<span class="bad">' + (ans[k] < 0 ? "Not answered" : "Wrong") + "</span>") + '</div><div style="font-weight:600;font-size:14px;margin:3px 0;white-space:pre-line">' + esc(x.q) + "</div>" +
+          (!ok && ans[k] >= 0 ? '<div class="bad" style="font-size:13.5px">Your answer: ' + A(ans[k]) + "</div>" : "") + '<div class="ok" style="font-size:13.5px">Answer: ' + A(x.a) + "</div>" + (x.e ? '<div class="why">' + esc(x.e) + "</div>" : "") + "</div>";
+      }).join("") + "</div>";
+      b.innerHTML = h; window.scrollTo(0, 0);
+      document.getElementById("again").onclick = function (e) { e.preventDefault(); test(n); };
+    }
+    timerId = setInterval(function () { left--; var t = document.getElementById("tm"); if (t) { t.textContent = "⏱ " + fmt(Math.max(0, left)); if (left <= 60) t.classList.add("low"); } if (left <= 0) finish(); }, 1000);
+    draw();
+  }
+
+  function exam() {
+    stopTimer();
+    var T = TRACKS[track()];
+    app.innerHTML = crumb("Exam day") + '<span class="eyebrow">Sunday 20 December 2026</span><h1 class="section-title">Exam day plan</h1>' +
+      '<div class="card-g blk"><div style="font-size:26px">⏱</div><div><h3>75-minute time plan (60 questions, 60 marks)</h3><table class="nt"><tr><th>Order</th><th>Section</th><th>Marks</th><th>Time</th></tr>' +
+      "<tr><td>1</td><td>English Language &amp; Comprehension (start with grammar, then passage)</td><td>20</td><td>20 min</td></tr>" +
+      "<tr><td>2</td><td>" + esc(T.name) + "</td><td>20</td><td>20 min</td></tr>" +
+      "<tr><td>3</td><td>Reasoning</td><td>10</td><td>15 min</td></tr><tr><td>4</td><td>Numerical Ability</td><td>10</td><td>15 min</td></tr>" +
+      "<tr><td>5</td><td>Review marked questions; make sure nothing is left blank</td><td>—</td><td>5 min</td></tr></table>" +
+      "<ul><li><b>No negative marking</b> — never leave a question unanswered.</li><li>If a question takes more than 90 seconds, mark it and move on.</li><li>CBT-II alone decides your merit — every mark counts.</li></ul></div></div>" +
+      '<div class="card-g blk"><div style="font-size:26px">🎒</div><div><h3>Checklist</h3><ul><li>Admit card (printed) and original photo ID.</li><li>Reach the centre at least 1 hour before reporting time; check the venue the day before.</li><li>Blue/black pen, water bottle; no phone or smart watch inside.</li><li>Light breakfast; carry a small snack for after the exam.</li></ul></div></div>' +
+      '<div class="card-g blk"><div style="font-size:26px">🌙</div><div><h3>Night before (19 Dec)</h3><ul><li>Read only your one-line-facts notebook, the timeline and the formula page — no new topics.</li><li>Sleep by 10 p.m. A fresh mind gains more marks than one extra hour of reading.</li></ul></div></div>' +
+      '<div class="nav-row"><a class="btn ghost" href="#day/14">← Day 14</a><a class="btn" href="#">All days</a></div>';
+  }
+
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "").split("/");
+    window.scrollTo(0, 0);
+    if (h[0] === "day") day(+h[1]);
+    else if (h[0] === "test") test(+h[1]);
+    else if (h[0] === "exam") exam();
+    else home();
+  }
+  window.addEventListener("hashchange", route);
+  if (ES) ES.onChange(function () { var h = location.hash.replace(/^#/, ""); if (!h) home(); });
+  route();
+})();
+</script>
+</body>
+</html>

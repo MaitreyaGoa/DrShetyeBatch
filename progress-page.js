@@ -68,6 +68,9 @@
         '<span class="r" style="font-weight:800;color:var(--navy)">' + p + "%</span></a>";
     }
     if (S.getMod) {
+      var cp = S.getMod("cbt2plan"), cDays = Object.keys(cp).filter(function (k) { return /^\d{4}-/.test(k); }), cBlocks = 0, cTests = 0, cSum = 0;
+      cDays.forEach(function (k) { var r = cp[k] || {}; ["s", "e", "r", "n", "t", "m", "a"].forEach(function (b) { if (r[b]) cBlocks++; }); if (r.test) { cTests++; cSum += r.test[0] / r.test[1]; } });
+      if (cDays.length) rows += modRow("cbt2-plan.html", "CBT-II 14-Day Plan (6–19 Dec)", Math.min(100, Math.round(cBlocks * 100 / 70)), cBlocks + "/70 blocks done · " + cTests + "/14 daily tests" + (cTests ? " (avg " + Math.round(cSum * 100 / cTests) + "%)" : ""));
       var e10 = S.getMod("eng10"), eRead = 0, eTest = 0, eSum = 0;
       for (var di = 1; di <= 10; di++) { var dd = e10["d" + di] || {}; if (dd.read) eRead++; if (dd.test) { eTest++; eSum += dd.test[0] / dd.test[1]; } }
       if (eRead || e10.mock) {
