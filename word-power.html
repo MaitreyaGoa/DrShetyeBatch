@@ -278,20 +278,27 @@
     shuffle(pool).forEach(function (w) { var v = key ? w[key] : w; if (out.length < n && !seen[(v + "").toLowerCase()]) { seen[(v + "").toLowerCase()] = 1; out.push(v); } });
     return out;
   }
+  function safePool(l, w) {
+    var rel = related(w), p = l.words.filter(function (x) { return x !== w && rel.indexOf(x.w.toLowerCase()) < 0; });
+    if (p.length < 3) p = p.concat(allWords().filter(function (x) { return x !== w && rel.indexOf(x.w.toLowerCase()) < 0 && p.indexOf(x) < 0; }));
+    return p;
+  }
   function meaningQs(l, n) {
     return pick(l.words, n).map(function (w) {
-      return q("Which word means: “" + w.m + "”?", [w.w].concat(distract(l.words.length > 4 ? l.words : allWords(), w.w, 3, "w")), w.w, w.s);
+      return q("Which word means: “" + w.m + "”?", [w.w].concat(distract(safePool(l, w), w.w, 3, "w")), w.w, w.s);
     });
   }
   function wordToMeaningQs(l, n) {
-    return pick(l.words, n).map(function (w) { return q("What does “" + w.w + "” mean?", [w.m].concat(distract(l.words, w.m, 3, "m")), w.m, w.s); });
+    return pick(l.words, n).map(function (w) { return q("What does “" + w.w + "” mean?", [w.m].concat(distract(safePool(l, w), w.m, 3, "m")), w.m, w.s); });
   }
   function fillQs(l) {
     return shuffle(l.fill).map(function (f) {
       var ans = f[1], base = ans.replace(/s$/, "");
-      var pool = l.words.map(function (w) { return w.w; }).filter(function (x) { return x !== ans && x !== base; });
-      var w = l.words.filter(function (x) { return x.w === ans || x.w === base; })[0];
-      return q(f[0], [ans].concat(pick(pool, 3).map(function (x) { return /s$/.test(ans) && ans !== base ? x + "s" : x; })), ans, w ? w.m : "");
+      var exact = l.words.filter(function (x) { return x.w === ans; })[0];
+      var w = exact || l.words.filter(function (x) { return x.w === base; })[0];
+      var plural = !exact && !!w;   // only when the answer is a plural of a lesson word (e.g. spectators)
+      var pool = (w ? safePool(l, w) : l.words).map(function (x) { return x.w; }).filter(function (x) { return x !== ans && x !== base; });
+      return q(f[0], [ans].concat(pick(pool, 3).map(function (x) { return plural ? x + "s" : x; })), ans, w ? w.m : "");
     });
   }
   function rootQs(l, n) {
