@@ -24,10 +24,11 @@ var questions = [
   },
   {
     id: 21002, section: "Reasoning",
-    text: "Find the next group in the series: ZYX, VUT, RQP, ?",
-    options: ["A) ONM", "B) NML", "C) NMK", "D) MLK"],
-    answer: "B",
-    explanation: "Each group is three letters in reverse order, and each new group starts 4 letters back: Z, V, R, N."
+    text: "Find the missing term: B2, E5, J10, Q17, ?",
+    options: ["A) Y25","B) X24","C) Z25","D) Z26"],
+    answer: "D",
+    explanation: "Numbers are n² + 1 (2, 5, 10, 17, 26) and the letter is at that position: 26 = Z.",
+    level: "advanced"
   },
   {
     id: 21003, section: "Reasoning",
@@ -38,10 +39,11 @@ var questions = [
   },
   {
     id: 21004, section: "Reasoning",
-    text: "Rahul said, \"This girl is the wife of the grandson of my mother.\" How is Rahul related to the girl?",
-    options: ["A) Father-in-law", "B) Father", "C) Uncle", "D) Brother-in-law"],
-    answer: "A",
-    explanation: "The grandson of Rahul's mother is Rahul's son (taking the direct line), so the girl is his son's wife and Rahul is her father-in-law."
+    text: "A is the brother of B. C is the father of A. D is the brother of E. E is the daughter of B. How is D related to C?",
+    options: ["A) Son","B) Nephew","C) Grandson","D) Grandfather"],
+    answer: "C",
+    explanation: "B is C's child; E is B's daughter, so E is C's granddaughter and her brother D is C's grandson.",
+    level: "advanced"
   },
   {
     id: 21005, section: "Reasoning",
@@ -73,10 +75,11 @@ var questions = [
   },
   {
     id: 21009, section: "Reasoning",
-    text: "If '×' means '+', '+' means '÷', '−' means '×' and '÷' means '−', what is the value of 16 × 12 + 4 − 3 ÷ 5?",
-    options: ["A) 18", "B) 26", "C) 22", "D) 20"],
-    answer: "D",
-    explanation: "The expression becomes 16 + 12 ÷ 4 × 3 − 5 = 16 + 9 − 5 = 20."
+    text: "In a certain code, RIVER is written as SKYIW. How will GUARD be written in that code?",
+    options: ["A) HWDUI","B) HWDVI","C) HVDVI","D) IWDVJ"],
+    answer: "B",
+    explanation: "Letters are moved +1, +2, +3, +4, +5: G→H, U→W, A→D, R→V, D→I.",
+    level: "advanced"
   },
   {
     id: 21010, section: "Reasoning",
@@ -132,17 +135,19 @@ var questions = [
   },
   {
     id: 21017, section: "Numerical Ability",
-    text: "A vehicle loan of ₹3,00,000 is taken at 10% simple interest for 3 years. What is the total amount to be repaid?",
-    options: ["A) ₹4,00,000", "B) ₹3,30,000", "C) ₹3,90,000", "D) ₹3,99,300"],
-    answer: "C",
-    explanation: "SI = 3,00,000 × 10 × 3/100 = 90,000. Total = ₹3,90,000."
+    text: "The average of 11 results is 50. The average of the first six is 49 and that of the last six is 52. What is the sixth result?",
+    options: ["A) 56","B) 54","C) 52","D) 58"],
+    answer: "A",
+    explanation: "6 × 49 + 6 × 52 − 11 × 50 = 294 + 312 − 550 = 56.",
+    level: "advanced"
   },
   {
     id: 21018, section: "Numerical Ability",
-    text: "A tyre has a diameter of 70 cm. About how many revolutions does it make per kilometre? (Take π = 22/7)",
-    options: ["A) 425", "B) 455", "C) 500", "D) 400"],
-    answer: "B",
-    explanation: "Circumference = 22/7 × 70 = 220 cm. 1,00,000/220 ≈ 454.5, i.e. about 455."
+    text: "A train crosses a 200 m long platform in 25 seconds and a pole in 15 seconds. What is the length of the train?",
+    options: ["A) 300 m","B) 250 m","C) 350 m","D) 200 m"],
+    answer: "A",
+    explanation: "L/15 = (L + 200)/25 → 25L = 15L + 3000 → L = 300 m.",
+    level: "advanced"
   },
   {
     id: 21019, section: "Numerical Ability",
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 21026, section: "English",
-    text: "Choose the word most similar in meaning to COLLIDE.",
-    options: ["A) Escape", "B) Pass", "C) Avoid", "D) Crash"],
+    text: "Choose the word most similar in meaning to EPHEMERAL.",
+    options: ["A) Eternal","B) Ethereal","C) Essential","D) Short-lived"],
     answer: "D",
-    explanation: "To collide is to crash into something."
+    explanation: "Ephemeral = lasting a very short time.",
+    level: "advanced"
   },
   {
     id: 21027, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 21028, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to CARELESS.",
-    options: ["A) Careful", "B) Negligent", "C) Heedless", "D) Reckless"],
-    answer: "A",
-    explanation: "The opposite of careless is careful."
+    text: "Choose the word most nearly OPPOSITE in meaning to MAGNANIMOUS.",
+    options: ["A) Generous","B) Noble","C) Petty","D) Liberal"],
+    answer: "C",
+    explanation: "Magnanimous = generous and forgiving. Petty (mean-minded) is the opposite.",
+    level: "advanced"
   },
   {
     id: 21029, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 21034, section: "English",
-    text: "Fill in the blank: The accident took place ______ midnight.",
-    options: ["A) in", "B) by", "C) at", "D) on"],
-    answer: "C",
-    explanation: "'At' is used with exact times such as midnight and noon."
+    text: "Fill in the blank: It is high time the authorities ______ strict action against offenders.",
+    options: ["A) take","B) took","C) will take","D) have taken"],
+    answer: "B",
+    explanation: "'It is high time' is followed by the past tense: took.",
+    level: "advanced"
   },
   {
     id: 21035, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 21037, section: "English",
-    text: "Choose the correct meaning of the idiom: A back-seat driver",
-    options: ["A) A driver who drives slowly", "B) A passenger who gives unwanted advice to the driver", "C) A chauffeur", "D) A learner driver"],
+    text: "Choose the correct meaning of the idiom: A Herculean task",
+    options: ["A) A task done by many people","B) A task needing enormous effort","C) An easy task","D) An ancient custom"],
     answer: "B",
-    explanation: "A back-seat driver offers unwanted advice or criticism."
+    explanation: "From Hercules and his twelve labours: a very hard job.",
+    level: "advanced"
   },
   {
     id: 21038, section: "English",
-    text: "Choose the one word for: A place where motor vehicles are serviced and repaired",
-    options: ["A) Garage", "B) Depot", "C) Dock", "D) Hangar"],
+    text: "Choose the one word for: The practice of having more than one wife at a time",
+    options: ["A) Polygamy","B) Polyandry","C) Monogamy","D) Misogamy"],
     answer: "A",
-    explanation: "A garage repairs vehicles. A hangar houses aircraft and a dock is for ships."
+    explanation: "Polygamy = more than one wife. Polyandry = more than one husband.",
+    level: "advanced"
   },
   {
     id: 21039, section: "English",
@@ -325,10 +335,11 @@ var questions = [
   },
   {
     id: 21043, section: "Traffic Rules & Vehicle Maintenance",
-    text: "Under the amended MV Act, the compensation payable from the government fund in a hit-and-run case resulting in death is",
-    options: ["A) ₹50,000", "B) ₹2,00,000", "C) ₹10,00,000", "D) ₹25,000"],
-    answer: "B",
-    explanation: "Section 161 provides ₹2 lakh for death and ₹50,000 for grievous hurt in hit-and-run cases."
+    text: "Consider the following statements about compensation:<br>1. No-fault liability for death is ₹5 lakh (s.164).<br>2. Compensation for death in a hit-and-run case is ₹2 lakh.<br>3. The Cashless Treatment Scheme 2025 covers up to ₹1.5 lakh for 7 days.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2 and 3 only","C) 1 and 3 only","D) 1, 2 and 3"],
+    answer: "D",
+    explanation: "All three statements are correct.",
+    level: "advanced"
   },
   {
     id: 21044, section: "Traffic Rules & Vehicle Maintenance",
@@ -360,10 +371,11 @@ var questions = [
   },
   {
     id: 21048, section: "Traffic Rules & Vehicle Maintenance",
-    text: "Under the amended MV Act, driving a vehicle without valid insurance (first offence) attracts",
-    options: ["A) imprisonment up to 3 months and/or a fine of ₹2,000", "B) only a warning", "C) a fine of ₹100", "D) seizure of the driving licence for life"],
-    answer: "A",
-    explanation: "Section 196 provides up to 3 months' imprisonment and/or ₹2,000 for a first offence."
+    text: "Driving an uninsured vehicle (first offence) attracts which penalty, under which section?",
+    options: ["A) ₹5,000, Section 181","B) ₹1,000, Section 194B","C) ₹2,000, Section 196","D) ₹10,000, Section 194E"],
+    answer: "C",
+    explanation: "Uninsured vehicle: ₹2,000 (s.196). s.181 = no licence; s.194B = seat belt; s.194E = blocking an ambulance.",
+    level: "advanced"
   },
   {
     id: 21049, section: "Traffic Rules & Vehicle Maintenance",
@@ -388,17 +400,19 @@ var questions = [
   },
   {
     id: 21052, section: "Traffic Rules & Vehicle Maintenance",
-    text: "Number plates with a green background are used for",
-    options: ["A) electric vehicles", "B) diplomatic vehicles", "C) government vehicles", "D) army vehicles"],
-    answer: "A",
-    explanation: "Battery-operated (electric) vehicles carry green number plates: white letters for private and yellow letters for commercial use."
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) BNS Section 281 — rash driving on a public way","B) BNS Section 106(1) — death by negligence, up to 5 years","C) Section 164, MV Act — racing on public roads","D) BNS Section 106(2) — hit-and-run, up to 10 years"],
+    answer: "C",
+    explanation: "Racing is under Section 189. Section 164 provides no-fault compensation (₹5 lakh for death).",
+    level: "advanced"
   },
   {
     id: 21053, section: "Traffic Rules & Vehicle Maintenance",
-    text: "A learner driver must display",
-    options: ["A) the letter 'L' on the front and rear of the vehicle", "B) a red flag on the roof", "C) a blue beacon", "D) his learner's licence on the windscreen"],
-    answer: "A",
-    explanation: "The 'L' sign warns others that the driver is learning. He must also be accompanied by a licensed instructor."
+    text: "Assertion (A): A two-wheeler carrying a child below 4 years as pillion must not exceed 40 km/h.<br>Reason (R): A helmet is compulsory for every person above 4 years of age on a two-wheeler.",
+    options: ["A) Both A and R are true, and R is the correct explanation of A","B) Both A and R are true, but R is not the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
+    answer: "B",
+    explanation: "Both are rules, but the helmet rule does not explain the 40 km/h limit for young children.",
+    level: "advanced"
   },
   {
     id: 21054, section: "Traffic Rules & Vehicle Maintenance",
@@ -444,9 +458,10 @@ var questions = [
   },
   {
     id: 21060, section: "Traffic Rules & Vehicle Maintenance",
-    text: "The single all-India emergency helpline number (Emergency Response Support System) is",
-    options: ["A) 112", "B) 101", "C) 100", "D) 1098"],
+    text: "Which of the following statements is NOT correct?",
+    options: ["A) In adult CPR, 15 chest compressions are given for every 2 rescue breaths","B) The first hour after a serious injury is called the golden hour","C) 112 is the national emergency response number","D) A driver involved in an accident must report it to the police within 24 hours"],
     answer: "A",
-    explanation: "112 connects to police, fire and ambulance services. 101 is fire and 1098 is the child helpline."
+    explanation: "The adult CPR ratio is 30 compressions : 2 breaths.",
+    level: "advanced"
   }
 ];

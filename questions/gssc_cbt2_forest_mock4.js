@@ -24,17 +24,19 @@ var questions = [
   },
   {
     id: 20942, section: "Reasoning",
-    text: "Find the next term in the series: 2B, 4E, 8I, 16N, ?",
-    options: ["A) 30T", "B) 32T", "C) 32U", "D) 32S"],
-    answer: "B",
-    explanation: "The numbers double. The letters move +3, +4, +5, then +6: N + 6 = T."
+    text: "Find the next term in the series: 7, 10, 16, 28, 52, ?",
+    options: ["A) 100","B) 96","C) 104","D) 76"],
+    answer: "A",
+    explanation: "Differences 3, 6, 12, 24 double each time; next difference 48: 52 + 48 = 100.",
+    level: "advanced"
   },
   {
     id: 20943, section: "Reasoning",
-    text: "In a certain code, GREEN is written as OFFSH. How will FOREST be written in that code?",
-    options: ["A) UTFSPH", "B) TSEROF", "C) UTESPG", "D) UTFSPG"],
+    text: "If DUTY = 70 (the sum of the positions of its letters in the alphabet), what is PATROL?",
+    options: ["A) 80","B) 84","C) 78","D) 82"],
     answer: "D",
-    explanation: "The word is reversed (GREEN → NEERG) and each letter moved one place forward (→ OFFSH). FOREST → TSEROF → UTFSPG."
+    explanation: "P16 + A1 + T20 + R18 + O15 + L12 = 82. (Check: D4 + U21 + T20 + Y25 = 70.)",
+    level: "advanced"
   },
   {
     id: 20944, section: "Reasoning",
@@ -80,10 +82,11 @@ var questions = [
   },
   {
     id: 20950, section: "Reasoning",
-    text: "Question: Is the number N divisible by 6?<br>Statement I: N is divisible by 3.<br>Statement II: N is even.",
-    options: ["A) Neither statement is sufficient even together", "B) Both statements together are necessary", "C) Statement II alone is sufficient", "D) Statement I alone is sufficient"],
-    answer: "B",
-    explanation: "A number is divisible by 6 exactly when it is divisible by both 2 and 3, so both statements are needed."
+    text: "A man is facing North. He turns 135° clockwise and then 180° anticlockwise. Which direction is he facing now?",
+    options: ["A) South-West","B) North-East","C) North-West","D) West"],
+    answer: "C",
+    explanation: "135° clockwise from North = South-East. Turning 180° from South-East gives North-West.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: Numerical Ability
@@ -139,17 +142,19 @@ var questions = [
   },
   {
     id: 20958, section: "Numerical Ability",
-    text: "If a² + b² = 34 and ab = 15, what is (a + b)²?",
-    options: ["A) 64", "B) 19", "C) 49", "D) 34"],
-    answer: "A",
-    explanation: "(a + b)² = a² + b² + 2ab = 34 + 30 = 64."
+    text: "In what ratio must rice costing ₹42 per kg be mixed with rice costing ₹54 per kg so that the mixture is worth ₹46 per kg?",
+    options: ["A) 1 : 2","B) 2 : 1","C) 3 : 2","D) 4 : 3"],
+    answer: "B",
+    explanation: "Alligation: (54 − 46) : (46 − 42) = 8 : 4 = 2 : 1.",
+    level: "advanced"
   },
   {
     id: 20959, section: "Numerical Ability",
-    text: "What is the volume of a cone with radius 7 cm and height 12 cm? (Take π = 22/7)",
-    options: ["A) 1,848 cm³", "B) 308 cm³", "C) 616 cm³", "D) 924 cm³"],
-    answer: "C",
-    explanation: "V = (1/3)πr²h = (1/3) × 22/7 × 49 × 12 = 616 cm³."
+    text: "A can finish a work in 20 days. B is 25% more efficient than A. In how many days can they finish it working together?",
+    options: ["A) 9 1/9 days","B) 8 8/9 days","C) 10 days","D) 8 1/3 days"],
+    answer: "B",
+    explanation: "B takes 20/1.25 = 16 days. 1/20 + 1/16 = 9/80 → 80/9 = 8 8/9 days.",
+    level: "advanced"
   },
   {
     id: 20960, section: "Numerical Ability",
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20966, section: "English",
-    text: "Choose the word most similar in meaning to SHELTER.",
-    options: ["A) Attack", "B) Exposure", "C) Danger", "D) Refuge"],
-    answer: "D",
-    explanation: "A shelter is a place of refuge."
+    text: "Choose the word most similar in meaning to CIRCUMSPECT.",
+    options: ["A) Cautious","B) Rash","C) Suspicious","D) Circular"],
+    answer: "A",
+    explanation: "Circumspect = careful, considering all risks.",
+    level: "advanced"
   },
   {
     id: 20967, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20968, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to SHALLOW.",
-    options: ["A) Narrow", "B) Wide", "C) Deep", "D) Thin"],
-    answer: "C",
-    explanation: "The opposite of shallow is deep."
+    text: "Choose the word most nearly OPPOSITE in meaning to CANDID.",
+    options: ["A) Frank","B) Open","C) Blunt","D) Evasive"],
+    answer: "D",
+    explanation: "Candid = frank and open. Evasive (avoiding direct answers) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20969, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20974, section: "English",
-    text: "Fill in the blank: The more mangroves we protect, ______ our coasts will be.",
-    options: ["A) more safe", "B) the safest", "C) the safer", "D) safer"],
+    text: "Fill in the blank: Each of the boats ______ been checked by the Coast Guard before the patrol.",
+    options: ["A) have","B) were","C) has","D) are"],
     answer: "C",
-    explanation: "'The more … the + comparative' structure."
+    explanation: "'Each' takes a singular verb: has been checked.",
+    level: "advanced"
   },
   {
     id: 20975, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20977, section: "English",
-    text: "Choose the correct meaning of the idiom: Between the devil and the deep sea",
-    options: ["A) Facing two equally bad choices", "B) Lost at sea", "C) In a safe place", "D) Very religious"],
-    answer: "A",
-    explanation: "It means being caught between two dangerous alternatives."
+    text: "Choose the correct meaning of the idiom: To take the bull by the horns",
+    options: ["A) To be very angry","B) To take a risk for money","C) To face a difficulty boldly","D) To control an animal"],
+    answer: "C",
+    explanation: "It means dealing with a problem directly and courageously.",
+    level: "advanced"
   },
   {
     id: 20978, section: "English",
-    text: "Choose the one word for: Animals that can live both on land and in water",
-    options: ["A) Mammals", "B) Reptiles", "C) Crustaceans", "D) Amphibians"],
-    answer: "D",
-    explanation: "Amphibians, such as frogs, live both on land and in water."
+    text: "Choose the one word for: Abnormal fear of water",
+    options: ["A) Claustrophobia","B) Hydrophobia","C) Acrophobia","D) Xenophobia"],
+    answer: "B",
+    explanation: "Hydro = water. Claustrophobia: closed spaces; acrophobia: heights; xenophobia: foreigners.",
+    level: "advanced"
   },
   {
     id: 20979, section: "English",
@@ -395,10 +405,11 @@ var questions = [
   },
   {
     id: 20993, section: "Geography of Goa",
-    text: "The Anjunem dam is located in which taluka of Goa?",
-    options: ["A) Canacona", "B) Salcete", "C) Sanguem", "D) Sattari"],
-    answer: "D",
-    explanation: "The Anjunem irrigation dam is in Sattari taluka."
+    text: "Assertion (A): Goa has a tropical monsoon (Am) climate.<br>Reason (R): It is hot throughout the year and receives very heavy rain in one season.",
+    options: ["A) Both A and R are true, and R is the correct explanation of A","B) Both A and R are true, but R is not the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
+    answer: "A",
+    explanation: "High temperatures all year plus a short, very wet season is what defines the tropical monsoon climate.",
+    level: "advanced"
   },
   {
     id: 20994, section: "Geography of Goa",
@@ -416,10 +427,11 @@ var questions = [
   },
   {
     id: 20996, section: "Geography of Goa",
-    text: "Which is the main Konkan Railway station of Goa, serving Margao?",
-    options: ["A) Pernem", "B) Karmali", "C) Thivim", "D) Madgaon"],
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Verna — largest industrial estate","B) Zuarinagar — Zuari Agro Chemicals","C) Dharbandora — Sanjivani sugar factory","D) Mopa airport — inside INS Hansa"],
     answer: "D",
-    explanation: "Madgaon (Margao) is the main Konkan Railway station in Goa. It is also a junction with the South Western Railway line."
+    explanation: "Dabolim airport is inside the naval air station INS Hansa. Mopa is in Pernem.",
+    level: "advanced"
   },
   {
     id: 20997, section: "Geography of Goa",
@@ -430,23 +442,26 @@ var questions = [
   },
   {
     id: 20998, section: "Geography of Goa",
-    text: "According to the 2011 Census, about what percentage of Goa's population lives in urban areas?",
-    options: ["A) About 45%", "B) About 62%", "C) About 31%", "D) About 80%"],
-    answer: "B",
-    explanation: "Goa is one of the most urbanised states, with about 62% of its people in urban areas."
+    text: "How many of the following statements (Census 2011) are correct?<br>1. About 62.17% of Goa's population is urban.<br>2. Vasco da Gama is the largest city.<br>3. Salcete is the most populous taluka.<br>4. The population density is 394 per sq km.",
+    options: ["A) Only one","B) Only two","C) Only three","D) All four"],
+    answer: "D",
+    explanation: "All four statements are correct.",
+    level: "advanced"
   },
   {
     id: 20999, section: "Geography of Goa",
-    text: "According to the 2011 Census, Goa's literacy rate was approximately",
-    options: ["A) 74.0%", "B) 88.7%", "C) 65.4%", "D) 94.0%"],
-    answer: "B",
-    explanation: "Goa's literacy rate was 88.7%, well above the national average of about 74%."
+    text: "Consider the following statements about Goa's islands:<br>1. There are more than 40 estuarine islands.<br>2. There are about 8 marine islands.<br>3. There are about 90 riverine islands.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2 and 3 only","C) 1, 2 and 3","D) 1 and 3 only"],
+    answer: "C",
+    explanation: "All three figures are correct.",
+    level: "advanced"
   },
   {
     id: 21000, section: "Geography of Goa",
-    text: "According to the 2011 Census, Goa's population density was about",
-    options: ["A) 382 persons per sq km", "B) 150 persons per sq km", "C) 394 persons per sq km", "D) 1,102 persons per sq km"],
-    answer: "C",
-    explanation: "Goa's density was 394 per sq km, close to the national figure of 382."
+    text: "Arrange in chronological order:<br>1. Atal Setu opened over the Mandovi<br>2. Goa Shipyard set up at Vasco<br>3. Mopa airport inaugurated<br>4. Kadamba Transport Corporation established",
+    options: ["A) 4 → 2 → 1 → 3","B) 2 → 4 → 1 → 3","C) 2 → 1 → 4 → 3","D) 2 → 4 → 3 → 1"],
+    answer: "B",
+    explanation: "1957 → 1980 → 2019 → 2022.",
+    level: "advanced"
   }
 ];

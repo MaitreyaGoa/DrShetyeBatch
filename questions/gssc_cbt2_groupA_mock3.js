@@ -24,10 +24,11 @@ var questions = [
   },
   {
     id: 20762, section: "Reasoning",
-    text: "Find the next letter in the series: A, C, F, H, K, M, ?",
-    options: ["A) N", "B) O", "C) P", "D) Q"],
-    answer: "C",
-    explanation: "The steps alternate +2, +3: M + 3 = P."
+    text: "Find the missing term: B2, E5, J10, Q17, ?",
+    options: ["A) Y25","B) X24","C) Z25","D) Z26"],
+    answer: "D",
+    explanation: "Numbers are n² + 1 (2, 5, 10, 17, 26) and the letter is at that position: 26 = Z.",
+    level: "advanced"
   },
   {
     id: 20763, section: "Reasoning",
@@ -38,10 +39,11 @@ var questions = [
   },
   {
     id: 20764, section: "Reasoning",
-    text: "A woman introduces a man as 'the son of the brother of my mother'. How is the man related to the woman?",
-    options: ["A) Nephew", "B) Cousin", "C) Uncle", "D) Brother"],
-    answer: "B",
-    explanation: "Her mother's brother is her maternal uncle, and his son is her cousin."
+    text: "A is the brother of B. C is the father of A. D is the brother of E. E is the daughter of B. How is D related to C?",
+    options: ["A) Son","B) Nephew","C) Grandson","D) Grandfather"],
+    answer: "C",
+    explanation: "B is C's child; E is B's daughter, so E is C's granddaughter and her brother D is C's grandson.",
+    level: "advanced"
   },
   {
     id: 20765, section: "Reasoning",
@@ -73,10 +75,11 @@ var questions = [
   },
   {
     id: 20769, section: "Reasoning",
-    text: "Arrange the following words in dictionary order:<br>1. Warden 2. Warrant 3. Wander 4. Warder 5. Ward",
-    options: ["A) 3, 1, 5, 4, 2", "B) 3, 5, 4, 1, 2", "C) 5, 3, 1, 4, 2", "D) 3, 5, 1, 4, 2"],
-    answer: "D",
-    explanation: "Wander (wan-) comes first, then Ward, Warden, Warder (n before r) and Warrant."
+    text: "In a certain code, RIVER is written as SKYIW. How will GUARD be written in that code?",
+    options: ["A) HWDUI","B) HWDVI","C) HVDVI","D) IWDVJ"],
+    answer: "B",
+    explanation: "Letters are moved +1, +2, +3, +4, +5: G→H, U→W, A→D, R→V, D→I.",
+    level: "advanced"
   },
   {
     id: 20770, section: "Reasoning",
@@ -132,17 +135,19 @@ var questions = [
   },
   {
     id: 20777, section: "Numerical Ability",
-    text: "The average of 20 numbers is 40. Each number is multiplied by 3 and then 5 is subtracted from each. What is the new average?",
-    options: ["A) 120", "B) 125", "C) 115", "D) 35"],
-    answer: "C",
-    explanation: "New average = 3 × 40 − 5 = 115."
+    text: "The average of 11 results is 50. The average of the first six is 49 and that of the last six is 52. What is the sixth result?",
+    options: ["A) 56","B) 54","C) 52","D) 58"],
+    answer: "A",
+    explanation: "6 × 49 + 6 × 52 − 11 × 50 = 294 + 312 − 550 = 56.",
+    level: "advanced"
   },
   {
     id: 20778, section: "Numerical Ability",
-    text: "How many three-digit numbers are divisible by 7?",
-    options: ["A) 127", "B) 129", "C) 128", "D) 142"],
-    answer: "C",
-    explanation: "The first is 105 and the last 994: (994 − 105)/7 + 1 = 128."
+    text: "A train crosses a 200 m long platform in 25 seconds and a pole in 15 seconds. What is the length of the train?",
+    options: ["A) 300 m","B) 250 m","C) 350 m","D) 200 m"],
+    answer: "A",
+    explanation: "L/15 = (L + 200)/25 → 25L = 15L + 3000 → L = 300 m.",
+    level: "advanced"
   },
   {
     id: 20779, section: "Numerical Ability",
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20786, section: "English",
-    text: "Choose the word most similar in meaning to MEAGRE.",
-    options: ["A) Ample", "B) Heavy", "C) Rich", "D) Scanty"],
+    text: "Choose the word most similar in meaning to EPHEMERAL.",
+    options: ["A) Eternal","B) Ethereal","C) Essential","D) Short-lived"],
     answer: "D",
-    explanation: "Meagre means lacking in quantity; scanty."
+    explanation: "Ephemeral = lasting a very short time.",
+    level: "advanced"
   },
   {
     id: 20787, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20788, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to HUMBLE.",
-    options: ["A) Arrogant", "B) Modest", "C) Simple", "D) Meek"],
-    answer: "A",
-    explanation: "Humble means modest; its opposite is arrogant."
+    text: "Choose the word most nearly OPPOSITE in meaning to MAGNANIMOUS.",
+    options: ["A) Generous","B) Noble","C) Petty","D) Liberal"],
+    answer: "C",
+    explanation: "Magnanimous = generous and forgiving. Petty (mean-minded) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20789, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20794, section: "English",
-    text: "Fill in the blank: The prisoners were made ______ their cells every morning.",
-    options: ["A) cleaned", "B) cleaning", "C) clean", "D) to clean"],
-    answer: "D",
-    explanation: "Active: 'made them clean'. In the passive, 'to' returns: 'were made to clean'."
+    text: "Fill in the blank: It is high time the authorities ______ strict action against offenders.",
+    options: ["A) take","B) took","C) will take","D) have taken"],
+    answer: "B",
+    explanation: "'It is high time' is followed by the past tense: took.",
+    level: "advanced"
   },
   {
     id: 20795, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20797, section: "English",
-    text: "Choose the correct meaning of the idiom: To be on cloud nine",
-    options: ["A) To be in danger", "B) To be very tired", "C) To be confused", "D) To be extremely happy"],
-    answer: "D",
-    explanation: "To be on cloud nine is to be extremely happy."
+    text: "Choose the correct meaning of the idiom: A Herculean task",
+    options: ["A) A task done by many people","B) A task needing enormous effort","C) An easy task","D) An ancient custom"],
+    answer: "B",
+    explanation: "From Hercules and his twelve labours: a very hard job.",
+    level: "advanced"
   },
   {
     id: 20798, section: "English",
-    text: "Choose the one word for: A home for children whose parents are dead",
-    options: ["A) Orphanage", "B) Hospice", "C) Asylum", "D) Dormitory"],
+    text: "Choose the one word for: The practice of having more than one wife at a time",
+    options: ["A) Polygamy","B) Polyandry","C) Monogamy","D) Misogamy"],
     answer: "A",
-    explanation: "An orphanage cares for orphans. A hospice cares for the terminally ill."
+    explanation: "Polygamy = more than one wife. Polyandry = more than one husband.",
+    level: "advanced"
   },
   {
     id: 20799, section: "English",
@@ -353,17 +363,19 @@ var questions = [
   },
   {
     id: 20807, section: "History of Goa",
-    text: "The lighthouse at Fort Aguada, among the oldest of its kind in Asia, was added in",
-    options: ["A) 1612", "B) 1759", "C) 1961", "D) 1864"],
+    text: "Arrange in chronological order:<br>1. Azad Gomantak Dal founded<br>2. Salazar's Colonial Act<br>3. Liberation of Dadra<br>4. Goa Congress Committee founded by T. B. Cunha",
+    options: ["A) 2 → 4 → 1 → 3","B) 4 → 1 → 2 → 3","C) 4 → 2 → 3 → 1","D) 4 → 2 → 1 → 3"],
     answer: "D",
-    explanation: "The fort was built in 1612. The lighthouse, once lit by oil lamps, was added in 1864."
+    explanation: "1928 → 1930 → 1947 → 1954.",
+    level: "advanced"
   },
   {
     id: 20808, section: "History of Goa",
-    text: "The railway line connecting Mormugao harbour with the interior of the Deccan was first opened in the 1880s by the",
-    options: ["A) Great Indian Peninsula Railway", "B) Konkan Railway Corporation", "C) West of India Portuguese Railway", "D) South Indian Railway"],
+    text: "Consider the following statements:<br>1. Dadra was liberated on 22 July 1954 by the United Front of Goans.<br>2. Silvassa was liberated on 2 August 1954 by the Azad Gomantak Dal.<br>3. The ICJ delivered its 'Right of Passage' judgment on 12 April 1960.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2 and 3 only","C) 1, 2 and 3","D) 1 and 3 only"],
     answer: "C",
-    explanation: "The West of India Portuguese Railway opened the Mormugao line in 1888 to carry trade from the Deccan to the harbour."
+    explanation: "All three statements are correct.",
+    level: "advanced"
   },
   {
     id: 20809, section: "History of Goa",
@@ -388,10 +400,11 @@ var questions = [
   },
   {
     id: 20812, section: "History of Goa",
-    text: "Which Konkani writer became the second Konkani author to receive the Jnanpith Award?",
-    options: ["A) Ravindra Kelekar", "B) Damodar Mauzo", "C) Bakibab Borkar", "D) Shenoi Goembab"],
-    answer: "B",
-    explanation: "Damodar Mauzo, author of 'Karmelin', received the Jnanpith Award, after Ravindra Kelekar."
+    text: "The Goa Vimochan Sahayak Samiti was formed in 1955 at —",
+    options: ["A) Belagavi","B) Bombay","C) Pune","D) Margao"],
+    answer: "C",
+    explanation: "The GVSS, which organised the 1955 satyagrahas, was formed at Pune.",
+    level: "advanced"
   },
   {
     id: 20813, section: "History of Goa",
@@ -409,17 +422,19 @@ var questions = [
   },
   {
     id: 20815, section: "History of Goa",
-    text: "The memorial to the martyrs of Goa's freedom struggle stands at",
-    options: ["A) Fort Aguada", "B) Mollem", "C) Colva beach", "D) Azad Maidan, Panaji"],
-    answer: "D",
-    explanation: "The Martyrs' Memorial at Azad Maidan in Panaji honours those who died in the liberation struggle."
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Bala Raya Mapari — first martyr (Govt of Goa), 1955","B) Karnail Singh Benipal — founder of the Azad Gomantak Dal","C) Dr Julião Menezes — Dr Lohia's host at Assolna","D) Libia Lobo Sardesai — 'Voice of Freedom' radio"],
+    answer: "B",
+    explanation: "Karnail Singh Benipal, from Punjab, was martyred at Patradevi in 1955.",
+    level: "advanced"
   },
   {
     id: 20816, section: "History of Goa",
-    text: "The open ground in Margao where Dr. Ram Manohar Lohia addressed the people on 18 June 1946 is now named",
-    options: ["A) Lohia Maidan", "B) Kranti Maidan", "C) Gandhi Maidan", "D) Azad Maidan"],
+    text: "Assertion (A): 18 June is observed as Goa Revolution Day.<br>Reason (R): On 18 June 1946 Dr Ram Manohar Lohia defied the Portuguese ban and addressed a public meeting at Margao.",
+    options: ["A) Both A and R are true, and R is the correct explanation of A","B) Both A and R are true, but R is not the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
     answer: "A",
-    explanation: "Lohia Maidan in Margao commemorates his defiance of the Portuguese ban on public meetings."
+    explanation: "The day commemorates Lohia's call for civil liberties at Margao on 18 June 1946.",
+    level: "advanced"
   },
   {
     id: 20817, section: "History of Goa",

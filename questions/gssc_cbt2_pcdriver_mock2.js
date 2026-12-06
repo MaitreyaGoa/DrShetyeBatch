@@ -17,17 +17,19 @@ var questions = [
   // ════════════════════════════════════════════════════════════
   {
     id: 20301, section: "Reasoning",
-    text: "Find the next term in the series: 0, 7, 26, 63, 124, ?",
-    options: ["A) 210", "B) 217", "C) 215", "D) 216"],
+    text: "Find the next term in the series: 2, 3, 8, 27, 112, ?",
+    options: ["A) 560","B) 570","C) 565","D) 575"],
     answer: "C",
-    explanation: "The terms are n³ − 1 for n = 1, 2, 3, 4, 5, so the next is 6³ − 1 = 215."
+    explanation: "×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4, so next = 112 × 5 + 5 = 565.",
+    level: "advanced"
   },
   {
     id: 20302, section: "Reasoning",
-    text: "Find the next group of letters: CFI, DGJ, EHK, ?",
-    options: ["A) GIL", "B) FIK", "C) FJL", "D) FIL"],
-    answer: "D",
-    explanation: "Each letter moves forward by one in every group: C→D→E→F, F→G→H→I, I→J→K→L."
+    text: "Find the next term in the series: 4, 9, 25, 49, 121, ?",
+    options: ["A) 144","B) 169","C) 196","D) 225"],
+    answer: "B",
+    explanation: "Squares of consecutive primes: 2², 3², 5², 7², 11², next 13² = 169.",
+    level: "advanced"
   },
   {
     id: 20303, section: "Reasoning",
@@ -52,10 +54,11 @@ var questions = [
   },
   {
     id: 20306, section: "Reasoning",
-    text: "Five vehicles are parked in a row. The car is at the left end and the jeep at the right end. The van is immediately to the left of the jeep. The bus is between the car and the truck. Which vehicle is in the middle?",
-    options: ["A) Car", "B) Van", "C) Bus", "D) Truck"],
-    answer: "D",
-    explanation: "The order from the left is Car, Bus, Truck, Van, Jeep. The truck is in the middle."
+    text: "20 December 2026 (the CBT-II date) is a Sunday. What day of the week will 20 December 2027 be?",
+    options: ["A) Monday","B) Tuesday","C) Sunday","D) Saturday"],
+    answer: "A",
+    explanation: "2027 is not a leap year, so 365 days = 52 weeks + 1 day. Sunday + 1 = Monday.",
+    level: "advanced"
   },
   {
     id: 20307, section: "Reasoning",
@@ -139,10 +142,11 @@ var questions = [
   },
   {
     id: 20318, section: "Numerical Ability",
-    text: "A jeep and a truck start from the same point in opposite directions at 60 km/h and 40 km/h. How far apart will they be after 2½ hours?",
-    options: ["A) 50 km", "B) 250 km", "C) 150 km", "D) 200 km"],
-    answer: "B",
-    explanation: "Separation speed = 100 km/h. 100 × 2.5 = 250 km."
+    text: "A shopkeeper marks his goods 40% above cost price and allows a discount of 15%. What is his profit percentage?",
+    options: ["A) 25%","B) 21%","C) 17%","D) 19%"],
+    answer: "D",
+    explanation: "SP = 1.40 × 0.85 = 1.19 of CP → 19% profit.",
+    level: "advanced"
   },
   {
     id: 20319, section: "Numerical Ability",
@@ -153,10 +157,11 @@ var questions = [
   },
   {
     id: 20320, section: "Numerical Ability",
-    text: "What is the compound interest on ₹20,000 at 10% per annum for 2 years, compounded annually?",
-    options: ["A) ₹4,000", "B) ₹4,100", "C) ₹4,200", "D) ₹4,410"],
-    answer: "C",
-    explanation: "20000 × 1.21 = 24,200, so CI = ₹4,200."
+    text: "Two pipes can fill a tank in 12 hours and 15 hours. A third pipe can empty it in 20 hours. If all three are opened together, in how many hours will the tank be filled?",
+    options: ["A) 8","B) 12","C) 9","D) 10"],
+    answer: "D",
+    explanation: "1/12 + 1/15 − 1/20 = (5 + 4 − 3)/60 = 1/10 → 10 hours.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: English
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20326, section: "English",
-    text: "Choose the word most similar in meaning to ABRUPT.",
-    options: ["A) Sudden", "B) Smooth", "C) Gradual", "D) Planned"],
-    answer: "A",
-    explanation: "Abrupt means sudden and unexpected."
+    text: "Choose the word most similar in meaning to PROBITY.",
+    options: ["A) Curiosity","B) Investigation","C) Integrity","D) Probability"],
+    answer: "C",
+    explanation: "Probity = honesty and integrity. Do not confuse with 'probe'.",
+    level: "advanced"
   },
   {
     id: 20327, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20328, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to HINDER.",
-    options: ["A) Help", "B) Delay", "C) Block", "D) Obstruct"],
-    answer: "A",
-    explanation: "To hinder is to obstruct; its opposite is to help."
+    text: "Choose the word most nearly OPPOSITE in meaning to OBSEQUIOUS.",
+    options: ["A) Servile","B) Haughty","C) Fawning","D) Submissive"],
+    answer: "B",
+    explanation: "Obsequious = too eager to please (servile). Haughty (proud) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20329, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20334, section: "English",
-    text: "Fill in the blank: If you ______ the rules, you will not be fined.",
-    options: ["A) followed", "B) will follow", "C) had followed", "D) follow"],
-    answer: "D",
-    explanation: "First conditional: 'If + present simple, will + verb'."
+    text: "Fill in the blank: Had he followed the instructions, he ______ the accident.",
+    options: ["A) would have avoided","B) avoided","C) would avoid","D) will have avoided"],
+    answer: "A",
+    explanation: "Third conditional (inverted 'Had he…'): would have + past participle.",
+    level: "advanced"
   },
   {
     id: 20335, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20337, section: "English",
-    text: "Choose the correct meaning of the idiom: At a snail's pace",
-    options: ["A) Very quickly", "B) Very slowly", "C) Unpredictably", "D) Steadily"],
-    answer: "B",
-    explanation: "At a snail's pace means very slowly."
+    text: "Choose the correct meaning of the idiom: To throw down the gauntlet",
+    options: ["A) To issue a challenge","B) To surrender","C) To lose one's temper","D) To give up a job"],
+    answer: "A",
+    explanation: "A knight threw down his glove to challenge an opponent.",
+    level: "advanced"
   },
   {
     id: 20338, section: "English",
-    text: "Choose the one word for: A road junction at which traffic moves in one direction round a central island",
-    options: ["A) Roundabout", "B) Flyover", "C) Level crossing", "D) Underpass"],
-    answer: "A",
-    explanation: "A roundabout (traffic circle) has traffic circulating around a central island."
+    text: "Choose the one word for: One who is present everywhere",
+    options: ["A) Omnipotent","B) Omniscient","C) Omnivorous","D) Omnipresent"],
+    answer: "D",
+    explanation: "Omnipresent = everywhere; omnipotent = all-powerful; omniscient = all-knowing.",
+    level: "advanced"
   },
   {
     id: 20339, section: "English",
@@ -332,10 +342,11 @@ var questions = [
   },
   {
     id: 20344, section: "Traffic Rules & Vehicle Maintenance",
-    text: "Under the amended MV Act (2019), what is the fine for driving without a valid driving licence?",
-    options: ["A) ₹5,000", "B) ₹1,000", "C) ₹500", "D) ₹10,000"],
-    answer: "A",
-    explanation: "Section 181 provides a fine of ₹5,000."
+    text: "Consider the following statements (MV Act as amended in 2019):<br>1. Not wearing a seat belt: ₹1,000 (s.194B).<br>2. Driving while disqualified: ₹10,000 (s.182).<br>3. Repeat drunk driving: ₹15,000 and/or 2 years.<br>4. Driving without a licence: ₹500.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2, 3 and 4 only","C) 1, 2 and 3 only","D) 1, 2, 3 and 4"],
+    answer: "C",
+    explanation: "Statement 4 is wrong: driving without a licence attracts ₹5,000 (s.181).",
+    level: "advanced"
   },
   {
     id: 20345, section: "Traffic Rules & Vehicle Maintenance",
@@ -353,17 +364,19 @@ var questions = [
   },
   {
     id: 20347, section: "Traffic Rules & Vehicle Maintenance",
-    text: "The 'GIVE WAY' sign has which shape?",
-    options: ["A) Upward-pointing triangle", "B) Circle", "C) Octagon", "D) Inverted (downward-pointing) triangle"],
-    answer: "D",
-    explanation: "GIVE WAY is a downward-pointing triangle, telling the driver to yield to traffic on the main road."
+    text: "Which of the following speed-limit pairs is INCORRECTLY matched?",
+    options: ["A) Car on an access-controlled expressway — 120 km/h","B) Two-wheeler in a city — 80 km/h","C) Car on a four-lane highway — 100 km/h","D) Car in a city — 70 km/h"],
+    answer: "B",
+    explanation: "The two-wheeler limit within city limits is 60 km/h.",
+    level: "advanced"
   },
   {
     id: 20348, section: "Traffic Rules & Vehicle Maintenance",
-    text: "When a driver extends his right arm with the palm facing down and moves it up and down several times, the signal means",
-    options: ["A) I am slowing down", "B) You may overtake", "C) I intend to turn right", "D) I intend to turn left"],
-    answer: "A",
-    explanation: "Moving the arm up and down signals slowing down."
+    text: "Which hand signal means 'I am going to turn left'?",
+    options: ["A) Left arm held straight out of the window","B) Right arm extended and rotated anti-clockwise","C) Right arm extended, palm down, moved up and down","D) Right arm raised vertically, palm forward"],
+    answer: "B",
+    explanation: "In India (right-hand drive) the driver signals a left turn by rotating the extended right arm anti-clockwise. Palm down, up and down = slowing down.",
+    level: "advanced"
   },
   {
     id: 20349, section: "Traffic Rules & Vehicle Maintenance",
@@ -381,10 +394,11 @@ var questions = [
   },
   {
     id: 20351, section: "Traffic Rules & Vehicle Maintenance",
-    text: "The 'two-second rule' in driving is used to maintain",
-    options: ["A) the correct speed at a toll plaza", "B) the time needed to change gears", "C) a safe following distance from the vehicle ahead", "D) the duration of a horn signal"],
-    answer: "C",
-    explanation: "Keep at least two seconds' gap behind the vehicle in front, and more in rain or fog."
+    text: "Assertion (A): A traffic policeman who breaks a traffic rule pays a higher penalty than an ordinary driver.<br>Reason (R): Section 210B makes an enforcing officer liable to twice the penalty for the offence.",
+    options: ["A) Both A and R are true, and R is the correct explanation of A","B) Both A and R are true, but R is not the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
+    answer: "A",
+    explanation: "Section 210B doubles the penalty for those who enforce the Act.",
+    level: "advanced"
   },
   {
     id: 20352, section: "Traffic Rules & Vehicle Maintenance",
@@ -437,10 +451,11 @@ var questions = [
   },
   {
     id: 20359, section: "Traffic Rules & Vehicle Maintenance",
-    text: "Bharat Stage VI (BS-VI) emission norms came into force across India from",
-    options: ["A) 1 April 2010", "B) 1 April 2020", "C) 1 January 2023", "D) 1 April 2017"],
-    answer: "B",
-    explanation: "India moved directly from BS-IV to BS-VI on 1 April 2020."
+    text: "Arrange in chronological order:<br>1. Enhanced penalties of the MV (Amendment) Act come into force<br>2. Red beacons on VIP vehicles abolished<br>3. Motor Vehicles Act, 1988 comes into force<br>4. High-security registration plates made mandatory for new vehicles",
+    options: ["A) 2 → 3 → 4 → 1","B) 3 → 4 → 2 → 1","C) 3 → 2 → 1 → 4","D) 3 → 2 → 4 → 1"],
+    answer: "D",
+    explanation: "1 July 1989 → 1 May 2017 → April 2019 → 1 September 2019.",
+    level: "advanced"
   },
   {
     id: 20360, section: "Traffic Rules & Vehicle Maintenance",

@@ -17,17 +17,19 @@ var questions = [
   // ════════════════════════════════════════════════════════════
   {
     id: 20181, section: "Reasoning",
-    text: "Find the next term in the series: 120, 99, 80, 63, 48, ?",
-    options: ["A) 36", "B) 35", "C) 39", "D) 33"],
-    answer: "B",
-    explanation: "The terms are n² − 1 for n = 11, 10, 9, 8, 7, so the next is 6² − 1 = 35."
+    text: "Find the next term in the series: 2, 3, 8, 27, 112, ?",
+    options: ["A) 560","B) 570","C) 565","D) 575"],
+    answer: "C",
+    explanation: "×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4, so next = 112 × 5 + 5 = 565.",
+    level: "advanced"
   },
   {
     id: 20182, section: "Reasoning",
-    text: "Find the next group in the series: AZY, BYX, CXW, ?",
-    options: ["A) EWV", "B) DWV", "C) DVW", "D) DWU"],
+    text: "Find the next term in the series: 4, 9, 25, 49, 121, ?",
+    options: ["A) 144","B) 169","C) 196","D) 225"],
     answer: "B",
-    explanation: "The first letter moves forward (A, B, C, D) and the other two move backward by one each time: ZY → YX → XW → WV."
+    explanation: "Squares of consecutive primes: 2², 3², 5², 7², 11², next 13² = 169.",
+    level: "advanced"
   },
   {
     id: 20183, section: "Reasoning",
@@ -52,10 +54,11 @@ var questions = [
   },
   {
     id: 20186, section: "Reasoning",
-    text: "A clock gains 5 minutes every hour. If it is set right at 6:00 a.m., what time will it show at 6:00 p.m. on the same day?",
-    options: ["A) 6:55 p.m.", "B) 6:30 p.m.", "C) 7:00 p.m.", "D) 7:05 p.m."],
-    answer: "C",
-    explanation: "In 12 hours it gains 12 × 5 = 60 minutes, so it shows 7:00 p.m."
+    text: "20 December 2026 (the CBT-II date) is a Sunday. What day of the week will 20 December 2027 be?",
+    options: ["A) Monday","B) Tuesday","C) Sunday","D) Saturday"],
+    answer: "A",
+    explanation: "2027 is not a leap year, so 365 days = 52 weeks + 1 day. Sunday + 1 = Monday.",
+    level: "advanced"
   },
   {
     id: 20187, section: "Reasoning",
@@ -139,10 +142,11 @@ var questions = [
   },
   {
     id: 20198, section: "Numerical Ability",
-    text: "What is the least number that must be added to 1,000 to make it exactly divisible by 45?",
-    options: ["A) 25", "B) 45", "C) 10", "D) 35"],
+    text: "A shopkeeper marks his goods 40% above cost price and allows a discount of 15%. What is his profit percentage?",
+    options: ["A) 25%","B) 21%","C) 17%","D) 19%"],
     answer: "D",
-    explanation: "1000 = 45 × 22 + 10. Add 45 − 10 = 35 to get 1035 = 45 × 23."
+    explanation: "SP = 1.40 × 0.85 = 1.19 of CP → 19% profit.",
+    level: "advanced"
   },
   {
     id: 20199, section: "Numerical Ability",
@@ -153,10 +157,11 @@ var questions = [
   },
   {
     id: 20200, section: "Numerical Ability",
-    text: "A worker's wages are cut by 25%. By what percentage must the reduced wages be increased to restore the original wages?",
-    options: ["A) 20%", "B) 25%", "C) 30%", "D) 33⅓%"],
+    text: "Two pipes can fill a tank in 12 hours and 15 hours. A third pipe can empty it in 20 hours. If all three are opened together, in how many hours will the tank be filled?",
+    options: ["A) 8","B) 12","C) 9","D) 10"],
     answer: "D",
-    explanation: "Increase needed = 25/75 × 100 = 33⅓%."
+    explanation: "1/12 + 1/15 − 1/20 = (5 + 4 − 3)/60 = 1/10 → 10 hours.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: English
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20206, section: "English",
-    text: "Choose the word most similar in meaning to ROBUST.",
-    options: ["A) Fragile", "B) Timid", "C) Weak", "D) Strong"],
-    answer: "D",
-    explanation: "Robust means strong and healthy."
+    text: "Choose the word most similar in meaning to PROBITY.",
+    options: ["A) Curiosity","B) Investigation","C) Integrity","D) Probability"],
+    answer: "C",
+    explanation: "Probity = honesty and integrity. Do not confuse with 'probe'.",
+    level: "advanced"
   },
   {
     id: 20207, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20208, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to AUGMENT.",
-    options: ["A) Diminish", "B) Boost", "C) Increase", "D) Enlarge"],
-    answer: "A",
-    explanation: "Augment means increase; its opposite is diminish."
+    text: "Choose the word most nearly OPPOSITE in meaning to OBSEQUIOUS.",
+    options: ["A) Servile","B) Haughty","C) Fawning","D) Submissive"],
+    answer: "B",
+    explanation: "Obsequious = too eager to please (servile). Haughty (proud) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20209, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20214, section: "English",
-    text: "Fill in the blank: The ranger, along with his team, ______ reached the spot.",
-    options: ["A) were", "B) have", "C) are", "D) has"],
-    answer: "D",
-    explanation: "With 'along with', the verb agrees with the first subject, 'the ranger' (singular): 'has reached'."
+    text: "Fill in the blank: Had he followed the instructions, he ______ the accident.",
+    options: ["A) would have avoided","B) avoided","C) would avoid","D) will have avoided"],
+    answer: "A",
+    explanation: "Third conditional (inverted 'Had he…'): would have + past participle.",
+    level: "advanced"
   },
   {
     id: 20215, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20217, section: "English",
-    text: "Choose the correct meaning of the idiom: To add fuel to the fire",
-    options: ["A) To help put out a fire", "B) To encourage someone", "C) To cook food quickly", "D) To make a bad situation worse"],
-    answer: "D",
-    explanation: "To add fuel to the fire is to worsen an already bad situation."
+    text: "Choose the correct meaning of the idiom: To throw down the gauntlet",
+    options: ["A) To issue a challenge","B) To surrender","C) To lose one's temper","D) To give up a job"],
+    answer: "A",
+    explanation: "A knight threw down his glove to challenge an opponent.",
+    level: "advanced"
   },
   {
     id: 20218, section: "English",
-    text: "Choose the one word for: An animal that feeds only on plants",
-    options: ["A) Herbivore", "B) Omnivore", "C) Carnivore", "D) Insectivore"],
-    answer: "A",
-    explanation: "Herbivores eat plants. Carnivores eat flesh, omnivores eat both, and insectivores eat insects."
+    text: "Choose the one word for: One who is present everywhere",
+    options: ["A) Omnipotent","B) Omniscient","C) Omnivorous","D) Omnipresent"],
+    answer: "D",
+    explanation: "Omnipresent = everywhere; omnipotent = all-powerful; omniscient = all-knowing.",
+    level: "advanced"
   },
   {
     id: 20219, section: "English",
@@ -325,10 +335,11 @@ var questions = [
   },
   {
     id: 20223, section: "Geography of Goa",
-    text: "The Mandovi (Mhadei) river originates in",
-    options: ["A) the Sahyadri hills of Sindhudurg district, Maharashtra", "B) the Netravali forest of Sanguem", "C) the Western Ghats in Belagavi district of Karnataka", "D) the Sattari plateau of Goa"],
+    text: "Consider the following statements:<br>1. The Kushavati, Guleli and Uguem are tributaries of the Zuari.<br>2. The Valvanti, flowing past Sanquelim, is a tributary of the Mandovi.<br>3. The Galgibag is the southernmost river of Goa.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2 and 3 only","C) 1, 2 and 3","D) 1 and 3 only"],
     answer: "C",
-    explanation: "The Mhadei rises in the Western Ghats in Karnataka's Belagavi district (Bhimgad area) and enters Goa in Sattari taluka. Sharing its water is the subject of the Mhadei dispute."
+    explanation: "All three statements are correct.",
+    level: "advanced"
   },
   {
     id: 20224, section: "Geography of Goa",
@@ -346,10 +357,11 @@ var questions = [
   },
   {
     id: 20226, section: "Geography of Goa",
-    text: "Which is the smallest wildlife sanctuary in Goa (excluding the bird sanctuary)?",
-    options: ["A) Bondla", "B) Netravali", "C) Cotigao", "D) Mhadei"],
-    answer: "A",
-    explanation: "Bondla, about 8 sq km in Ponda taluka, is the smallest. It also has a mini zoo and a deer park."
+    text: "Together, the Mandovi and the Zuari drain about what share of Goa's area?",
+    options: ["A) 40%","B) 69–70%","C) 50%","D) 85%"],
+    answer: "B",
+    explanation: "The two main rivers together drain about 69–70% of Goa.",
+    level: "advanced"
   },
   {
     id: 20227, section: "Geography of Goa",
@@ -374,10 +386,11 @@ var questions = [
   },
   {
     id: 20230, section: "Geography of Goa",
-    text: "What is the state tree of Goa?",
-    options: ["A) Banyan", "B) Matti", "C) Teak", "D) Coconut"],
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Nanda Lake — Ramsar site (2022)","B) Mayem Lake — Sattari taluka","C) Dudhsagar — four-tiered, about 310 m","D) Arvalem waterfall — Bicholim taluka"],
     answer: "B",
-    explanation: "The Matti tree (Terminalia elliptica, Indian laurel) is Goa's state tree."
+    explanation: "Mayem Lake is in Bicholim taluka.",
+    level: "advanced"
   },
   {
     id: 20231, section: "Geography of Goa",
@@ -395,10 +408,11 @@ var questions = [
   },
   {
     id: 20233, section: "Geography of Goa",
-    text: "Goa's average annual rainfall is approximately",
-    options: ["A) 600 mm", "B) 6,500 mm", "C) 3,000 mm", "D) 1,000 mm"],
-    answer: "C",
-    explanation: "Goa receives roughly 2,500–3,200 mm of rain a year, mostly from the South-West monsoon. The figure is higher in the Ghats."
+    text: "Assertion (A): About 90% of Goa's rain falls between June and September.<br>Reason (R): During these months the moist South-West monsoon winds blow from the Arabian Sea onto the land.",
+    options: ["A) Both A and R are true, and R is the correct explanation of A","B) Both A and R are true, but R is not the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
+    answer: "A",
+    explanation: "The South-West monsoon brings almost all of Goa's rain in these four months.",
+    level: "advanced"
   },
   {
     id: 20234, section: "Geography of Goa",
@@ -430,10 +444,11 @@ var questions = [
   },
   {
     id: 20238, section: "Geography of Goa",
-    text: "Goa has a long-standing inter-state river water dispute with Karnataka over the waters of which river?",
-    options: ["A) Terekhol", "B) Zuari", "C) Mhadei (Mandovi)", "D) Kaveri"],
-    answer: "C",
-    explanation: "The Mhadei dispute concerns Karnataka's plans to divert water through the Kalasa–Banduri projects."
+    text: "Consider the following statements about the Mhadei dispute:<br>1. The Mhadei Water Disputes Tribunal gave its award on 14 August 2018.<br>2. Goa was allocated 24 TMC of water.<br>3. Karnataka's diversion plans involve the Kalasa and Banduri streams.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2 and 3 only","C) 1 and 3 only","D) 1, 2 and 3"],
+    answer: "D",
+    explanation: "All three statements are correct.",
+    level: "advanced"
   },
   {
     id: 20239, section: "Geography of Goa",

@@ -24,10 +24,11 @@ var questions = [
   },
   {
     id: 20002, section: "Reasoning",
-    text: "Find the next group of letters: BDF, GIK, LNP, ?",
-    options: ["A) QSU", "B) PRT", "C) RTV", "D) QRT"],
-    answer: "A",
-    explanation: "Each group is three alternate letters, and each group starts 5 letters after the previous one: B→G→L→Q. So the answer is Q, S, U."
+    text: "Find the next letter in the series: Z, W, S, N, ?",
+    options: ["A) I","B) H","C) G","D) J"],
+    answer: "B",
+    explanation: "Positions 26, 23, 19, 14 fall by 3, 4, 5. Next fall is 6: 14 − 6 = 8 = H.",
+    level: "advanced"
   },
   {
     id: 20003, section: "Reasoning",
@@ -66,17 +67,19 @@ var questions = [
   },
   {
     id: 20008, section: "Reasoning",
-    text: "What is the angle between the hour hand and the minute hand of a clock at 8:30?",
-    options: ["A) 90°", "B) 75°", "C) 60°", "D) 80°"],
-    answer: "B",
-    explanation: "Angle = |30H − 5.5M| = |240 − 165| = 75°."
+    text: "What is the angle between the hour hand and the minute hand of a clock at 3:40?",
+    options: ["A) 130°","B) 120°","C) 140°","D) 150°"],
+    answer: "A",
+    explanation: "Angle = |30H − 5.5M| = |90 − 220| = 130°.",
+    level: "advanced"
   },
   {
     id: 20009, section: "Reasoning",
-    text: "Find the odd one out: Cruiser, Frigate, Destroyer, Bomber",
-    options: ["A) Cruiser", "B) Frigate", "C) Destroyer", "D) Bomber"],
+    text: "Find the missing term: 8 : 63 :: 11 : ?",
+    options: ["A) 121","B) 99","C) 132","D) 120"],
     answer: "D",
-    explanation: "Cruiser, frigate and destroyer are warships. A bomber is an aircraft."
+    explanation: "8² − 1 = 63, so 11² − 1 = 120.",
+    level: "advanced"
   },
   {
     id: 20010, section: "Reasoning",
@@ -139,10 +142,11 @@ var questions = [
   },
   {
     id: 20018, section: "Numerical Ability",
-    text: "What is the largest four-digit number exactly divisible by 88?",
-    options: ["A) 9988", "B) 9944", "C) 9856", "D) 9966"],
-    answer: "B",
-    explanation: "9999 = 88 × 113 + 55. Largest multiple = 9999 − 55 = 9944."
+    text: "A sum of money at compound interest amounts to ₹6,050 in 2 years and to ₹6,655 in 3 years. What is the rate of interest per annum?",
+    options: ["A) 11%","B) 9%","C) 10%","D) 12%"],
+    answer: "C",
+    explanation: "Interest for the 3rd year = 6655 − 6050 = 605 on ₹6,050 → 605/6050 = 10%.",
+    level: "advanced"
   },
   {
     id: 20019, section: "Numerical Ability",
@@ -153,10 +157,11 @@ var questions = [
   },
   {
     id: 20020, section: "Numerical Ability",
-    text: "Two successive discounts of 20% and 10% are equivalent to a single discount of",
-    options: ["A) 28%", "B) 32%", "C) 25%", "D) 30%"],
-    answer: "A",
-    explanation: "Net price = 0.8 × 0.9 = 0.72, so the single discount is 28%."
+    text: "The price of sugar rises by 25%. By what percentage must a family reduce its consumption so that its expenditure on sugar does not change?",
+    options: ["A) 25%","B) 15%","C) 20%","D) 22.5%"],
+    answer: "C",
+    explanation: "Reduction = 25/(100 + 25) × 100 = 20%.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: English
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20026, section: "English",
-    text: "Choose the word most similar in meaning to DILIGENT.",
-    options: ["A) Clever", "B) Careless", "C) Hard-working", "D) Lazy"],
-    answer: "C",
-    explanation: "Diligent means showing care and steady effort in one's work."
+    text: "Choose the word most similar in meaning to SURREPTITIOUS.",
+    options: ["A) Sudden","B) Secret","C) Shameless","D) Superior"],
+    answer: "B",
+    explanation: "Surreptitious = done secretly or stealthily.",
+    level: "advanced"
   },
   {
     id: 20027, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20028, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to LENIENT.",
-    options: ["A) Mild", "B) Tolerant", "C) Gentle", "D) Strict"],
-    answer: "D",
-    explanation: "Lenient means merciful or not strict. Its opposite is strict."
+    text: "Choose the word most nearly OPPOSITE in meaning to LOQUACIOUS.",
+    options: ["A) Reticent","B) Garrulous","C) Verbose","D) Voluble"],
+    answer: "A",
+    explanation: "Loquacious = talkative. Reticent (reserved, saying little) is the opposite; the others are synonyms.",
+    level: "advanced"
   },
   {
     id: 20029, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20034, section: "English",
-    text: "Fill in the blank: She has been working in this department ______ 2019.",
-    options: ["A) from", "B) by", "C) since", "D) for"],
-    answer: "C",
-    explanation: "'Since' marks a point of time with the present perfect continuous."
+    text: "Fill in the blank: No sooner ______ the alarm sound than the guards rushed to the gate.",
+    options: ["A) had","B) was","C) has","D) did"],
+    answer: "D",
+    explanation: "'No sooner' + did + base verb ('sound') … than. 'Had' would need 'sounded'.",
+    level: "advanced"
   },
   {
     id: 20035, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20037, section: "English",
-    text: "Choose the correct meaning of the idiom: To let the cat out of the bag",
-    options: ["A) To create confusion", "B) To escape punishment", "C) To reveal a secret", "D) To set someone free"],
-    answer: "C",
-    explanation: "To let the cat out of the bag is to disclose a secret, often accidentally."
+    text: "Choose the correct meaning of the idiom: To bell the cat",
+    options: ["A) To make a loud noise","B) To catch a thief","C) To warn a friend","D) To take on a risky task for the common good"],
+    answer: "D",
+    explanation: "From the fable: someone must bravely do the dangerous job that benefits everyone.",
+    level: "advanced"
   },
   {
     id: 20038, section: "English",
-    text: "Choose the one word for: A person held captive by another as a security for the fulfilment of certain demands",
-    options: ["A) Refugee", "B) Convict", "C) Hostage", "D) Fugitive"],
+    text: "Choose the one word for: Government by a small group of powerful people",
+    options: ["A) Autocracy","B) Plutocracy","C) Oligarchy","D) Monarchy"],
     answer: "C",
-    explanation: "A hostage is held as security. A fugitive is one who has escaped and a convict is one found guilty."
+    explanation: "Oligarchy = rule by a few. Plutocracy = rule by the wealthy; autocracy = rule by one person.",
+    level: "advanced"
   },
   {
     id: 20039, section: "English",
@@ -339,24 +349,27 @@ var questions = [
   },
   {
     id: 20045, section: "History of Goa",
-    text: "Who was the first Portuguese Viceroy of India (1505)?",
-    options: ["A) Afonso de Albuquerque", "B) Vasco da Gama", "C) Francisco de Almeida", "D) Nuno da Cunha"],
-    answer: "C",
-    explanation: "Francisco de Almeida was the first Viceroy. Albuquerque, who captured Goa, held the title of Governor."
+    text: "Arrange in chronological order:<br>1. St Francis Xavier arrives in Goa<br>2. Vasco da Gama reaches Calicut<br>3. The Goa Inquisition is established<br>4. Francisco de Almeida becomes the first Viceroy",
+    options: ["A) 4 → 2 → 1 → 3","B) 2 → 4 → 1 → 3","C) 2 → 1 → 4 → 3","D) 2 → 4 → 3 → 1"],
+    answer: "B",
+    explanation: "Calicut 1498 → Almeida 1505 → Xavier 1542 → Inquisition 1560.",
+    level: "advanced"
   },
   {
     id: 20046, section: "History of Goa",
-    text: "In which year did Goa replace Cochin as the capital of the Portuguese 'Estado da India'?",
-    options: ["A) 1510", "B) 1542", "C) 1560", "D) 1530"],
-    answer: "D",
-    explanation: "Governor Nuno da Cunha made Goa the capital of Portuguese India in 1530."
+    text: "Which of the following groups consists ONLY of talukas of the Novas Conquistas?",
+    options: ["A) Pernem, Sattari, Quepem","B) Bardez, Bicholim, Ponda","C) Ponda, Salcete, Sanguem","D) Tiswadi, Pernem, Canacona"],
+    answer: "A",
+    explanation: "Velhas Conquistas = Tiswadi, Bardez, Salcete. Novas Conquistas = Pernem, Bicholim, Sattari, Ponda, Sanguem, Quepem, Canacona.",
+    level: "advanced"
   },
   {
     id: 20047, section: "History of Goa",
-    text: "Which social practice did Afonso de Albuquerque ban in Goa soon after its capture in 1510?",
-    options: ["A) Untouchability", "B) Child marriage", "C) Dowry", "D) Sati"],
-    answer: "D",
-    explanation: "Albuquerque prohibited sati in the territory under his control, long before the British ban of 1829."
+    text: "Consider the following statements:<br>1. The 'Kristapurana' of Fr Thomas Stephens dates from 1616.<br>2. Garcia da Orta's 'Colóquios' was printed in Goa in 1563.<br>3. The Cuncolim revolt took place on 15 July 1583.<br>4. The decree banning Konkani (1684) was issued by the Marquis of Pombal.<br>Which of the statements are correct?",
+    options: ["A) 1, 2 and 3 only","B) 1 and 2 only","C) 2, 3 and 4 only","D) 1, 2, 3 and 4"],
+    answer: "A",
+    explanation: "Statement 4 is wrong: the 1684 decree was issued by the Count of Alvor. Pombal expelled the Jesuits in 1759.",
+    level: "advanced"
   },
   {
     id: 20048, section: "History of Goa",
@@ -374,10 +387,11 @@ var questions = [
   },
   {
     id: 20050, section: "History of Goa",
-    text: "The Church of St. Cajetan at Old Goa was modelled on which famous church?",
-    options: ["A) St. Paul's Cathedral, London", "B) Notre-Dame, Paris", "C) Hagia Sophia, Istanbul", "D) St. Peter's Basilica, Rome"],
+    text: "Assertion (A): The Goa Inquisition lasted for more than two and a half centuries.<br>Reason (R): It was established in 1560 and finally abolished in 1812.",
+    options: ["A) Both A and R are true, but R is not the correct explanation of A","B) A is true, but R is false","C) A is false, but R is true","D) Both A and R are true, and R is the correct explanation of A"],
     answer: "D",
-    explanation: "The Italian Theatine friars who built it modelled it on St. Peter's Basilica in Rome."
+    explanation: "1560 to 1812 is 252 years, which is exactly why A is true.",
+    level: "advanced"
   },
   {
     id: 20051, section: "History of Goa",
@@ -402,10 +416,11 @@ var questions = [
   },
   {
     id: 20054, section: "History of Goa",
-    text: "What was the name of the first newspaper published in Goa (1821)?",
-    options: ["A) O Debate", "B) Gazeta de Goa", "C) Boletim do Governo", "D) O Heraldo"],
-    answer: "B",
-    explanation: "The Gazeta de Goa began in 1821 as a government publication. O Heraldo (1900) and O Debate came much later."
+    text: "The Jesuits were expelled from Goa in 1759 on the orders of —",
+    options: ["A) The Count of Alvor","B) The Marquis of Alorna","C) The Marquis of Pombal","D) Nuno da Cunha"],
+    answer: "C",
+    explanation: "Pombal, the Portuguese minister, expelled the Jesuits in 1759. Alvor banned Konkani (1684); Alorna took Tiracol (1746).",
+    level: "advanced"
   },
   {
     id: 20055, section: "History of Goa",

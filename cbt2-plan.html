@@ -59,6 +59,7 @@
     .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
     .btn.gold{background:var(--gold);color:var(--navy-2)}
     .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+    .advb{display:inline-block;font:800 10px var(--font);letter-spacing:.8px;color:#fff;background:#C62828;border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:1px}
     .qtxt{font-size:15.5px;font-weight:600;line-height:1.5;margin:6px 0;white-space:pre-line}
     .opt{display:block;width:100%;text-align:left;padding:11px 13px;margin:7px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 14.5px var(--font);color:var(--ink);cursor:pointer}
     .opt.sel{border-color:var(--blue);background:#E6F4FF}
@@ -90,6 +91,8 @@
 <script src="study-progress.js"></script>
 <script src="cbt2-plan-data.js"></script>
 <script src="english-cbt2-data.js"></script>
+<script src="english-cbt2-adv.js"></script>
+<script src="cbt2-adv-data.js"></script>
 <script src="police-study-data.js"></script>
 <script>
 (function () {
@@ -150,12 +153,14 @@
         links: d.num.map(function (c) { return '<a class="lnk" href="police-study.html#ws/' + c + '">' + esc(c + " · " + sheetTitle(c)) + "</a>"; }).join("") });
       B.push({ k: "t", icon: "📝", t: "Daily Test — 20 questions, 20 minutes", min: 20, test: true, items: [
         "6 " + T.short + " · 6 English · 4 Reasoning · 4 Numerical — from today's topics.",
+        "5 of the 20 (25%) are <b>Advanced</b> questions — statements, chronology, match-the-pair and the hardest sheet questions — to push you past 45.",
         "After the test, read the explanation of every wrong answer and write the correct fact in your notebook."] });
     } else {
       var mid = T.mock + d.mock;
       B.push({ k: "m", icon: "🎯", t: "Full CBT-II Mock " + d.mock + " — 60 questions, 75 minutes", min: 75, items: [
         "Sit at a table with a clock. No phone, no notes, no breaks — exactly like the exam.",
         "Follow the exam-day time plan: English 20 min → " + T.short + " 20 min → Reasoning 15 min → Numerical 15 min → review 5 min.",
+        "15 of the 60 questions (25%) are Advanced — statement, chronology, match-the-pair and assertion–reason types. Don't get stuck: mark them and return in the review time.",
         "No negative marking: answer every question."], links: '<a class="lnk gold" href="test.html?id=' + mid + '">Start Mock ' + d.mock + " (password: excelbicholim)</a>" });
       B.push({ k: "a", icon: "🔍", t: "Mock analysis", min: 25, items: [
         "For every wrong or guessed answer, write: <b>topic → correct answer → why</b>.",
@@ -172,7 +177,7 @@
         : d.eng === "rev2" ? '<a class="lnk" href="english-cbt2.html#d/6/learn">Day 6</a><a class="lnk" href="english-cbt2.html#d/7/learn">Day 7</a><a class="lnk" href="english-cbt2.html#d/8/learn">Day 8</a><a class="lnk" href="word-power.html#l/59">Word Power 59</a>'
         : '<a class="lnk" href="english-cbt2.html#d/10/learn">Day 10</a><a class="lnk" href="english-cbt2.html#d/7/learn">Day 7</a><a class="lnk" href="english-cbt2.html#d/8/learn">Day 8</a>';
       B.push({ k: "e", icon: "📘", t: "English revision", min: 25, items: engTask, links: engLinks });
-      B.push({ k: "t", icon: "📝", t: "Daily Test — 20 questions (mixed revision)", min: 15, test: true, items: ["Mixed questions from everything covered so far. Aim for 16/20 or more."] });
+      B.push({ k: "t", icon: "📝", t: "Daily Test — 20 questions (mixed revision)", min: 15, test: true, items: ["Mixed questions from everything covered so far, 5 of them Advanced. Aim for 16/20 or more."] });
     }
     return B;
   }
@@ -181,29 +186,31 @@
   function rng(seed) { var h = 2166136261; for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function take(pool, n, r, seen) { var out = []; shuffle(pool, r).forEach(function (q) { if (out.length < n && !seen[q.q]) { seen[q.q] = 1; out.push(q); } }); return out; }
+  // 20 questions: 15 standard + 5 ADVANCED (25%) — Subject 4+2, English 5+1, Reasoning 3+1, Numerical 3+1.
   function buildTest(d) {
-    var tr = track(), r = rng(d.date + tr), seen = {}, idx = PLAN.days.indexOf(d);
+    var tr = track(), r = rng(d.date + tr), seen = {}, idx = PLAN.days.indexOf(d), ADV = window.CBT2ADV || {};
     var covered = PLAN.days.slice(0, idx + 1);
-    // subject
-    var subPool = [];
-    d.subj[tr].forEach(function (i) { (BANK[tr][i] || []).forEach(function (q) { subPool.push({ q: q[0], o: q[1], e: "From " + TITLES[tr][i] + ".", sec: TRACKS[tr].short }); }); });
-    var qs = take(subPool, 6, r, seen);
-    if (qs.length < 6) {
-      var more = []; covered.forEach(function (x) { x.subj[tr].forEach(function (i) { (BANK[tr][i] || []).forEach(function (q) { more.push({ q: q[0], o: q[1], e: "From " + TITLES[tr][i] + ".", sec: TRACKS[tr].short }); }); }); });
-      qs = qs.concat(take(more, 6 - qs.length, r, seen));
+    var sec = TRACKS[tr].short;
+    function subj(chs, adv) {
+      var p = []; chs.forEach(function (i) { ((adv ? (ADV[tr] || []) : BANK[tr])[i] || []).forEach(function (q) { p.push({ q: q[0], o: q[1], e: (adv ? q[2] + " " : "") + "From " + TITLES[tr][i] + ".", sec: sec, adv: adv }); }); }); return p;
     }
+    var allCh = [].concat.apply([], covered.map(function (x) { return x.subj[tr]; }));
+    function pick(primary, backup, n) { var o = take(primary, n, r, seen); if (o.length < n) o = o.concat(take(backup, n - o.length, r, seen)); return o; }
+    // subject
+    var qs = pick(subj(d.subj[tr], false), subj(allCh, false), 4).concat(pick(subj(d.subj[tr], true), subj(allCh, true), 2));
     // English
     var engDays = typeof d.eng === "number" ? [d.eng] : d.eng === "rev1" ? [1, 2, 3, 4, 5] : d.eng === "rev2" ? [6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    var ePool = []; engDays.forEach(function (k) { var ed = ENG.days[k - 1]; (ed.practice || []).concat(ed.test || []).forEach(function (q) { if (!q.p) ePool.push({ q: q.q, o: q.o, e: q.e, sec: "English", parts: q.o.every(function (x) { return /^[A-D]$/.test(x); }) }); }); });
-    qs = qs.concat(take(ePool, 6, r, seen));
-    // Reasoning & Numerical
-    function sheetPool(codes, sec) { var p = []; codes.forEach(function (c) { var s = SHEETS.filter(function (x) { return x.code === c; })[0]; if (s) s.q.forEach(function (q) { if (!q[4]) p.push({ q: q[0], o: [q[1][q[2]]].concat(q[1].filter(function (_, k) { return k !== q[2]; })), e: q[3] || "", sec: sec }); }); }); return p; }
+    function engPool(days, adv) { var p = []; days.forEach(function (k) { var ed = ENG.days[k - 1]; (ed.practice || []).concat(ed.test || []).forEach(function (q) { if (!q.p && !!q.adv === adv) p.push({ q: q.q, o: q.o, e: q.e, sec: "English", adv: adv, parts: q.o.every(function (x) { return /^[A-D]$/.test(x); }) }); }); }); return p; }
+    qs = qs.concat(take(engPool(engDays, false), 5, r, seen)).concat(pick(engPool(engDays, true), engPool([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], true), 1));
+    // Reasoning & Numerical — the last third of every practice sheet holds its hardest questions
+    function sheetPool(codes, s, adv) { var p = []; codes.forEach(function (c) { var sh = SHEETS.filter(function (x) { return x.code === c; })[0]; if (sh) { var cut = Math.floor(sh.q.length * 2 / 3); sh.q.forEach(function (q, k) { if (!q[4] && (k >= cut) === adv) p.push({ q: q[0], o: [q[1][q[2]]].concat(q[1].filter(function (_, j) { return j !== q[2]; })), e: q[3] || "", sec: s, adv: adv }); }); } }); return p; }
     var rc = d.reas.length ? d.reas : [].concat.apply([], covered.map(function (x) { return x.reas; }));
     var nc = d.num.length ? d.num : [].concat.apply([], covered.map(function (x) { return x.num; }));
-    qs = qs.concat(take(sheetPool(rc, "Reasoning"), 4, r, seen)).concat(take(sheetPool(nc, "Numerical"), 4, r, seen));
+    qs = qs.concat(take(sheetPool(rc, "Reasoning", false), 3, r, seen)).concat(take(sheetPool(rc, "Reasoning", true), 1, r, seen))
+           .concat(take(sheetPool(nc, "Numerical", false), 3, r, seen)).concat(take(sheetPool(nc, "Numerical", true), 1, r, seen));
     return qs.map(function (q) {
       var o = q.parts ? q.o.slice().sort() : shuffle(q.o, r);
-      return { q: q.q, o: o, a: o.indexOf(q.o[0]), e: q.e, sec: q.sec, parts: q.parts };
+      return { q: q.q, o: o, a: o.indexOf(q.o[0]), e: q.e, sec: q.sec, parts: q.parts, adv: q.adv };
     });
   }
 
@@ -280,7 +287,7 @@
     function lab(x, k) { return x.parts ? "Part " + x.o[k] + (x.o[k] === "D" ? " (No error)" : "") : String.fromCharCode(65 + k) + ". " + esc(x.o[k]); }
     function draw() {
       var x = qs[i];
-      b.innerHTML = '<div class="card-g"><div class="nav-row" style="margin-top:0"><span class="sec">' + esc(x.sec) + " · Q" + (i + 1) + "/" + qs.length + '</span><span class="timer" id="tm">⏱ ' + fmt(left) + "</span></div>" +
+      b.innerHTML = '<div class="card-g"><div class="nav-row" style="margin-top:0"><span class="sec">' + esc(x.sec) + " · Q" + (i + 1) + "/" + qs.length + (x.adv ? ' <span class="advb">ADVANCED</span>' : "") + '</span><span class="timer" id="tm">⏱ ' + fmt(left) + "</span></div>" +
         '<p class="qtxt">' + esc(x.q) + "</p>" + x.o.map(function (o, k) { return '<button class="opt' + (ans[i] === k ? " sel" : "") + '" data-k="' + k + '">' + lab(x, k) + "</button>"; }).join("") +
         '<div class="nav-row"><button class="btn ghost" id="pv"' + (i ? "" : " disabled") + ">← Prev</button>" + (i < qs.length - 1 ? '<button class="btn" id="nx">Next →</button>' : "") + '<button class="btn gold" id="sub">Submit</button></div>' +
         '<div class="pal">' + qs.map(function (_, k) { return '<button data-j="' + k + '" class="' + (ans[k] >= 0 ? "done" : "") + (k === i ? " cur" : "") + '">' + (k + 1) + "</button>"; }).join("") + "</div></div>";
@@ -303,7 +310,7 @@
         '<p class="muted" style="font-size:12.5px">Saved to My Progress.</p><div class="nav-row" style="justify-content:center"><a class="btn ghost" href="#test/' + d.n + '" id="again">Retake</a><a class="btn" href="#day/' + d.n + '">Back to Day ' + d.n + "</a></div></div>";
       h += '<div class="card-g" style="margin-top:12px"><b style="color:var(--navy-2)">Review</b>' + qs.map(function (x, k) {
         var ok = ans[k] === x.a, A = function (j) { return x.parts ? "Part " + x.o[j] : esc(x.o[j]); };
-        return '<div class="rv"><div class="sec">' + esc(x.sec) + " · Q" + (k + 1) + " · " + (ok ? '<span class="ok">Correct</span>' : '<span class="bad">' + (ans[k] < 0 ? "Not answered" : "Wrong") + "</span>") + '</div><div style="font-weight:600;font-size:14px;margin:3px 0;white-space:pre-line">' + esc(x.q) + "</div>" +
+        return '<div class="rv"><div class="sec">' + esc(x.sec) + " · Q" + (k + 1) + (x.adv ? " · ADVANCED" : "") + " · " + (ok ? '<span class="ok">Correct</span>' : '<span class="bad">' + (ans[k] < 0 ? "Not answered" : "Wrong") + "</span>") + '</div><div style="font-weight:600;font-size:14px;margin:3px 0;white-space:pre-line">' + esc(x.q) + "</div>" +
           (!ok && ans[k] >= 0 ? '<div class="bad" style="font-size:13.5px">Your answer: ' + A(ans[k]) + "</div>" : "") + '<div class="ok" style="font-size:13.5px">Answer: ' + A(x.a) + "</div>" + (x.e ? '<div class="why">' + esc(x.e) + "</div>" : "") + "</div>";
       }).join("") + "</div>";
       b.innerHTML = h; window.scrollTo(0, 0);

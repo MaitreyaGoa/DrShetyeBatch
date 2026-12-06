@@ -17,17 +17,19 @@ var questions = [
   // ════════════════════════════════════════════════════════════
   {
     id: 20061, section: "Reasoning",
-    text: "Find the next term in the series: 1, 2, 6, 24, 120, ?",
-    options: ["A) 720", "B) 840", "C) 620", "D) 600"],
-    answer: "A",
-    explanation: "Multiply by 2, 3, 4, 5 and then 6: 120 × 6 = 720."
+    text: "Find the next term in the series: 2, 3, 8, 27, 112, ?",
+    options: ["A) 560","B) 570","C) 565","D) 575"],
+    answer: "C",
+    explanation: "×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4, so next = 112 × 5 + 5 = 565.",
+    level: "advanced"
   },
   {
     id: 20062, section: "Reasoning",
-    text: "Find the next term in the series: 2, 5, 10, 17, 26, ?",
-    options: ["A) 36", "B) 39", "C) 37", "D) 35"],
-    answer: "C",
-    explanation: "The terms are n² + 1 for n = 1, 2, 3, …: 6² + 1 = 37."
+    text: "Find the next term in the series: 4, 9, 25, 49, 121, ?",
+    options: ["A) 144","B) 169","C) 196","D) 225"],
+    answer: "B",
+    explanation: "Squares of consecutive primes: 2², 3², 5², 7², 11², next 13² = 169.",
+    level: "advanced"
   },
   {
     id: 20063, section: "Reasoning",
@@ -52,10 +54,11 @@ var questions = [
   },
   {
     id: 20066, section: "Reasoning",
-    text: "If the day after tomorrow is Sunday, what was the day before yesterday?",
-    options: ["A) Wednesday", "B) Thursday", "C) Monday", "D) Tuesday"],
+    text: "20 December 2026 (the CBT-II date) is a Sunday. What day of the week will 20 December 2027 be?",
+    options: ["A) Monday","B) Tuesday","C) Sunday","D) Saturday"],
     answer: "A",
-    explanation: "The day after tomorrow is Sunday, so today is Friday. The day before yesterday was Wednesday."
+    explanation: "2027 is not a leap year, so 365 days = 52 weeks + 1 day. Sunday + 1 = Monday.",
+    level: "advanced"
   },
   {
     id: 20067, section: "Reasoning",
@@ -139,10 +142,11 @@ var questions = [
   },
   {
     id: 20078, section: "Numerical Ability",
-    text: "What is 15% of 40% of 2500?",
-    options: ["A) 160", "B) 125", "C) 150", "D) 175"],
-    answer: "C",
-    explanation: "40% of 2500 = 1000, and 15% of 1000 = 150."
+    text: "A shopkeeper marks his goods 40% above cost price and allows a discount of 15%. What is his profit percentage?",
+    options: ["A) 25%","B) 21%","C) 17%","D) 19%"],
+    answer: "D",
+    explanation: "SP = 1.40 × 0.85 = 1.19 of CP → 19% profit.",
+    level: "advanced"
   },
   {
     id: 20079, section: "Numerical Ability",
@@ -153,10 +157,11 @@ var questions = [
   },
   {
     id: 20080, section: "Numerical Ability",
-    text: "When a number is divided by 36, the remainder is 19. What will the remainder be when the same number is divided by 12?",
-    options: ["A) 9", "B) 7", "C) 5", "D) 3"],
-    answer: "B",
-    explanation: "Number = 36k + 19 = 12(3k) + 19. 19 divided by 12 leaves remainder 7."
+    text: "Two pipes can fill a tank in 12 hours and 15 hours. A third pipe can empty it in 20 hours. If all three are opened together, in how many hours will the tank be filled?",
+    options: ["A) 8","B) 12","C) 9","D) 10"],
+    answer: "D",
+    explanation: "1/12 + 1/15 − 1/20 = (5 + 4 − 3)/60 = 1/10 → 10 hours.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: English
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20086, section: "English",
-    text: "Choose the word most similar in meaning to VIGILANT.",
-    options: ["A) Timid", "B) Careless", "C) Sleepy", "D) Watchful"],
-    answer: "D",
-    explanation: "Vigilant means keeping careful watch for danger."
+    text: "Choose the word most similar in meaning to PROBITY.",
+    options: ["A) Curiosity","B) Investigation","C) Integrity","D) Probability"],
+    answer: "C",
+    explanation: "Probity = honesty and integrity. Do not confuse with 'probe'.",
+    level: "advanced"
   },
   {
     id: 20087, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20088, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to COURAGE.",
-    options: ["A) Boldness", "B) Valour", "C) Bravery", "D) Cowardice"],
-    answer: "D",
-    explanation: "Courage is bravery; its opposite is cowardice."
+    text: "Choose the word most nearly OPPOSITE in meaning to OBSEQUIOUS.",
+    options: ["A) Servile","B) Haughty","C) Fawning","D) Submissive"],
+    answer: "B",
+    explanation: "Obsequious = too eager to please (servile). Haughty (proud) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20089, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20094, section: "English",
-    text: "Fill in the blank: He prefers walking ______ cycling.",
-    options: ["A) against", "B) from", "C) to", "D) than"],
-    answer: "C",
-    explanation: "'Prefer' takes 'to': prefer A to B."
+    text: "Fill in the blank: Had he followed the instructions, he ______ the accident.",
+    options: ["A) would have avoided","B) avoided","C) would avoid","D) will have avoided"],
+    answer: "A",
+    explanation: "Third conditional (inverted 'Had he…'): would have + past participle.",
+    level: "advanced"
   },
   {
     id: 20095, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20097, section: "English",
-    text: "Choose the correct meaning of the idiom: To cry over spilt milk",
-    options: ["A) To waste food", "B) To regret something that cannot be undone", "C) To complain about poor service", "D) To weep without reason"],
-    answer: "B",
-    explanation: "To cry over spilt milk is to grieve uselessly over something that has already happened."
+    text: "Choose the correct meaning of the idiom: To throw down the gauntlet",
+    options: ["A) To issue a challenge","B) To surrender","C) To lose one's temper","D) To give up a job"],
+    answer: "A",
+    explanation: "A knight threw down his glove to challenge an opponent.",
+    level: "advanced"
   },
   {
     id: 20098, section: "English",
-    text: "Choose the one word for: A person who can speak many languages",
-    options: ["A) Translator", "B) Bilingual", "C) Polyglot", "D) Philologist"],
-    answer: "C",
-    explanation: "A polyglot knows many languages. 'Bilingual' means two, and a philologist studies the history of languages."
+    text: "Choose the one word for: One who is present everywhere",
+    options: ["A) Omnipotent","B) Omniscient","C) Omnivorous","D) Omnipresent"],
+    answer: "D",
+    explanation: "Omnipresent = everywhere; omnipotent = all-powerful; omniscient = all-knowing.",
+    level: "advanced"
   },
   {
     id: 20099, section: "English",
@@ -318,10 +328,11 @@ var questions = [
   },
   {
     id: 20102, section: "History of Goa",
-    text: "St. Francis Xavier arrived in Goa in the year",
-    options: ["A) 1510", "B) 1542", "C) 1556", "D) 1560"],
-    answer: "B",
-    explanation: "He landed in Goa on 6 May 1542. (1556: first printing press; 1560: Inquisition.)"
+    text: "Arrange in chronological order:<br>1. Panjim declared the capital (Nova Goa)<br>2. Bernardo Peres da Silva becomes the first Goan-born Governor<br>3. Dipaji Rane's revolt at Nanuz fort<br>4. The Medical School is set up in Goa",
+    options: ["A) 4 → 2 → 1 → 3","B) 2 → 1 → 4 → 3","C) 2 → 4 → 1 → 3","D) 2 → 4 → 3 → 1"],
+    answer: "C",
+    explanation: "1835 → 1842 → 1843 → 1852.",
+    level: "advanced"
   },
   {
     id: 20103, section: "History of Goa",
@@ -339,24 +350,27 @@ var questions = [
   },
   {
     id: 20105, section: "History of Goa",
-    text: "The 'Churches and Convents of Goa' were declared a UNESCO World Heritage Site in",
-    options: ["A) 1961", "B) 1999", "C) 1986", "D) 2004"],
-    answer: "C",
-    explanation: "UNESCO inscribed them in 1986. The group includes the Basilica of Bom Jesus and the Se Cathedral."
+    text: "How many of the following statements are correct?<br>1. The Margao Massacre took place on 21 September 1890.<br>2. Mormugao harbour and the railway to the Deccan opened in 1888.<br>3. The British occupied Goa's forts from 1799 to 1813.<br>4. The Pinto Conspiracy (1787) was planned by the Pinto family of Candolim.",
+    options: ["A) Only one","B) All four","C) Only two","D) Only three"],
+    answer: "B",
+    explanation: "All four statements are correct.",
+    level: "advanced"
   },
   {
     id: 20106, section: "History of Goa",
-    text: "The Pinto Conspiracy of 1787, a plan to overthrow Portuguese rule, was hatched by priests and army officers mainly from which village?",
-    options: ["A) Cuncolim", "B) Candolim", "C) Chandor", "D) Benaulim"],
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Udentechem Sallok — first Konkani periodical, Pune, 1889","B) Vishwa Konkani Dis — 18 June","C) Italian Bhurgo — first Tiatr, 1892","D) Gazeta de Goa — first newspaper of Goa, 1821"],
     answer: "B",
-    explanation: "The leaders belonged to the Pinto family of Candolim, Bardez. The plot was betrayed and the conspirators were severely punished."
+    explanation: "Vishwa Konkani Dis is observed on 9 April. 18 June is Goa Revolution Day.",
+    level: "advanced"
   },
   {
     id: 20107, section: "History of Goa",
-    text: "Who is regarded as the 'Father of modern Konkani literature', whose birth anniversary is celebrated as World Konkani Day?",
-    options: ["A) Shenoi Goembab (Waman Raghunath Varde Valaulikar)", "B) Ravindra Kelekar", "C) Manohar Rai Sardesai", "D) Bakibab Borkar"],
+    text: "Assertion (A): Shenoi Goembab is called the father of modern Konkani literature.<br>Reason (R): He was born in Bicholim.",
+    options: ["A) Both A and R are true, but R is not the correct explanation of A","B) Both A and R are true, and R is the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
     answer: "A",
-    explanation: "Shenoi Goembab (1877–1946) championed Konkani as a literary language. His birth anniversary, 9 June, is observed as World Konkani Day."
+    explanation: "Both facts are true, but his birthplace is not the reason for the title; his writing and work for Konkani are.",
+    level: "advanced"
   },
   {
     id: 20108, section: "History of Goa",
@@ -367,10 +381,11 @@ var questions = [
   },
   {
     id: 20109, section: "History of Goa",
-    text: "Which of the following crops, now central to Goa's economy, was introduced by the Portuguese from Brazil?",
-    options: ["A) Cashew", "B) Coconut", "C) Rice", "D) Arecanut"],
-    answer: "A",
-    explanation: "The Portuguese brought cashew from Brazil in the 16th century. Today it supports Goa's cashew and feni industry."
+    text: "Which two Konkani writers have received the Jnanpith Award?",
+    options: ["A) Shenoi Goembab and Ravindra Kelekar","B) Damodar Mauzo and Bakibab Borkar","C) Bakibab Borkar and Ravindra Kelekar","D) Ravindra Kelekar and Damodar Mauzo"],
+    answer: "D",
+    explanation: "Ravindra Kelekar (2006) and Damodar Mauzo (2021).",
+    level: "advanced"
   },
   {
     id: 20110, section: "History of Goa",

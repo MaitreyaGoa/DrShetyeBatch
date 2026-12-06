@@ -24,17 +24,19 @@ var questions = [
   },
   {
     id: 20822, section: "Reasoning",
-    text: "Find the next term in the series: KM5, IP8, GS11, EV14, ?",
-    options: ["A) DY17", "B) CY17", "C) CY16", "D) CX17"],
-    answer: "B",
-    explanation: "The first letters go back by 2 (K, I, G, E, C), the second letters forward by 3 (M, P, S, V, Y), and the numbers rise by 3."
+    text: "Find the next term in the series: 7, 10, 16, 28, 52, ?",
+    options: ["A) 100","B) 96","C) 104","D) 76"],
+    answer: "A",
+    explanation: "Differences 3, 6, 12, 24 double each time; next difference 48: 52 + 48 = 100.",
+    level: "advanced"
   },
   {
     id: 20823, section: "Reasoning",
-    text: "In a certain code, LASCAR is written as MZTBBQ. How will ESCORT be written in that code?",
-    options: ["A) FRDNSS", "B) GRDNSS", "C) FRDNSU", "D) FTDNSS"],
-    answer: "A",
-    explanation: "Letters in odd positions move +1 and letters in even positions move −1. E+1=F, S−1=R, C+1=D, O−1=N, R+1=S, T−1=S."
+    text: "If DUTY = 70 (the sum of the positions of its letters in the alphabet), what is PATROL?",
+    options: ["A) 80","B) 84","C) 78","D) 82"],
+    answer: "D",
+    explanation: "P16 + A1 + T20 + R18 + O15 + L12 = 82. (Check: D4 + U21 + T20 + Y25 = 70.)",
+    level: "advanced"
   },
   {
     id: 20824, section: "Reasoning",
@@ -80,10 +82,11 @@ var questions = [
   },
   {
     id: 20830, section: "Reasoning",
-    text: "ACE : BDF :: PRT : ?",
-    options: ["A) QSU", "B) QRS", "C) PQR", "D) RTV"],
-    answer: "A",
-    explanation: "Each letter moves forward by one: P→Q, R→S, T→U."
+    text: "A man is facing North. He turns 135° clockwise and then 180° anticlockwise. Which direction is he facing now?",
+    options: ["A) South-West","B) North-East","C) North-West","D) West"],
+    answer: "C",
+    explanation: "135° clockwise from North = South-East. Turning 180° from South-East gives North-West.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: Numerical Ability
@@ -139,17 +142,19 @@ var questions = [
   },
   {
     id: 20838, section: "Numerical Ability",
-    text: "If 20% of a number is 12 less than 30% of it, what is the number?",
-    options: ["A) 100", "B) 150", "C) 60", "D) 120"],
-    answer: "D",
-    explanation: "10% of the number = 12, so the number = 120."
+    text: "In what ratio must rice costing ₹42 per kg be mixed with rice costing ₹54 per kg so that the mixture is worth ₹46 per kg?",
+    options: ["A) 1 : 2","B) 2 : 1","C) 3 : 2","D) 4 : 3"],
+    answer: "B",
+    explanation: "Alligation: (54 − 46) : (46 − 42) = 8 : 4 = 2 : 1.",
+    level: "advanced"
   },
   {
     id: 20839, section: "Numerical Ability",
-    text: "A rectangular field is 40 m long and 30 m wide. What is the length of a path running diagonally across it?",
-    options: ["A) 70 m", "B) 50 m", "C) 60 m", "D) 45 m"],
+    text: "A can finish a work in 20 days. B is 25% more efficient than A. In how many days can they finish it working together?",
+    options: ["A) 9 1/9 days","B) 8 8/9 days","C) 10 days","D) 8 1/3 days"],
     answer: "B",
-    explanation: "Diagonal = √(40² + 30²) = 50 m."
+    explanation: "B takes 20/1.25 = 16 days. 1/20 + 1/16 = 9/80 → 80/9 = 8 8/9 days.",
+    level: "advanced"
   },
   {
     id: 20840, section: "Numerical Ability",
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20846, section: "English",
-    text: "Choose the word most similar in meaning to PERILOUS.",
-    options: ["A) Calm", "B) Easy", "C) Safe", "D) Dangerous"],
-    answer: "D",
-    explanation: "Perilous means full of danger."
+    text: "Choose the word most similar in meaning to CIRCUMSPECT.",
+    options: ["A) Cautious","B) Rash","C) Suspicious","D) Circular"],
+    answer: "A",
+    explanation: "Circumspect = careful, considering all risks.",
+    level: "advanced"
   },
   {
     id: 20847, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20848, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to AMPLE.",
-    options: ["A) Enough", "B) Abundant", "C) Insufficient", "D) Plenty"],
-    answer: "C",
-    explanation: "Ample means more than enough; its opposite is insufficient."
+    text: "Choose the word most nearly OPPOSITE in meaning to CANDID.",
+    options: ["A) Frank","B) Open","C) Blunt","D) Evasive"],
+    answer: "D",
+    explanation: "Candid = frank and open. Evasive (avoiding direct answers) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20849, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20854, section: "English",
-    text: "Fill in the blank: The lascar was commended ______ his bravery.",
-    options: ["A) with", "B) for", "C) of", "D) on"],
-    answer: "B",
-    explanation: "One is commended FOR an action or quality."
+    text: "Fill in the blank: Each of the boats ______ been checked by the Coast Guard before the patrol.",
+    options: ["A) have","B) were","C) has","D) are"],
+    answer: "C",
+    explanation: "'Each' takes a singular verb: has been checked.",
+    level: "advanced"
   },
   {
     id: 20855, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20857, section: "English",
-    text: "Choose the correct meaning of the idiom: To sail close to the wind",
-    options: ["A) To take risks, nearly breaking rules", "B) To sail very fast", "C) To change one's opinion", "D) To be very cautious"],
-    answer: "A",
-    explanation: "To sail close to the wind is to behave in a risky way, almost breaking the rules."
+    text: "Choose the correct meaning of the idiom: To take the bull by the horns",
+    options: ["A) To be very angry","B) To take a risk for money","C) To face a difficulty boldly","D) To control an animal"],
+    answer: "C",
+    explanation: "It means dealing with a problem directly and courageously.",
+    level: "advanced"
   },
   {
     id: 20858, section: "English",
-    text: "Choose the one word for: A person who runs away from justice or the law",
-    options: ["A) Pilgrim", "B) Refugee", "C) Emigrant", "D) Fugitive"],
-    answer: "D",
-    explanation: "A fugitive flees from justice. A refugee flees from persecution or war."
+    text: "Choose the one word for: Abnormal fear of water",
+    options: ["A) Claustrophobia","B) Hydrophobia","C) Acrophobia","D) Xenophobia"],
+    answer: "B",
+    explanation: "Hydro = water. Claustrophobia: closed spaces; acrophobia: heights; xenophobia: foreigners.",
+    level: "advanced"
   },
   {
     id: 20859, section: "English",
@@ -346,31 +356,35 @@ var questions = [
   },
   {
     id: 20866, section: "History of Goa",
-    text: "In which year did the Portuguese Viceroy move his residence from Old Goa to Panaji?",
-    options: ["A) 1612", "B) 1510", "C) 1843", "D) 1759"],
-    answer: "D",
-    explanation: "The Viceroy moved to the Idalcao Palace in Panaji in 1759. Panaji was formally declared the capital (Nova Goa) in 1843."
+    text: "Who were the first Governor and the first Chief Minister of the State of Goa (1987)?",
+    options: ["A) Gopal Singh and Pratapsingh Rane","B) T. Sivasankar and Dayanand Bandodkar","C) Gopal Singh and Shashikala Kakodkar","D) K. P. Candeth and Pratapsingh Rane"],
+    answer: "A",
+    explanation: "T. Sivasankar and Bandodkar were the first Lt Governor and CM of the Union Territory (1962–63).",
+    level: "advanced"
   },
   {
     id: 20867, section: "History of Goa",
-    text: "Portuguese rule over Goa lasted for approximately",
-    options: ["A) 350 years", "B) 451 years", "C) 200 years", "D) 500 years"],
-    answer: "B",
-    explanation: "From 1510 to 1961 is about 451 years."
+    text: "Assertion (A): Portuguese rule over Goa lasted about 451 years.<br>Reason (R): Goa was conquered in 1510 and liberated in 1961.",
+    options: ["A) Both A and R are true, but R is not the correct explanation of A","B) A is true, but R is false","C) A is false, but R is true","D) Both A and R are true, and R is the correct explanation of A"],
+    answer: "D",
+    explanation: "1961 − 1510 = 451 years.",
+    level: "advanced"
   },
   {
     id: 20868, section: "History of Goa",
-    text: "Goa was liberated how many years after India attained independence?",
-    options: ["A) 14 years", "B) 16 years", "C) 10 years", "D) 12 years"],
-    answer: "A",
-    explanation: "India became independent in 1947 and Goa was liberated in 1961, 14 years later."
+    text: "Arrange in chronological order:<br>1. Goa Opinion Poll<br>2. Goa, Daman and Diu become a Union Territory (12th Amendment)<br>3. SS Sabarmati fired upon from Anjediv<br>4. Liberation of Goa",
+    options: ["A) 4 → 3 → 2 → 1","B) 3 → 2 → 4 → 1","C) 3 → 4 → 1 → 2","D) 3 → 4 → 2 → 1"],
+    answer: "D",
+    explanation: "24 Nov 1961 → 19 Dec 1961 → 1962 → 16 Jan 1967.",
+    level: "advanced"
   },
   {
     id: 20869, section: "History of Goa",
-    text: "After liberation, which law provided for the administration of Goa, Daman and Diu as a Union Territory with a legislature?",
-    options: ["A) Goa, Daman and Diu Reorganisation Act, 1987", "B) Indian Independence Act, 1947", "C) Government of Union Territories Act, 1963", "D) States Reorganisation Act, 1956"],
+    text: "How many of the following statements are correct?<br>1. T. Sivasankar was the first (civil) Lt Governor in 1962.<br>2. Dayanand Bandodkar became the first CM in 1963.<br>3. The anti-merger side won the Opinion Poll by 34,021 votes.<br>4. Goa University was set up in 1985 at Taleigao.",
+    options: ["A) Only one","B) Only two","C) All four","D) Only three"],
     answer: "C",
-    explanation: "The Government of Union Territories Act, 1963 created the UT's Legislative Assembly. Its first election was held in December 1963."
+    explanation: "All four statements are correct.",
+    level: "advanced"
   },
   {
     id: 20870, section: "History of Goa",
@@ -416,10 +430,11 @@ var questions = [
   },
   {
     id: 20876, section: "History of Goa",
-    text: "Goa's Statehood Day is observed every year on",
-    options: ["A) 19 December", "B) 30 May", "C) 18 June", "D) 16 January"],
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Konkani in the Eighth Schedule — 71st Amendment, 20 August 1992","B) Churches and Convents of Goa — UNESCO World Heritage Site in 1961","C) Statehood — 30 May 1987","D) Official Language Act — 4 February 1987"],
     answer: "B",
-    explanation: "30 May (1987) is Statehood Day, 19 December Liberation Day, 18 June Revolution Day, and 16 January Opinion Poll Day (Asmitai Dis)."
+    explanation: "The Churches and Convents became a World Heritage Site in 1986. 1961 is the year of liberation.",
+    level: "advanced"
   },
   {
     id: 20877, section: "History of Goa",

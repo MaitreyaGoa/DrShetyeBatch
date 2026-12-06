@@ -24,17 +24,19 @@ var questions = [
   },
   {
     id: 21062, section: "Reasoning",
-    text: "Find the next group in the series: DFH, JLN, PRT, ?",
-    options: ["A) VXZ", "B) VWX", "C) WYA", "D) UWY"],
+    text: "Find the next term in the series: 7, 10, 16, 28, 52, ?",
+    options: ["A) 100","B) 96","C) 104","D) 76"],
     answer: "A",
-    explanation: "Each letter moves 6 places forward from group to group: P→V, R→X, T→Z."
+    explanation: "Differences 3, 6, 12, 24 double each time; next difference 48: 52 + 48 = 100.",
+    level: "advanced"
   },
   {
     id: 21063, section: "Reasoning",
-    text: "In a certain code, 'go slow now' is written as 'pa ki ma', 'slow down please' as 'ki ra ta', and 'now please stop' as 'ta ma su'. What is the code for 'down'?",
-    options: ["A) ma", "B) ta", "C) ra", "D) ki"],
-    answer: "C",
-    explanation: "slow = ki (sentences 1 and 2), now = ma (1 and 3), please = ta (2 and 3). The remaining word in sentence 2, 'down', is ra."
+    text: "If DUTY = 70 (the sum of the positions of its letters in the alphabet), what is PATROL?",
+    options: ["A) 80","B) 84","C) 78","D) 82"],
+    answer: "D",
+    explanation: "P16 + A1 + T20 + R18 + O15 + L12 = 82. (Check: D4 + U21 + T20 + Y25 = 70.)",
+    level: "advanced"
   },
   {
     id: 21064, section: "Reasoning",
@@ -80,10 +82,11 @@ var questions = [
   },
   {
     id: 21070, section: "Reasoning",
-    text: "Statement: Should the use of hand-held mobile phones while driving be completely banned?<br>Arguments:<br>I. Yes. It diverts the driver's attention and causes accidents.<br>II. No. People need to stay connected at all times.",
-    options: ["A) Only argument I is strong", "B) Only argument II is strong", "C) Both are strong", "D) Neither is strong"],
-    answer: "A",
-    explanation: "I gives a valid safety reason. II is weak, since a driver can stop safely to take calls."
+    text: "A man is facing North. He turns 135° clockwise and then 180° anticlockwise. Which direction is he facing now?",
+    options: ["A) South-West","B) North-East","C) North-West","D) West"],
+    answer: "C",
+    explanation: "135° clockwise from North = South-East. Turning 180° from South-East gives North-West.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: Numerical Ability
@@ -139,17 +142,19 @@ var questions = [
   },
   {
     id: 21078, section: "Numerical Ability",
-    text: "In a town, 60% of the people use buses, 50% use trains and 20% use both. What percentage use neither?",
-    options: ["A) 0%", "B) 20%", "C) 30%", "D) 10%"],
-    answer: "D",
-    explanation: "Users of at least one = 60 + 50 − 20 = 90%, so 10% use neither."
+    text: "In what ratio must rice costing ₹42 per kg be mixed with rice costing ₹54 per kg so that the mixture is worth ₹46 per kg?",
+    options: ["A) 1 : 2","B) 2 : 1","C) 3 : 2","D) 4 : 3"],
+    answer: "B",
+    explanation: "Alligation: (54 − 46) : (46 − 42) = 8 : 4 = 2 : 1.",
+    level: "advanced"
   },
   {
     id: 21079, section: "Numerical Ability",
-    text: "The front wheel of a cart has a circumference of 2 m and the rear wheel 3 m. Over what distance will the front wheel make 10 more revolutions than the rear wheel?",
-    options: ["A) 30 m", "B) 60 m", "C) 50 m", "D) 120 m"],
+    text: "A can finish a work in 20 days. B is 25% more efficient than A. In how many days can they finish it working together?",
+    options: ["A) 9 1/9 days","B) 8 8/9 days","C) 10 days","D) 8 1/3 days"],
     answer: "B",
-    explanation: "d/2 − d/3 = 10 gives d/6 = 10, so d = 60 m."
+    explanation: "B takes 20/1.25 = 16 days. 1/20 + 1/16 = 9/80 → 80/9 = 8 8/9 days.",
+    level: "advanced"
   },
   {
     id: 21080, section: "Numerical Ability",
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 21086, section: "English",
-    text: "Choose the word most similar in meaning to HALT.",
-    options: ["A) Start", "B) Stop", "C) Hurry", "D) Continue"],
-    answer: "B",
-    explanation: "To halt is to stop."
+    text: "Choose the word most similar in meaning to CIRCUMSPECT.",
+    options: ["A) Cautious","B) Rash","C) Suspicious","D) Circular"],
+    answer: "A",
+    explanation: "Circumspect = careful, considering all risks.",
+    level: "advanced"
   },
   {
     id: 21087, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 21088, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to HEAVY.",
-    options: ["A) Weighty", "B) Light", "C) Massive", "D) Bulky"],
-    answer: "B",
-    explanation: "The opposite of heavy is light."
+    text: "Choose the word most nearly OPPOSITE in meaning to CANDID.",
+    options: ["A) Frank","B) Open","C) Blunt","D) Evasive"],
+    answer: "D",
+    explanation: "Candid = frank and open. Evasive (avoiding direct answers) is the opposite.",
+    level: "advanced"
   },
   {
     id: 21089, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 21094, section: "English",
-    text: "Fill in the blank: The old bridge is not strong enough ______ heavy trucks.",
-    options: ["A) for bear", "B) bore", "C) bearing", "D) to bear"],
-    answer: "D",
-    explanation: "'Enough' is followed by 'to + verb'."
+    text: "Fill in the blank: Each of the boats ______ been checked by the Coast Guard before the patrol.",
+    options: ["A) have","B) were","C) has","D) are"],
+    answer: "C",
+    explanation: "'Each' takes a singular verb: has been checked.",
+    level: "advanced"
   },
   {
     id: 21095, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 21097, section: "English",
-    text: "Choose the correct meaning of the idiom: To drive a hard bargain",
-    options: ["A) To refuse to work", "B) To lose an argument", "C) To negotiate firmly to get the best deal", "D) To drive a truck carelessly"],
+    text: "Choose the correct meaning of the idiom: To take the bull by the horns",
+    options: ["A) To be very angry","B) To take a risk for money","C) To face a difficulty boldly","D) To control an animal"],
     answer: "C",
-    explanation: "It means to bargain strongly in one's own favour."
+    explanation: "It means dealing with a problem directly and courageously.",
+    level: "advanced"
   },
   {
     id: 21098, section: "English",
-    text: "Choose the one word for: A machine used to weigh loaded vehicles",
-    options: ["A) Barometer", "B) Speedometer", "C) Weighbridge", "D) Odometer"],
-    answer: "C",
-    explanation: "A weighbridge weighs whole vehicles and their loads."
+    text: "Choose the one word for: Abnormal fear of water",
+    options: ["A) Claustrophobia","B) Hydrophobia","C) Acrophobia","D) Xenophobia"],
+    answer: "B",
+    explanation: "Hydro = water. Claustrophobia: closed spaces; acrophobia: heights; xenophobia: foreigners.",
+    level: "advanced"
   },
   {
     id: 21099, section: "English",
@@ -367,10 +377,11 @@ var questions = [
   },
   {
     id: 21109, section: "Traffic Rules & Vehicle Maintenance",
-    text: "What colour must a vehicle's reversing light be?",
-    options: ["A) White", "B) Blue", "C) Red", "D) Amber"],
+    text: "Consider the following statements:<br>1. The thermostat controls the flow of coolant to the radiator.<br>2. The alternator charges the battery.<br>3. Glow plugs help a diesel engine start in cold weather.<br>4. The catalytic converter is part of the cooling system.<br>Which of the statements are correct?",
+    options: ["A) 1, 2 and 3 only","B) 1 and 2 only","C) 2, 3 and 4 only","D) 1, 2, 3 and 4"],
     answer: "A",
-    explanation: "Reversing lamps are white, tail lamps red, and indicators amber."
+    explanation: "Statement 4 is wrong: the catalytic converter is in the exhaust system.",
+    level: "advanced"
   },
   {
     id: 21110, section: "Traffic Rules & Vehicle Maintenance",
@@ -402,17 +413,19 @@ var questions = [
   },
   {
     id: 21114, section: "Traffic Rules & Vehicle Maintenance",
-    text: "A clogged air filter in an engine most likely causes",
-    options: ["A) better mileage", "B) black smoke and higher fuel consumption", "C) white smoke from the exhaust", "D) a flat battery"],
-    answer: "B",
-    explanation: "Too little air makes the fuel mixture rich, causing black smoke and poor mileage."
+    text: "Which of the following symptom–cause pairs is INCORRECTLY matched?",
+    options: ["A) Blue exhaust smoke — burning of engine oil","B) Black smoke from a diesel vehicle — choked air filter / rich mixture","C) Spongy brake pedal — air in the brake lines","D) Tyre worn on both edges — over-inflation"],
+    answer: "D",
+    explanation: "Wear on both edges means under-inflation. Over-inflation wears the centre of the tread.",
+    level: "advanced"
   },
   {
     id: 21115, section: "Traffic Rules & Vehicle Maintenance",
-    text: "White powdery corrosion on battery terminals can be safely cleaned using",
-    options: ["A) petrol", "B) engine oil", "C) a solution of baking soda in water", "D) sulphuric acid"],
-    answer: "C",
-    explanation: "Baking soda neutralises the acid deposits. A thin coat of petroleum jelly afterwards slows new corrosion."
+    text: "Assertion (A): Tyre pressure should be checked when the tyres are cold.<br>Reason (R): Air in a hot tyre expands and gives a falsely high reading.",
+    options: ["A) Both A and R are true, but R is not the correct explanation of A","B) A is true, but R is false","C) A is false, but R is true","D) Both A and R are true, and R is the correct explanation of A"],
+    answer: "D",
+    explanation: "Heat raises pressure, so a hot reading misleads; that is why tyres are checked cold.",
+    level: "advanced"
   },
   {
     id: 21116, section: "Traffic Rules & Vehicle Maintenance",
@@ -423,10 +436,11 @@ var questions = [
   },
   {
     id: 21117, section: "Traffic Rules & Vehicle Maintenance",
-    text: "Why should the radiator cap of a hot engine never be opened?",
-    options: ["A) The battery will discharge", "B) The pressurised hot coolant can spray out and cause severe burns", "C) The brakes will fail", "D) The engine will stop working"],
-    answer: "B",
-    explanation: "The cooling system is under pressure when hot. Let it cool first."
+    text: "Which of the following pairs is correctly matched?",
+    options: ["A) Wheel nuts — tightened one after another in a circle","B) ABS — Automatic Brake System","C) Camber, caster and toe — wheel alignment","D) Hydraulic brakes — Boyle's law"],
+    answer: "C",
+    explanation: "Wheel nuts go in a criss-cross (star) pattern; ABS = Anti-lock Braking System; hydraulic brakes use Pascal's law.",
+    level: "advanced"
   },
   {
     id: 21118, section: "Traffic Rules & Vehicle Maintenance",
@@ -444,9 +458,10 @@ var questions = [
   },
   {
     id: 21120, section: "Traffic Rules & Vehicle Maintenance",
-    text: "The toll-free ambulance number used in Goa and many other states is",
-    options: ["A) 101", "B) 108", "C) 100", "D) 1098"],
+    text: "Consider the following statements:<br>1. E20 petrol contains 20% ethanol.<br>2. Electric vehicles do not need engine-oil changes.<br>3. A red warning light on the dashboard means stop safely as soon as possible.<br>4. The blue high-beam indicator is a warning light.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 1, 2 and 3 only","C) 2, 3 and 4 only","D) 1, 2, 3 and 4"],
     answer: "B",
-    explanation: "108 is the emergency ambulance service. 112 is the integrated emergency number."
+    explanation: "Statement 4 is wrong: the blue high-beam indicator is only an information light.",
+    level: "advanced"
   }
 ];

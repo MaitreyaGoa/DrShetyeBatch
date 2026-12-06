@@ -24,10 +24,11 @@ var questions = [
   },
   {
     id: 20122, section: "Reasoning",
-    text: "Find the next letter in the series: Z, X, U, Q, L, ?",
-    options: ["A) F", "B) E", "C) G", "D) H"],
-    answer: "A",
-    explanation: "Positions 26, 24, 21, 17, 12 decrease by 2, 3, 4, 5, so the next step is −6: 12 − 6 = 6, which is F."
+    text: "Find the next letter in the series: Z, W, S, N, ?",
+    options: ["A) I","B) H","C) G","D) J"],
+    answer: "B",
+    explanation: "Positions 26, 23, 19, 14 fall by 3, 4, 5. Next fall is 6: 14 − 6 = 8 = H.",
+    level: "advanced"
   },
   {
     id: 20123, section: "Reasoning",
@@ -66,17 +67,19 @@ var questions = [
   },
   {
     id: 20128, section: "Reasoning",
-    text: "Find the next term in the series: 2, 12, 36, 80, 150, ?",
-    options: ["A) 252", "B) 256", "C) 228", "D) 240"],
+    text: "What is the angle between the hour hand and the minute hand of a clock at 3:40?",
+    options: ["A) 130°","B) 120°","C) 140°","D) 150°"],
     answer: "A",
-    explanation: "The terms are n³ + n²: 1+1, 8+4, 27+9, 64+16, 125+25, so the next is 216 + 36 = 252."
+    explanation: "Angle = |30H − 5.5M| = |90 − 220| = 130°.",
+    level: "advanced"
   },
   {
     id: 20129, section: "Reasoning",
-    text: "Find the odd one out: Teak, Sal, Rosewood, Bamboo",
-    options: ["A) Teak", "B) Rosewood", "C) Sal", "D) Bamboo"],
+    text: "Find the missing term: 8 : 63 :: 11 : ?",
+    options: ["A) 121","B) 99","C) 132","D) 120"],
     answer: "D",
-    explanation: "Teak, sal and rosewood are timber trees. Bamboo is a giant grass (family Poaceae)."
+    explanation: "8² − 1 = 63, so 11² − 1 = 120.",
+    level: "advanced"
   },
   {
     id: 20130, section: "Reasoning",
@@ -139,10 +142,11 @@ var questions = [
   },
   {
     id: 20138, section: "Numerical Ability",
-    text: "In an examination, 65% of the candidates passed in English, 55% passed in Mathematics and 25% failed in both. What percentage passed in both?",
-    options: ["A) 40%", "B) 35%", "C) 45%", "D) 50%"],
+    text: "A sum of money at compound interest amounts to ₹6,050 in 2 years and to ₹6,655 in 3 years. What is the rate of interest per annum?",
+    options: ["A) 11%","B) 9%","C) 10%","D) 12%"],
     answer: "C",
-    explanation: "Failed in English = 35%, failed in Maths = 45%. Failed in at least one = 35 + 45 − 25 = 55%, so 45% passed both."
+    explanation: "Interest for the 3rd year = 6655 − 6050 = 605 on ₹6,050 → 605/6050 = 10%.",
+    level: "advanced"
   },
   {
     id: 20139, section: "Numerical Ability",
@@ -153,10 +157,11 @@ var questions = [
   },
   {
     id: 20140, section: "Numerical Ability",
-    text: "The sum of the digits of a two-digit number is 9. When the digits are reversed, the number increases by 27. What is the number?",
-    options: ["A) 45", "B) 36", "C) 27", "D) 63"],
-    answer: "B",
-    explanation: "x + y = 9 and 9(y − x) = 27, so y − x = 3. Then x = 3 and y = 6, giving 36."
+    text: "The price of sugar rises by 25%. By what percentage must a family reduce its consumption so that its expenditure on sugar does not change?",
+    options: ["A) 25%","B) 15%","C) 20%","D) 22.5%"],
+    answer: "C",
+    explanation: "Reduction = 25/(100 + 25) × 100 = 20%.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: English
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20146, section: "English",
-    text: "Choose the word most similar in meaning to ARID.",
-    options: ["A) Dry", "B) Cold", "C) Fertile", "D) Humid"],
-    answer: "A",
-    explanation: "Arid means having little or no rain; dry."
+    text: "Choose the word most similar in meaning to SURREPTITIOUS.",
+    options: ["A) Sudden","B) Secret","C) Shameless","D) Superior"],
+    answer: "B",
+    explanation: "Surreptitious = done secretly or stealthily.",
+    level: "advanced"
   },
   {
     id: 20147, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20148, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to SCARCE.",
-    options: ["A) Limited", "B) Plentiful", "C) Few", "D) Rare"],
-    answer: "B",
-    explanation: "Scarce means insufficient; its opposite is plentiful."
+    text: "Choose the word most nearly OPPOSITE in meaning to LOQUACIOUS.",
+    options: ["A) Reticent","B) Garrulous","C) Verbose","D) Voluble"],
+    answer: "A",
+    explanation: "Loquacious = talkative. Reticent (reserved, saying little) is the opposite; the others are synonyms.",
+    level: "advanced"
   },
   {
     id: 20149, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20154, section: "English",
-    text: "Fill in the blank: Large-scale deforestation has resulted ______ severe soil erosion.",
-    options: ["A) in", "B) from", "C) into", "D) with"],
-    answer: "A",
-    explanation: "'Result in' introduces the effect, while 'result from' introduces the cause. Here soil erosion is the effect."
+    text: "Fill in the blank: No sooner ______ the alarm sound than the guards rushed to the gate.",
+    options: ["A) had","B) was","C) has","D) did"],
+    answer: "D",
+    explanation: "'No sooner' + did + base verb ('sound') … than. 'Had' would need 'sounded'.",
+    level: "advanced"
   },
   {
     id: 20155, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20157, section: "English",
-    text: "Choose the correct meaning of the idiom: Cannot see the wood for the trees",
-    options: ["A) Too occupied with details to see the overall picture", "B) Short-sighted in a medical sense", "C) Unwilling to cut down trees", "D) Unable to find one's way in a forest"],
-    answer: "A",
-    explanation: "It means being so focused on details that one misses the whole."
+    text: "Choose the correct meaning of the idiom: To bell the cat",
+    options: ["A) To make a loud noise","B) To catch a thief","C) To warn a friend","D) To take on a risky task for the common good"],
+    answer: "D",
+    explanation: "From the fable: someone must bravely do the dangerous job that benefits everyone.",
+    level: "advanced"
   },
   {
     id: 20158, section: "English",
-    text: "Choose the one word for: The scientific study of birds",
-    options: ["A) Herpetology", "B) Ornithology", "C) Ichthyology", "D) Entomology"],
-    answer: "B",
-    explanation: "Ornithology is the study of birds. Entomology studies insects, herpetology reptiles and amphibians, and ichthyology fish."
+    text: "Choose the one word for: Government by a small group of powerful people",
+    options: ["A) Autocracy","B) Plutocracy","C) Oligarchy","D) Monarchy"],
+    answer: "C",
+    explanation: "Oligarchy = rule by a few. Plutocracy = rule by the wealthy; autocracy = rule by one person.",
+    level: "advanced"
   },
   {
     id: 20159, section: "English",
@@ -311,17 +321,19 @@ var questions = [
   // ════════════════════════════════════════════════════════════
   {
     id: 20161, section: "Geography of Goa",
-    text: "What is the approximate geographical area of Goa?",
-    options: ["A) 2,702 sq km", "B) 4,702 sq km", "C) 5,702 sq km", "D) 3,702 sq km"],
-    answer: "D",
-    explanation: "Goa covers about 3,702 sq km, which makes it India's smallest state by area."
+    text: "Consider the following statements:<br>1. Goa is the smallest State of India by area.<br>2. Goa has 2 districts and 12 talukas.<br>3. Mormugao is the smallest taluka and Salcete the most populous.<br>4. The headquarters of North Goa district is Mapusa.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 1, 2 and 3 only","C) 2, 3 and 4 only","D) 1, 2, 3 and 4"],
+    answer: "B",
+    explanation: "Statement 4 is wrong: the North Goa headquarters is Panaji.",
+    level: "advanced"
   },
   {
     id: 20162, section: "Geography of Goa",
-    text: "Which river forms the northern boundary of Goa with Maharashtra?",
-    options: ["A) Chapora", "B) Mandovi", "C) Talpona", "D) Terekhol"],
-    answer: "D",
-    explanation: "The Terekhol (Tiracol) river separates Goa's Pernem taluka from Maharashtra."
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Surla — smallest taluka of Goa","B) Anmod Ghat — road to Belagavi via Mollem","C) Chorla Ghat — road via Keri, Sattari","D) Sonsogod — highest peak, Sattari"],
+    answer: "A",
+    explanation: "Surla is the highest village of Goa. Mormugao is the smallest taluka.",
+    level: "advanced"
   },
   {
     id: 20163, section: "Geography of Goa",
@@ -332,17 +344,19 @@ var questions = [
   },
   {
     id: 20164, section: "Geography of Goa",
-    text: "Which is the largest taluka of Goa by area?",
-    options: ["A) Canacona", "B) Sattari", "C) Salcete", "D) Sanguem"],
-    answer: "D",
-    explanation: "Sanguem is the largest taluka by area. Mormugao is the smallest."
+    text: "Assertion (A): The Zuari is the longest river in Goa.<br>Reason (R): The Zuari has the largest river basin in Goa.",
+    options: ["A) A is true, but R is false","B) Both A and R are true, and R is the correct explanation of A","C) Both A and R are true, but R is not the correct explanation of A","D) A is false, but R is true"],
+    answer: "A",
+    explanation: "The Zuari is the longest river, but the largest basin (about 1,580 sq km) belongs to the Mandovi.",
+    level: "advanced"
   },
   {
     id: 20165, section: "Geography of Goa",
-    text: "Which is the newest (12th) taluka of Goa, created in 2015?",
-    options: ["A) Mormugao", "B) Dharbandora", "C) Quepem", "D) Bicholim"],
-    answer: "B",
-    explanation: "Dharbandora was carved mainly out of Sanguem taluka in 2015."
+    text: "Which of the following dam–taluka pairs is INCORRECTLY matched?",
+    options: ["A) Anjunem — Sattari","B) Amthane — Bicholim","C) Chapoli — Canacona","D) Salaulim — Ponda"],
+    answer: "D",
+    explanation: "Salaulim, Goa's largest dam, is in Sanguem taluka.",
+    level: "advanced"
   },
   {
     id: 20166, section: "Geography of Goa",
@@ -416,10 +430,11 @@ var questions = [
   },
   {
     id: 20176, section: "Geography of Goa",
-    text: "Galgibag beach, known for the nesting of Olive Ridley turtles, is located in which taluka?",
-    options: ["A) Canacona", "B) Salcete", "C) Pernem", "D) Bardez"],
-    answer: "A",
-    explanation: "Galgibag (Canacona) and Morjim (Pernem) are Goa's main Olive Ridley nesting beaches."
+    text: "Olive Ridley turtles nest on which of the following groups of Goan beaches?",
+    options: ["A) Calangute, Baga and Anjuna","B) Morjim, Colva and Miramar","C) Morjim, Agonda and Galgibag","D) Querim, Calangute and Polem"],
+    answer: "C",
+    explanation: "The turtle-nesting beaches are Morjim (Pernem), Agonda and Galgibag (Canacona).",
+    level: "advanced"
   },
   {
     id: 20177, section: "Geography of Goa",

@@ -24,10 +24,11 @@ var questions = [
   },
   {
     id: 20242, section: "Reasoning",
-    text: "Find the next letter in the series: D, G, K, P, ?",
-    options: ["A) W", "B) U", "C) V", "D) T"],
-    answer: "C",
-    explanation: "Positions 4, 7, 11, 16 increase by 3, 4, 5, so the next step is +6: 16 + 6 = 22, which is V."
+    text: "Find the next letter in the series: Z, W, S, N, ?",
+    options: ["A) I","B) H","C) G","D) J"],
+    answer: "B",
+    explanation: "Positions 26, 23, 19, 14 fall by 3, 4, 5. Next fall is 6: 14 − 6 = 8 = H.",
+    level: "advanced"
   },
   {
     id: 20243, section: "Reasoning",
@@ -66,17 +67,19 @@ var questions = [
   },
   {
     id: 20248, section: "Reasoning",
-    text: "How many times do the hour and minute hands of a clock coincide in a day (24 hours)?",
-    options: ["A) 24", "B) 21", "C) 44", "D) 22"],
-    answer: "D",
-    explanation: "They coincide 11 times in every 12 hours (the overlap near 12 is shared), so 22 times in 24 hours."
+    text: "What is the angle between the hour hand and the minute hand of a clock at 3:40?",
+    options: ["A) 130°","B) 120°","C) 140°","D) 150°"],
+    answer: "A",
+    explanation: "Angle = |30H − 5.5M| = |90 − 220| = 130°.",
+    level: "advanced"
   },
   {
     id: 20249, section: "Reasoning",
-    text: "Petrol : Car :: Food : ?",
-    options: ["A) Farmer", "B) Body", "C) Hunger", "D) Kitchen"],
-    answer: "B",
-    explanation: "Petrol is the fuel that runs a car; food is the fuel for the body."
+    text: "Find the missing term: 8 : 63 :: 11 : ?",
+    options: ["A) 121","B) 99","C) 132","D) 120"],
+    answer: "D",
+    explanation: "8² − 1 = 63, so 11² − 1 = 120.",
+    level: "advanced"
   },
   {
     id: 20250, section: "Reasoning",
@@ -139,10 +142,11 @@ var questions = [
   },
   {
     id: 20258, section: "Numerical Ability",
-    text: "Petrol costs ₹100 per litre and a car gives 15 km per litre. What is the monthly fuel cost if the car runs 1,200 km a month?",
-    options: ["A) ₹7,500", "B) ₹9,000", "C) ₹12,000", "D) ₹8,000"],
-    answer: "D",
-    explanation: "Fuel = 1200/15 = 80 litres. Cost = 80 × 100 = ₹8,000."
+    text: "A sum of money at compound interest amounts to ₹6,050 in 2 years and to ₹6,655 in 3 years. What is the rate of interest per annum?",
+    options: ["A) 11%","B) 9%","C) 10%","D) 12%"],
+    answer: "C",
+    explanation: "Interest for the 3rd year = 6655 − 6050 = 605 on ₹6,050 → 605/6050 = 10%.",
+    level: "advanced"
   },
   {
     id: 20259, section: "Numerical Ability",
@@ -153,10 +157,11 @@ var questions = [
   },
   {
     id: 20260, section: "Numerical Ability",
-    text: "What is the simple interest on ₹12,000 at 8% per annum for 2½ years?",
-    options: ["A) ₹2,400", "B) ₹2,600", "C) ₹2,000", "D) ₹2,880"],
-    answer: "A",
-    explanation: "SI = 12000 × 8 × 2.5/100 = ₹2,400."
+    text: "The price of sugar rises by 25%. By what percentage must a family reduce its consumption so that its expenditure on sugar does not change?",
+    options: ["A) 25%","B) 15%","C) 20%","D) 22.5%"],
+    answer: "C",
+    explanation: "Reduction = 25/(100 + 25) × 100 = 20%.",
+    level: "advanced"
   },
   // ════════════════════════════════════════════════════════════
   // SECTION: English
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20266, section: "English",
-    text: "Choose the word most similar in meaning to HAZARD.",
-    options: ["A) Safety", "B) Danger", "C) Signal", "D) Accident"],
+    text: "Choose the word most similar in meaning to SURREPTITIOUS.",
+    options: ["A) Sudden","B) Secret","C) Shameless","D) Superior"],
     answer: "B",
-    explanation: "A hazard is a source of danger."
+    explanation: "Surreptitious = done secretly or stealthily.",
+    level: "advanced"
   },
   {
     id: 20267, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20268, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to RECKLESS.",
-    options: ["A) Hasty", "B) Rash", "C) Prudent", "D) Careless"],
-    answer: "C",
-    explanation: "Reckless means heedless of danger. Its opposite is prudent (careful and sensible)."
+    text: "Choose the word most nearly OPPOSITE in meaning to LOQUACIOUS.",
+    options: ["A) Reticent","B) Garrulous","C) Verbose","D) Voluble"],
+    answer: "A",
+    explanation: "Loquacious = talkative. Reticent (reserved, saying little) is the opposite; the others are synonyms.",
+    level: "advanced"
   },
   {
     id: 20269, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20274, section: "English",
-    text: "Fill in the blank: You must stop your vehicle ______ the zebra crossing when the light is red.",
-    options: ["A) before", "B) over", "C) on", "D) across"],
-    answer: "A",
-    explanation: "Vehicles must stop before (behind) the stop line, not on the crossing."
+    text: "Fill in the blank: No sooner ______ the alarm sound than the guards rushed to the gate.",
+    options: ["A) had","B) was","C) has","D) did"],
+    answer: "D",
+    explanation: "'No sooner' + did + base verb ('sound') … than. 'Had' would need 'sounded'.",
+    level: "advanced"
   },
   {
     id: 20275, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20277, section: "English",
-    text: "Choose the correct meaning of the idiom: To go the extra mile",
-    options: ["A) To lose one's way", "B) To drive very fast", "C) To make more effort than is expected", "D) To travel a long distance"],
-    answer: "C",
-    explanation: "To go the extra mile is to do more than what is required."
+    text: "Choose the correct meaning of the idiom: To bell the cat",
+    options: ["A) To make a loud noise","B) To catch a thief","C) To warn a friend","D) To take on a risky task for the common good"],
+    answer: "D",
+    explanation: "From the fable: someone must bravely do the dangerous job that benefits everyone.",
+    level: "advanced"
   },
   {
     id: 20278, section: "English",
-    text: "Choose the one word for: A person who travels on foot",
-    options: ["A) Pedestrian", "B) Commuter", "C) Passenger", "D) Pilgrim"],
-    answer: "A",
-    explanation: "A pedestrian is a person walking, especially in a street."
+    text: "Choose the one word for: Government by a small group of powerful people",
+    options: ["A) Autocracy","B) Plutocracy","C) Oligarchy","D) Monarchy"],
+    answer: "C",
+    explanation: "Oligarchy = rule by a few. Plutocracy = rule by the wealthy; autocracy = rule by one person.",
+    level: "advanced"
   },
   {
     id: 20279, section: "English",
@@ -318,17 +328,19 @@ var questions = [
   },
   {
     id: 20282, section: "Traffic Rules & Vehicle Maintenance",
-    text: "A learner's licence is valid for a period of",
-    options: ["A) 1 year", "B) 1 month", "C) 3 months", "D) 6 months"],
-    answer: "D",
-    explanation: "A learner's licence is valid for six months. The applicant must pass the driving test within this period."
+    text: "Which of the following pairs of MV Act sections is INCORRECTLY matched?",
+    options: ["A) Section 3 — driving licence compulsory","B) Section 66 — compulsory third-party insurance","C) Section 4 — age limits for driving","D) Section 39 — registration compulsory"],
+    answer: "B",
+    explanation: "Section 66 deals with permits. Compulsory third-party insurance is under Section 146.",
+    level: "advanced"
   },
   {
     id: 20283, section: "Traffic Rules & Vehicle Maintenance",
-    text: "What is the minimum age to obtain a licence to drive a transport vehicle?",
-    options: ["A) 20 years", "B) 21 years", "C) 18 years", "D) 25 years"],
+    text: "Consider the following statements:<br>1. The MV Act, 1988 came into force on 1 July 1989.<br>2. The technical rules are in the Central Motor Vehicles Rules, 1989.<br>3. Documents shown through DigiLocker or mParivahan are legally valid.<br>Which of the statements are correct?",
+    options: ["A) 1, 2 and 3","B) 1 and 2 only","C) 2 and 3 only","D) 1 and 3 only"],
     answer: "A",
-    explanation: "Under the MV Act, a person must be at least 20 to drive a transport vehicle. The minimum for a private car (LMV) is 18."
+    explanation: "All three statements are correct.",
+    level: "advanced"
   },
   {
     id: 20284, section: "Traffic Rules & Vehicle Maintenance",
@@ -353,10 +365,11 @@ var questions = [
   },
   {
     id: 20287, section: "Traffic Rules & Vehicle Maintenance",
-    text: "What is the shape of the 'STOP' sign?",
-    options: ["A) Triangular", "B) Hexagonal", "C) Circular", "D) Octagonal"],
-    answer: "D",
-    explanation: "The STOP sign is a red octagon, a unique shape so that it is recognised even from behind or when covered with dirt."
+    text: "Which of the following number-plate pairs is INCORRECTLY matched?",
+    options: ["A) Green plate, yellow letters — private electric vehicle","B) Black plate, yellow letters — self-drive rental vehicle","C) Blue plate — diplomatic vehicle","D) White plate, black letters — private vehicle"],
+    answer: "A",
+    explanation: "A private EV has a green plate with WHITE letters; yellow letters on green mean a commercial EV.",
+    level: "advanced"
   },
   {
     id: 20288, section: "Traffic Rules & Vehicle Maintenance",
@@ -367,10 +380,11 @@ var questions = [
   },
   {
     id: 20289, section: "Traffic Rules & Vehicle Maintenance",
-    text: "As per the Rules of the Road, from which side should a vehicle normally overtake another vehicle?",
-    options: ["A) From the left side", "B) From the right side", "C) Overtaking is not permitted", "D) From either side"],
-    answer: "B",
-    explanation: "In India vehicles keep to the left and overtake from the right, except where the vehicle in front has signalled a right turn."
+    text: "A person obtains a non-transport driving licence at the age of 42. For how long will it normally be valid?",
+    options: ["A) Till the age of 50","B) 5 years","C) 20 years","D) 10 years"],
+    answer: "D",
+    explanation: "A licence obtained between 30 and 50 years of age is valid for 10 years.",
+    level: "advanced"
   },
   {
     id: 20290, section: "Traffic Rules & Vehicle Maintenance",
@@ -409,10 +423,11 @@ var questions = [
   },
   {
     id: 20295, section: "Traffic Rules & Vehicle Maintenance",
-    text: "When the electrolyte level in a lead-acid battery falls, it should be topped up with",
-    options: ["A) Engine oil", "B) Sulphuric acid", "C) Tap water", "D) Distilled water"],
-    answer: "D",
-    explanation: "Water evaporates during charging, so the level is restored with distilled water. Tap water contains impurities that damage the plates."
+    text: "Assertion (A): A learner cannot take the driving test on the day the learner's licence is issued.<br>Reason (R): The driving test can be taken only after 30 days from the issue of the learner's licence.",
+    options: ["A) Both A and R are true, but R is not the correct explanation of A","B) A is true, but R is false","C) Both A and R are true, and R is the correct explanation of A","D) A is false, but R is true"],
+    answer: "C",
+    explanation: "The 30-day waiting period is the reason a learner must wait.",
+    level: "advanced"
   },
   {
     id: 20296, section: "Traffic Rules & Vehicle Maintenance",

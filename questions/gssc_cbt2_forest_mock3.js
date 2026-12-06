@@ -24,10 +24,11 @@ var questions = [
   },
   {
     id: 20882, section: "Reasoning",
-    text: "Find the next term in the series: AZ, BY, DW, GT, KP, ?",
-    options: ["A) PK", "B) PL", "C) OK", "D) QK"],
-    answer: "A",
-    explanation: "The first letters move +1, +2, +3, +4, +5 (K → P) and the second letters move −1, −2, −3, −4, −5 (P → K)."
+    text: "Find the missing term: B2, E5, J10, Q17, ?",
+    options: ["A) Y25","B) X24","C) Z25","D) Z26"],
+    answer: "D",
+    explanation: "Numbers are n² + 1 (2, 5, 10, 17, 26) and the letter is at that position: 26 = Z.",
+    level: "advanced"
   },
   {
     id: 20883, section: "Reasoning",
@@ -38,10 +39,11 @@ var questions = [
   },
   {
     id: 20884, section: "Reasoning",
-    text: "Pointing to a boy, Meena says, \"He is the son of my grandfather's only son.\" How is the boy related to Meena?",
-    options: ["A) Uncle", "B) Nephew", "C) Cousin", "D) Brother"],
-    answer: "D",
-    explanation: "Her grandfather's only son is her father, and her father's son is her brother."
+    text: "A is the brother of B. C is the father of A. D is the brother of E. E is the daughter of B. How is D related to C?",
+    options: ["A) Son","B) Nephew","C) Grandson","D) Grandfather"],
+    answer: "C",
+    explanation: "B is C's child; E is B's daughter, so E is C's granddaughter and her brother D is C's grandson.",
+    level: "advanced"
   },
   {
     id: 20885, section: "Reasoning",
@@ -73,10 +75,11 @@ var questions = [
   },
   {
     id: 20889, section: "Reasoning",
-    text: "If A ≥ B &gt; C, C = D, D &gt; E and F &gt; A, which conclusions follow?<br>I. F &gt; C<br>II. B &gt; E",
-    options: ["A) Neither follows", "B) Only II follows", "C) Only I follows", "D) Both I and II follow"],
-    answer: "D",
-    explanation: "F &gt; A ≥ B &gt; C gives F &gt; C. B &gt; C = D &gt; E gives B &gt; E."
+    text: "In a certain code, RIVER is written as SKYIW. How will GUARD be written in that code?",
+    options: ["A) HWDUI","B) HWDVI","C) HVDVI","D) IWDVJ"],
+    answer: "B",
+    explanation: "Letters are moved +1, +2, +3, +4, +5: G→H, U→W, A→D, R→V, D→I.",
+    level: "advanced"
   },
   {
     id: 20890, section: "Reasoning",
@@ -132,17 +135,19 @@ var questions = [
   },
   {
     id: 20897, section: "Numerical Ability",
-    text: "The average of 8 numbers is 21. If two numbers, 25 and 33, are removed, what is the average of the remaining numbers?",
-    options: ["A) 19", "B) 20", "C) 17⅔", "D) 18⅓"],
-    answer: "D",
-    explanation: "(168 − 58)/6 = 110/6 = 18⅓."
+    text: "The average of 11 results is 50. The average of the first six is 49 and that of the last six is 52. What is the sixth result?",
+    options: ["A) 56","B) 54","C) 52","D) 58"],
+    answer: "A",
+    explanation: "6 × 49 + 6 × 52 − 11 × 50 = 294 + 312 − 550 = 56.",
+    level: "advanced"
   },
   {
     id: 20898, section: "Numerical Ability",
-    text: "The LCM of two numbers is 4 times their HCF, and the sum of the HCF and LCM is 125. If one number is 100, what is the other?",
-    options: ["A) 75", "B) 20", "C) 25", "D) 50"],
-    answer: "C",
-    explanation: "HCF + 4 HCF = 125, so HCF = 25 and LCM = 100. Other number = 25 × 100/100 = 25."
+    text: "A train crosses a 200 m long platform in 25 seconds and a pole in 15 seconds. What is the length of the train?",
+    options: ["A) 300 m","B) 250 m","C) 350 m","D) 200 m"],
+    answer: "A",
+    explanation: "L/15 = (L + 200)/25 → 25L = 15L + 3000 → L = 300 m.",
+    level: "advanced"
   },
   {
     id: 20899, section: "Numerical Ability",
@@ -203,10 +208,11 @@ var questions = [
   },
   {
     id: 20906, section: "English",
-    text: "Choose the word most similar in meaning to DENSE.",
-    options: ["A) Sparse", "B) Light", "C) Thick", "D) Open"],
-    answer: "C",
-    explanation: "Dense means closely packed; thick."
+    text: "Choose the word most similar in meaning to EPHEMERAL.",
+    options: ["A) Eternal","B) Ethereal","C) Essential","D) Short-lived"],
+    answer: "D",
+    explanation: "Ephemeral = lasting a very short time.",
+    level: "advanced"
   },
   {
     id: 20907, section: "English",
@@ -217,10 +223,11 @@ var questions = [
   },
   {
     id: 20908, section: "English",
-    text: "Choose the word most nearly OPPOSITE in meaning to FRAGILE.",
-    options: ["A) Sturdy", "B) Weak", "C) Brittle", "D) Delicate"],
-    answer: "A",
-    explanation: "Fragile means easily broken; its opposite is sturdy."
+    text: "Choose the word most nearly OPPOSITE in meaning to MAGNANIMOUS.",
+    options: ["A) Generous","B) Noble","C) Petty","D) Liberal"],
+    answer: "C",
+    explanation: "Magnanimous = generous and forgiving. Petty (mean-minded) is the opposite.",
+    level: "advanced"
   },
   {
     id: 20909, section: "English",
@@ -259,10 +266,11 @@ var questions = [
   },
   {
     id: 20914, section: "English",
-    text: "Fill in the blank: Lantana has spread ______ a large part of the forest.",
-    options: ["A) upon", "B) over", "C) at", "D) on"],
+    text: "Fill in the blank: It is high time the authorities ______ strict action against offenders.",
+    options: ["A) take","B) took","C) will take","D) have taken"],
     answer: "B",
-    explanation: "'Spread over' an area is the correct collocation."
+    explanation: "'It is high time' is followed by the past tense: took.",
+    level: "advanced"
   },
   {
     id: 20915, section: "English",
@@ -280,17 +288,19 @@ var questions = [
   },
   {
     id: 20917, section: "English",
-    text: "Choose the correct meaning of the idiom: A drop in the ocean",
-    options: ["A) A sudden fall", "B) A large contribution", "C) A very small amount compared with what is needed", "D) A wasteful act"],
-    answer: "C",
-    explanation: "A drop in the ocean is an amount too small to make a difference."
+    text: "Choose the correct meaning of the idiom: A Herculean task",
+    options: ["A) A task done by many people","B) A task needing enormous effort","C) An easy task","D) An ancient custom"],
+    answer: "B",
+    explanation: "From Hercules and his twelve labours: a very hard job.",
+    level: "advanced"
   },
   {
     id: 20918, section: "English",
-    text: "Choose the one word for: A plant that grows on another plant without harming it",
-    options: ["A) Symbiont", "B) Parasite", "C) Saprophyte", "D) Epiphyte"],
-    answer: "D",
-    explanation: "An epiphyte (such as many orchids) grows on another plant for support only. A parasite takes nourishment from its host."
+    text: "Choose the one word for: The practice of having more than one wife at a time",
+    options: ["A) Polygamy","B) Polyandry","C) Monogamy","D) Misogamy"],
+    answer: "A",
+    explanation: "Polygamy = more than one wife. Polyandry = more than one husband.",
+    level: "advanced"
   },
   {
     id: 20919, section: "English",
@@ -388,17 +398,19 @@ var questions = [
   },
   {
     id: 20932, section: "Geography of Goa",
-    text: "Mayem Lake, a popular tourist spot, is in which taluka?",
-    options: ["A) Salcete", "B) Tiswadi", "C) Bicholim", "D) Canacona"],
-    answer: "C",
-    explanation: "Mayem Lake is in Bicholim taluka."
+    text: "Arrange in chronological order:<br>1. Mollem declared a National Park<br>2. Nanda Lake becomes a Ramsar site<br>3. Bhagwan Mahaveer, Goa's first sanctuary, set up<br>4. Wildlife (Protection) Act enacted",
+    options: ["A) 4 → 3 → 1 → 2","B) 3 → 1 → 4 → 2","C) 3 → 4 → 2 → 1","D) 3 → 4 → 1 → 2"],
+    answer: "D",
+    explanation: "1967 → 1972 → 1978 → 2022.",
+    level: "advanced"
   },
   {
     id: 20933, section: "Geography of Goa",
-    text: "Carambolim Lake, known for its migratory birds, is located in which taluka?",
-    options: ["A) Bardez", "B) Tiswadi", "C) Quepem", "D) Ponda"],
-    answer: "B",
-    explanation: "Carambolim Lake, near Old Goa in Tiswadi, is a well-known birding wetland."
+    text: "Consider the following statements:<br>1. As per ISFR 2023, about 61% of Goa's area is under forest.<br>2. In July 2023 the High Court ordered a tiger reserve to be notified covering the Mhadei area.<br>3. Cotigao Wildlife Sanctuary is in Canacona taluka.<br>Which of the statements are correct?",
+    options: ["A) 1 and 2 only","B) 2 and 3 only","C) 1, 2 and 3","D) 1 and 3 only"],
+    answer: "C",
+    explanation: "All three statements are correct.",
+    level: "advanced"
   },
   {
     id: 20934, section: "Geography of Goa",
@@ -409,10 +421,11 @@ var questions = [
   },
   {
     id: 20935, section: "Geography of Goa",
-    text: "Which month is generally the hottest in Goa?",
-    options: ["A) May", "B) December", "C) August", "D) January"],
-    answer: "A",
-    explanation: "May, just before the monsoon, is usually the hottest month."
+    text: "Which of the following pairs is INCORRECTLY matched?",
+    options: ["A) Sorod — kharif paddy season","B) Khazan — saline reclaimed fields","C) Feni — GI tag in 2019","D) Kulagar — garden plantations"],
+    answer: "C",
+    explanation: "Feni, Goa's first GI product, got the tag in 2009.",
+    level: "advanced"
   },
   {
     id: 20936, section: "Geography of Goa",
@@ -430,17 +443,19 @@ var questions = [
   },
   {
     id: 20938, section: "Geography of Goa",
-    text: "According to the 2011 Census, which is the most populous taluka of Goa?",
-    options: ["A) Salcete", "B) Tiswadi", "C) Bardez", "D) Sattari"],
-    answer: "A",
-    explanation: "Salcete, with Margao, had the largest population. Bardez was second."
+    text: "Assertion (A): Laterite is the commonest rock and soil of Goa's midland plateaus.<br>Reason (R): Laterite forms when heavy rain and high temperature leach away silica, leaving iron and aluminium oxides behind.",
+    options: ["A) Both A and R are true, but R is not the correct explanation of A","B) Both A and R are true, and R is the correct explanation of A","C) A is true, but R is false","D) A is false, but R is true"],
+    answer: "B",
+    explanation: "Goa's hot, very wet climate leaches the rocks, producing the iron-rich red laterite that covers the plateaus.",
+    level: "advanced"
   },
   {
     id: 20939, section: "Geography of Goa",
-    text: "How many wildlife sanctuaries are there in Goa (excluding the National Park)?",
-    options: ["A) 3", "B) 4", "C) 8", "D) 6"],
-    answer: "D",
-    explanation: "Bhagwan Mahavir, Bondla, Cotigao, Mhadei, Netravali and Dr. Salim Ali Bird Sanctuary."
+    text: "Which of the following gives Goa's three relief divisions in order from WEST to EAST?",
+    options: ["A) Coastal plain → Midland plateau → Western Ghats","B) Western Ghats → Midland plateau → Coastal plain","C) Midland plateau → Coastal plain → Western Ghats","D) Coastal plain → Western Ghats → Midland plateau"],
+    answer: "A",
+    explanation: "The sea is in the west and the Western Ghats form the eastern border.",
+    level: "advanced"
   },
   {
     id: 20940, section: "Geography of Goa",

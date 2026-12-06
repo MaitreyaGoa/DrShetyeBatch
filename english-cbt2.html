@@ -56,6 +56,7 @@
     .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
     .btn.gold{background:var(--gold);color:var(--navy-2)}
     .timer{font:800 15px var(--display);color:var(--navy-2)}
+    .advb{display:inline-block;font:800 10.5px var(--font);letter-spacing:.8px;color:#fff;background:#C62828;border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
     .timer.low{color:#C62828}
     .pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
     .pal button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:700 12.5px var(--font);cursor:pointer}
@@ -79,6 +80,7 @@
 <script src="auth.js"></script>
 <script src="study-progress.js"></script>
 <script src="english-cbt2-data.js"></script>
+<script src="english-cbt2-adv.js"></script>
 <script>
 (function () {
   "use strict";
@@ -103,7 +105,7 @@
   function prep(q) {
     var parts = q.o.every(function (x) { return /^[A-D]$/.test(x); });
     var o = parts ? q.o.slice().sort() : shuffle(q.o);
-    return { q: q.q, p: q.p, e: q.e, o: o, a: o.indexOf(q.o[0]), parts: parts };
+    return { q: q.q, p: q.p, e: q.e, o: o, a: o.indexOf(q.o[0]), parts: parts, adv: q.adv };
   }
   function label(x, k) { return x.parts ? "Part " + x.o[k] + (x.o[k] === "D" ? " (No error)" : "") : String.fromCharCode(65 + k) + ". " + esc(x.o[k]); }
   function crumb(extra) { return '<div class="e-crumb"><a href="study.html">Study Material</a> › <a href="study.html#english">English</a> › ' + (extra ? '<a href="#">English in 10 Days</a> › ' + extra : "English in 10 Days") + "</div>"; }
@@ -172,7 +174,7 @@
       var x = qs[i];
       b.innerHTML = '<div class="card-g"><div class="bar"><i style="width:' + Math.round(i * 100 / qs.length) + '%"></i></div>' +
         '<div class="muted" style="font-size:12px;margin:10px 0 6px">Practice ' + (i + 1) + " of " + qs.length + " · Score " + right + "</div>" + passage(d, x.p) +
-        '<p class="qtxt">' + esc(x.q) + "</p>" + x.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + label(x, k) + "</button>"; }).join("") +
+        '<p class="qtxt">' + (x.adv ? '<span class="advb">ADVANCED</span>' : '') + esc(x.q) + "</p>" + x.o.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + label(x, k) + "</button>"; }).join("") +
         '<div id="why"></div><div class="nav-row"><a class="btn ghost" href="#d/' + d.id + '/learn">Notes</a><button class="btn" id="nx" style="display:none">' + (i === qs.length - 1 ? "See result" : "Next →") + "</button></div></div>";
       b.querySelectorAll(".opt").forEach(function (btn) {
         btn.onclick = function () {
@@ -204,7 +206,7 @@
     function draw() {
       var x = qs[i];
       b.innerHTML = '<div class="card-g"><div class="nav-row" style="margin-top:0"><span class="muted" style="font-size:12.5px">Question ' + (i + 1) + " of " + qs.length + '</span><span class="timer" id="tm">⏱ ' + fmt(left) + "</span></div>" +
-        passage(d, x.p) + '<p class="qtxt">' + esc(x.q) + "</p>" +
+        passage(d, x.p) + '<p class="qtxt">' + (x.adv ? '<span class="advb">ADVANCED</span>' : '') + esc(x.q) + "</p>" +
         x.o.map(function (o, k) { return '<button class="opt' + (ans[i] === k ? " sel" : "") + '" data-k="' + k + '">' + label(x, k) + "</button>"; }).join("") +
         '<div class="nav-row"><button class="btn ghost" id="pv"' + (i ? "" : " disabled") + '>← Prev</button>' +
         (i < qs.length - 1 ? '<button class="btn" id="nx">Next →</button>' : '<button class="btn gold" id="sub">Submit test</button>') + "</div>" +
