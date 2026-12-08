@@ -1778,7 +1778,7 @@ var EXAM_GROUPS = [
 // subject here when its material is ready.
 var STUDY_SUBJECTS = [
   { id: "history",   group: "core",     name: "History of Goa",   notes: "history",   sheets: "General History of Goa",
-    img: "notes-img/history-010.webp", desc: "15 chapters · PYQ Focus with 180 questions · timeline" },
+    img: "notes-img/history-010.webp", desc: "15 chapters · PYQ Focus · 400 practice questions" },
   { id: "geography", group: "core",     name: "Geography of Goa", notes: "geography",
     img: "notes-img/geography-005.webp", desc: "14 chapters · quick facts · 100 one-liners" },
   { id: "traffic",   group: "core",     name: "Traffic Rules",    notes: "traffic",
