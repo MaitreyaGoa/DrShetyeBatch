@@ -56,6 +56,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdro
 .kpi span{font-size:12px;color:rgba(255,255,255,.72)}
 @media(max-width:720px){.hero{padding:22px}.hero .tag{padding-right:72px;font-size:10px}.hero .shield{width:64px;right:16px;top:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{padding-right:70px}}
 
+.pyq{display:inline-block;background:var(--gold);color:#2b1f00;font:800 10.5px/1 var(--font);padding:4px 7px;border-radius:999px;vertical-align:2px}
 /* sections */
 .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:34px 0 14px;flex-wrap:wrap}
 .sec-h h2{font-family:var(--display);font-size:1.45rem;color:var(--navy);letter-spacing:-.4px}
@@ -374,7 +375,7 @@ function renderGrid(){
   if(!list.length){$("#wsGrid").innerHTML='<div class="empty">No worksheet matches “'+esc(q)+'”.</div>';return;}
   $("#wsGrid").innerHTML=list.map(function(s){
     var st=stats(s.code),pct=Math.round(st.done*100/s.q.length);
-    return '<a class="ws-card glass" href="#ws/'+s.code+'"><div class="ws-top"><div class="code s-'+s.code[0]+'">'+s.code+'</div><div><h4>'+esc(s.title)+'</h4><small>'+esc(s.subject)+' · '+s.q.length+' Qs</small></div></div>'+
+    return '<a class="ws-card glass" href="#ws/'+s.code+'"><div class="ws-top"><div class="code s-'+s.code[0]+'">'+s.code+'</div><div><h4>'+esc(s.title)+(s.tag?' <span class="pyq">PYQ</span>':'')+'</h4><small>'+esc(s.subject)+' · '+s.q.length+' Qs</small></div></div>'+
       '<div class="bar"><i style="width:'+pct+'%"></i></div><div class="ws-foot"><span>'+(st.done? st.done+'/'+s.q.length+' tried · '+st.right+' correct':'Not started')+'</span><span>'+(pct===100?'✅ Done':pct+'%')+'</span></div></a>';
   }).join("");
 }
@@ -430,12 +431,12 @@ function qHTML(i,mode){
     var cls="opt";
     if(reveal){ if(k===q[2]) cls+=" right"; else if(k===ans) cls+=" wrong"; }
     else if(k===ans) cls+=" sel";
-    h+='<button class="'+cls+'" data-i="'+i+'" data-k="'+k+'"'+(reveal?' disabled':'')+'><span class="k">'+"ABCD"[k]+'</span><span>'+esc(o)+'</span></button>';
+    h+='<button class="'+cls+'" data-i="'+i+'" data-k="'+k+'"'+(reveal?' disabled':'')+'><span class="k">'+"ABCDE"[k]+'</span><span>'+esc(o)+'</span></button>';
   });
   h+='</div>';
   if(reveal){
     var ok=ans===q[2];
-    h+='<div class="expl">'+(ans===undefined?'<b class="no">Not attempted.</b> ':(ok?'<b class="ok">✓ Correct.</b> ':'<b class="no">✗ Correct answer: '+"ABCD"[q[2]]+'.</b> '))+rich(q[3])+'</div>';
+    h+='<div class="expl">'+(ans===undefined?'<b class="no">Not attempted.</b> ':(ok?'<b class="ok">✓ Correct.</b> ':'<b class="no">✗ Correct answer: '+"ABCDE"[q[2]]+'.</b> '))+rich(q[3])+'</div>';
   }
   return h+'</div>';
 }
@@ -529,7 +530,7 @@ function openNotes(id){
   var nb=(window.PS_NOTES||{})[id], meta=NOTES_META.filter(function(n){return n.id===id;})[0];
   if(!nb||!meta){location.hash="";return;}
   $("#nbTitle").textContent=meta.ico+" "+meta.title;
-  $("#toc").innerHTML=nb.chapters.map(function(c,i){return '<a href="#notes/'+id+'/'+i+'" data-i="'+i+'">'+esc(c.title)+'</a>';}).join("");
+  $("#toc").innerHTML=nb.chapters.map(function(c,i){return '<a href="#notes/'+id+'/'+i+'" data-i="'+i+'">'+(c.tag?'⭐ ':'')+esc(c.title)+'</a>';}).join("");
   showChapter(id,0);
 }
 function showChapter(id,i){

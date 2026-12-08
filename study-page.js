@@ -74,7 +74,14 @@
   function stepHead(n, color, title, sub) {
     return '<h3><b style="background:' + color + '">' + n + "</b>" + title + '</h3><div class="sub">' + sub + "</div>";
   }
-  function sheetsOf(s) { return (window.PS_SHEETS || []).filter(function (w) { return w.subject === s.sheets; }); }
+  // sheets and chapters tagged "PYQ" are listed first, under a PYQ FOCUS heading
+  function sheetsOf(s) { var l = (window.PS_SHEETS || []).filter(function (w) { return w.subject === s.sheets; }); return l.filter(function (w) { return w.tag; }).concat(l.filter(function (w) { return !w.tag; })); }
+  var PYQ_ROW = ' style="background:linear-gradient(90deg,#FFF4D6,#fff);border-color:#F2D58A"';
+  function grouped(list, row) {
+    var p = list.filter(function (x) { return x.tag; }), r = list.filter(function (x) { return !x.tag; });
+    if (!p.length) return r.map(row).join("");
+    return '<div class="lvl-h">⭐ PYQ FOCUS · START HERE</div>' + p.map(row).join("") + '<div class="lvl-h">FULL COURSE</div>' + r.map(row).join("");
+  }
 
   function fillLearn(s) {
     var el = $("stLearn"); if (!el) return;
@@ -82,10 +89,10 @@
     if (s.notes) {
       var nb = (window.PS_NOTES || {})[s.notes];
       if (!nb) h += '<div class="muted">Loading chapters…</div>';
-      else h += nb.chapters.map(function (c, i) {
-        var done = window.EBStudy && EBStudy.isRead(s.notes, i);
-        return '<a class="lrow" href="police-study.html#notes/' + s.notes + "/" + i + '"><span>' + esc(c.title) + '</span><span class="r">' + (done ? '<span class="ok">✓ Read</span>' : '<span class="muted">Read →</span>') + "</span></a>";
-      }).join("");
+      else h += grouped(nb.chapters, function (c) {
+        var i = nb.chapters.indexOf(c), done = window.EBStudy && EBStudy.isRead(s.notes, i);
+        return '<a class="lrow"' + (c.tag ? PYQ_ROW : "") + ' href="police-study.html#notes/' + s.notes + "/" + i + '"><span>' + esc(c.title) + '</span><span class="r">' + (done ? '<span class="ok">✓ Read</span>' : '<span class="muted">Read →</span>') + "</span></a>";
+      });
     } else {
       var ws = sheetsOf(s);
       h += ws.map(function (w) { return '<a class="lrow" href="police-study.html#ws/' + w.code + '/learn"><span>' + esc(w.title) + '</span><span class="r muted">Concepts →</span></a>'; }).join("");
@@ -110,14 +117,14 @@
     var ws = s.sheets ? sheetsOf(s) : [];
     if (ws.length) {
       var pr = window.EBStudy ? EBStudy.practice() : {};
-      h += ws.map(function (w) {
+      h += grouped(ws, function (w) {
         var n = w.q.length, d = Math.min(pr[w.code] || 0, n);
         return '<div class="lrow" style="flex-wrap:wrap"><span style="flex:1 1 160px">' + esc(w.title) +
           '<span class="bar" style="display:block;margin-top:6px;max-width:220px"><i style="width:' + Math.round(d * 100 / n) + '%"></i></span>' +
           '<small class="muted">' + d + " / " + n + " tried</small></span>" +
           '<span class="r"><a class="lv" href="police-study.html#ws/' + w.code + '/practice/L1">L1</a><a class="lv" href="police-study.html#ws/' + w.code +
           '/practice/L2">L2</a><a class="lv" href="police-study.html#ws/' + w.code + '/practice/L3">L3</a></span></div>';
-      }).join("");
+      });
     } else if (s.sheets) {
       h += '<div class="muted">Loading worksheets…</div>';
     } else if (s.notes) {

@@ -9,7 +9,7 @@
   "use strict";
   var KEY = "ebStudy.v1", PKEY = "psProgress.v1";
   // Totals used for "x of y" (chapters incl. timeline & revision pages)
-  var CHAPTERS = { history: 17, geography: 16, traffic: 15 };
+  var CHAPTERS = { history: 23, geography: 16, traffic: 15 };
 
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
   var S = read(KEY); S.read = S.read || {}; S.tests = S.tests || {}; S.remotePractice = S.remotePractice || {}; S.mods = S.mods || {};
