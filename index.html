@@ -43,6 +43,13 @@
   <meta name="apple-mobile-web-app-title" content="Excel Bicholim"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
   <script src="/pwa.js" defer></script>
+  <style>
+  /* Hinde Classes links: STEM Games + Maths Competitive Test, always side by side */
+  .hc-pair{display:flex;gap:10px;flex:none}
+  .hc-pair .btn-cta{justify-content:center;text-align:center;line-height:1.25}
+  .btn-cta.mct{color:#fff;background:linear-gradient(135deg,#004257,#0d6a80);box-shadow:0 10px 24px -10px rgba(0,66,87,.7)}
+  @media(max-width:640px){.hc-pair{width:100%}.cta-row .hc-pair{flex:1 1 100%}.cta-row .hc-pair .btn-cta,.hc-pair .btn-cta{flex:1 1 0;min-width:0;padding:12px 10px;font-size:13.5px}}
+  </style>
 </head>
 <body>
 
@@ -89,8 +96,11 @@
         <p class="hero-desc">A premier academic initiative by Dr. Chandrkant P. Shetye — MLA Bicholim — preparing Goa's youth for government service with exam-pattern mock tests, topic drills and daily classes.</p>
         <div class="cta-row">
           <a href="tests.html" class="btn-cta primary">Start a mock test <span>→</span></a>
-          <a href="https://www.hindeclasses.com/games/" target="_blank" rel="noopener" class="btn-cta green">🎮 STEM Games</a>
           <a href="study.html" class="btn-cta ghost">📚 Study material</a>
+          <div class="hc-pair">
+            <a href="https://www.hindeclasses.com/games/" target="_blank" rel="noopener" class="btn-cta green">🎮 STEM Games</a>
+            <a href="https://www.hindeclasses.com/mct/" target="_blank" rel="noopener" class="btn-cta mct" aria-label="Goa Maths Competitive Test: past papers and mocks, Std 7 to 10">🏅 Maths Competitive Test</a>
+          </div>
         </div>
         <div class="chips">
           <span class="chip"><i>✅</i> Official exam pattern</span>
