@@ -774,6 +774,17 @@ var PYQ_TESTS = [
     sections:    { "Konkani": 10, "English": 20, "Reasoning-I": 5, "Numerical Ability": 20, "Reasoning-II": 5 },
     questionsFile: "questions/pyq_jul25c.js",
     live:        true
+  },
+  {
+    id:          "pyq_ldc_cbt2_2025",
+    title:       "GSSC LDC / Recovery Clerk CBT-II — 2025 · 23 Mar",
+    description: "Adv. No. 3 of 2024 · 23 Mar 2025 · 59 Q · English 20 | Numerical & Data Interpretation 20 | Reasoning 19",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  59,
+    sections:    { "English": 20, "Numerical Ability": 20, "Reasoning": 19 },
+    questionsFile:"questions/pyq_ldc_cbt2_2025.js",
+    live:        true
   }
 ];
 
@@ -1749,11 +1760,11 @@ var EXAM_GROUPS = [
     tag: "GSSC Advt. No. 2 of 2026", sub: "Goa Police, Jail, Forest & technical posts — post-wise mocks on the official CBT-II pattern.",
     pattern: "Police Constable pattern: Reasoning 10 · Numerical Ability 10 · English 20 · History of Goa 20 — 60 marks · 75 min · no negative marking",
     from: "GSSC_TESTS", match: /^gssc_(cbt2|police_cbt2)_/, posts: true,
-    pyq: /^pyq_(gssc1|gssc2|psi2026|pc2026)$/, study: ["history", "geography", "traffic", "maths", "reasoning", "english"] },
+    pyq: /^pyq_(gssc1|gssc2|psi2026|pc2026)$|^pyq_pol_/, study: ["history", "geography", "traffic", "maths", "reasoning", "english"] },
   { key: "ldc", body: "GSSC", short: "CBT-I LDC · Advt. 3/2026", title: "GSSC CBT-I · LDC / Group C",
     tag: "GSSC Advt. No. 3 of 2026", sub: "LDC · DTP Operator · DEO · Junior Assistant — full mocks and sectional sets.",
     from: "GSSC_TESTS", match: /^ldc_mock/, extraFrom: "PART_TESTS", extraMatch: /_ldc/, extraLabel: "Sectional sets",
-    pyq: /^pyq_(ldc2025|jan25|jul25a|jul25b|jul25c|grpc2026b|cbt2026|may26a|may26b|lab2026|gssc3)$/, study: ["maths", "reasoning", "english", "konkani"] },
+    pyq: /^pyq_(ldc2025|jan25|jul25a|jul25b|jul25c|grpc2026b|cbt2026|may26a|may26b|lab2026|gssc3)$|^pyq_ldc_/, study: ["maths", "reasoning", "english", "konkani"] },
   { key: "jso", body: "GPSC", short: "JSO Pre-Screening", title: "GPSC JSO Pre-Screening",
     tag: "GPSC", sub: "Junior Scale Officer pre-screening — reasoning and English comprehension.",
     from: "GPSC_TESTS", pyq: /^pyq_gpsc_/, study: ["reasoning", "english"] },
