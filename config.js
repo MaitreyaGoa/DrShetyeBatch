@@ -862,6 +862,17 @@ var PYQ_TESTS = [
     sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "Electrical Engineering": 20, "Mechanical Engineering": 20 },
     questionsFile:"questions/pyq_tech_je_mech_cbt2_2025.js",
     live:        true
+  },
+  {
+    id:          "pyq_tech_ta_civil_cbt2_2025",
+    title:       "GSSC Technical Assistant (Civil) CBT-II — 2025 · 14 Sep",
+    description: "14 Sep 2025 · 79 Q · English 19 | Maths & Numerical 11 | Reasoning 9 | Civil Engineering 40",
+    password:    "excelbicholim",
+    duration:    5925,
+    totalMarks:  79,
+    sections:    { "English": 19, "Mathematics & Numerical": 11, "Reasoning": 9, "Civil Engineering": 40 },
+    questionsFile:"questions/pyq_tech_ta_civil_cbt2_2025.js",
+    live:        true
   }
 ];
 
