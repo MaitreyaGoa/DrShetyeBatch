@@ -1578,6 +1578,39 @@ var PYQ_TESTS = [
     sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 15, "Reasoning": 14 },
     questionsFile:"questions/pyq_ldc_grpc_apr26_a26b2.js",
     live:        true
+  },
+  {
+    id:          "pyq_ldc_grpc_apr26_a26b3",
+    title:       "GSSC Group C CBT-I (Talathi · VP Secretary · Accounts Clerk) — 2026 · 26 Apr Batch 3",
+    description: "Adv. No. 3 of 2025 · 26 Apr 2026, 12:45 PM · 60 Q · Konkani 10 | English 20 | Numerical Ability 15 | Reasoning 15",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 15, "Reasoning": 15 },
+    questionsFile:"questions/pyq_ldc_grpc_apr26_a26b3.js",
+    live:        true
+  },
+  {
+    id:          "pyq_ldc_grpc_apr26_a26b4",
+    title:       "GSSC Group C CBT-I (Talathi · VP Secretary · Accounts Clerk) — 2026 · 26 Apr Batch 4",
+    description: "Adv. No. 3 of 2025 · 26 Apr 2026, 2:45 PM · 59 Q · Konkani 10 | English 20 | Numerical Ability 14 | Reasoning 15",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  59,
+    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 14, "Reasoning": 15 },
+    questionsFile:"questions/pyq_ldc_grpc_apr26_a26b4.js",
+    live:        true
+  },
+  {
+    id:          "pyq_ldc_grpc_apr26_a26b5",
+    title:       "GSSC Group C CBT-I (Talathi · VP Secretary · Accounts Clerk) — 2026 · 26 Apr Batch 5",
+    description: "Adv. No. 3 of 2025 · 26 Apr 2026, 4:45 PM · 58 Q · Konkani 9 | English 20 | Numerical Ability 15 | Reasoning 14",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  58,
+    sections:    { "Konkani": 9, "English": 20, "Numerical Ability": 15, "Reasoning": 14 },
+    questionsFile:"questions/pyq_ldc_grpc_apr26_a26b5.js",
+    live:        true
   }
 ];
 
