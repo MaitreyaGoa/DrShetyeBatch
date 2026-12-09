@@ -1115,6 +1115,17 @@ var PYQ_TESTS = [
     sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 9, "Reasoning-I": 10, "Reasoning-II": 10 },
     questionsFile:"questions/pyq_ldc_jan25_12a.js",
     live:        true
+  },
+  {
+    id:          "pyq_ldc_jan25_12b",
+    title:       "GSSC LDC / Recovery Clerk CBT — 2025 · 12 Jan, 4:15 PM",
+    description: "Adv. No. 3 of 2024 · 12 Jan 2025, 4:15 PM · 60 Q · Konkani 10 | English 20 | Numerical Ability 10 | Reasoning-I 10 | Reasoning-II 10",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 10, "Reasoning-I": 10, "Reasoning-II": 10 },
+    questionsFile:"questions/pyq_ldc_jan25_12b.js",
+    live:        true
   }
 ];
 
