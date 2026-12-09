@@ -994,6 +994,28 @@ var PYQ_TESTS = [
     sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 9, "Reasoning": 17 },
     questionsFile:"questions/pyq_ldc_nov26_15b3.js",
     live:        true
+  },
+  {
+    id:          "pyq_ldc_nov26_15b4",
+    title:       "GSSC LDC / DTP / DEO / Junior Assistant CBT-I — 2026 · 15 Nov Batch 4",
+    description: "Adv. No. 3 of 2026 · 15 Nov 2026, 2:45 PM · 57 Q · Konkani 10 | English 20 | Numerical Ability 10 | Reasoning 17",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  57,
+    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 10, "Reasoning": 17 },
+    questionsFile:"questions/pyq_ldc_nov26_15b4.js",
+    live:        true
+  },
+  {
+    id:          "pyq_ldc_nov26_15b5",
+    title:       "GSSC LDC / DTP / DEO / Junior Assistant CBT-I — 2026 · 15 Nov Batch 5",
+    description: "Adv. No. 3 of 2026 · 15 Nov 2026, 4:45 PM · 59 Q · Konkani 10 | English 20 | Numerical Ability 10 | Reasoning 19",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  59,
+    sections:    { "Konkani": 10, "English": 20, "Numerical Ability": 10, "Reasoning": 19 },
+    questionsFile:"questions/pyq_ldc_nov26_15b5.js",
+    live:        true
   }
 ];
 
