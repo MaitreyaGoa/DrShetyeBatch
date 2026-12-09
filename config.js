@@ -829,6 +829,17 @@ var PYQ_TESTS = [
     sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "Science & Technology": 40 },
     questionsFile:"questions/pyq_tech_legalmetrology_cbt2.js",
     live:        true
+  },
+  {
+    id:          "pyq_tech_je_civil_cbt2_2025",
+    title:       "GSSC Junior Engineer (Civil) CBT-II — 2025 · 23 Nov",
+    description: "23 Nov 2025 · 80 Q · English 20 | Numerical 10 | Reasoning 10 | Civil Engineering 40",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "Civil Engineering": 40 },
+    questionsFile:"questions/pyq_tech_je_civil_cbt2_2025.js",
+    live:        true
   }
 ];
 
