@@ -100,6 +100,161 @@ var MONTHLY_TESTS = [
 // 1a. GSSC TESTS  (Goa State Service Commission — PC / Clerk / Junior posts)
 // ──────────────────────────────────────────────────────────
 var GSSC_TESTS = [
+  // ── History of Goa — Full Mock Tests (GSSC CBT-II pattern, 40 Q each) ──
+  {
+    id:          "goa_history_mock14",
+    title:       "History of Goa — Full Mock Test 14",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock14.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock13",
+    title:       "History of Goa — Full Mock Test 13",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock13.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock12",
+    title:       "History of Goa — Full Mock Test 12",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock12.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock11",
+    title:       "History of Goa — Full Mock Test 11",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock11.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock10",
+    title:       "History of Goa — Full Mock Test 10",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock10.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock09",
+    title:       "History of Goa — Full Mock Test 9",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock09.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock08",
+    title:       "History of Goa — Full Mock Test 8",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock08.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock07",
+    title:       "History of Goa — Full Mock Test 7",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock07.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock06",
+    title:       "History of Goa — Full Mock Test 6",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock06.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock05",
+    title:       "History of Goa — Full Mock Test 5",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock05.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock04",
+    title:       "History of Goa — Full Mock Test 4",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock04.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock03",
+    title:       "History of Goa — Full Mock Test 3",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock03.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock02",
+    title:       "History of Goa — Full Mock Test 2",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock02.js",
+    live:        true
+  },
+  {
+    id:          "goa_history_mock01",
+    title:       "History of Goa — Full Mock Test 1",
+    description: "GSSC CBT-II pattern · History of Goa · 40 Questions · Ancient Goa to Liberation, village system, culture & eminent people",
+    password:    "excelbicholim",
+    duration:    2400,
+    totalMarks:  40,
+    sections:    { "History of Goa": 40 },
+    questionsFile: "questions/goa_history_mock01.js",
+    live:        true
+  },
   // ── GSSC LDC / JA / DEO CBT-II Mocks — 2026 pattern (English 30 · Numerical 10 · Reasoning 20 · Computer 20) ──
   {
     id:          "ldc_cbt2_mock04",
@@ -2642,6 +2797,11 @@ var EXAM_GROUPS = [
     pattern: "Police Constable pattern: Reasoning 10 · Numerical Ability 10 · English 20 · History of Goa 20 — 60 marks · 75 min · no negative marking",
     from: "GSSC_TESTS", match: /^gssc_(cbt2|police_cbt2)_/, posts: true,
     pyq: /^pyq_(gssc1|gssc2|psi2026|pc2026)$|^pyq_pol_/, study: ["history", "geography", "traffic", "maths", "reasoning", "english"] },
+  { key: "goahist", body: "GSSC", short: "History of Goa · 14 mocks", title: "History of Goa — Full Mock Tests",
+    tag: "GSSC CBT-II · Group C / Talathi / Police", sub: "14 full mocks covering every History of Goa question in our study material, plus new questions on the previous-year pattern.",
+    pattern: "History of Goa · 40 questions · 40 marks · 40 min · no negative marking",
+    from: "GSSC_TESTS", match: /^goa_history_mock/,
+    pyq: /^pyq_ldc_grpc_cbt2_2026$/, study: ["history"] },
   { key: "ldc2", body: "GSSC", short: "CBT-II LDC · Advt. 3/2026", title: "GSSC CBT-II · LDC / JA / DEO",
     tag: "GSSC Advt. No. 3 of 2026", sub: "LDC / Recovery Clerk · Junior Assistant · DEO — full mocks on the 2026 CBT-II pattern, now with Computer Proficiency.",
     pattern: "English & Comprehension 30 · Numerical Ability 10 · Reasoning 20 · Basic Computer Proficiency 20 — 80 marks · 100 min · no negative marking",
