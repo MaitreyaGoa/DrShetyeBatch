@@ -222,7 +222,7 @@
           <div class="stat"><div class="n"><span class="count" data-to="500">0</span><em>+</em></div><div class="l">Students enrolled</div></div>
           <div class="stat"><div class="n"><span class="count" id="statLive" data-to="0">0</span></div><div class="l">Tests live on the portal</div></div>
           <div class="stat"><div class="n"><span class="count" id="statQs" data-to="0">0</span><em>+</em></div><div class="l">Practice questions</div></div>
-          <div class="stat"><div class="n"><span class="count" data-to="14">0</span></div><div class="l">Goa Police CBT-II posts covered</div></div>
+          <div class="stat"><div class="n"><span class="count" id="statPyq" data-to="0">0</span></div><div class="l">Previous-year papers (PYQ)</div></div>
         </div>
       </div>
 
@@ -324,6 +324,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var sl = document.getElementById('statLive'); if(sl) sl.setAttribute('data-to', live(all) || all.length);
   var qs = all.reduce(function(s, t){ return s + (t.live && t.sections ? Object.keys(t.sections).reduce(function(a, k){ return a + (+t.sections[k] || 0); }, 0) : 0); }, 0);
   var sq = document.getElementById('statQs'); if(sq) sq.setAttribute('data-to', Math.floor(qs / 100) * 100);
+  var sp = document.getElementById('statPyq'); if(sp) sp.setAttribute('data-to', arr('PYQ_TESTS').filter(function(t){ return t.live; }).length);
   function countUp(el){
     var to = +el.getAttribute('data-to') || 0, t0 = null, dur = 1200;
     function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-IN'); if(p < 1) requestAnimationFrame(step); }
