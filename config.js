@@ -102,6 +102,28 @@ var MONTHLY_TESTS = [
 var GSSC_TESTS = [
   // ── GSSC LDC / JA / DEO CBT-II Mocks — 2026 pattern (English 30 · Numerical 10 · Reasoning 20 · Computer 20) ──
   {
+    id:          "ldc_cbt2_mock04",
+    title:       "GSSC LDC CBT-II Full Mock Test 4",
+    description: "LDC / Recovery Clerk · Junior Assistant · DEO CBT-II · English · Numerical · Reasoning · Computer Proficiency · 80 Questions",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 30, "Numerical Ability": 10, "Reasoning": 20, "Computer Knowledge": 20 },
+    questionsFile: "questions/ldc_cbt2_mock04.js",
+    live:        true
+  },
+  {
+    id:          "ldc_cbt2_mock03",
+    title:       "GSSC LDC CBT-II Full Mock Test 3",
+    description: "LDC / Recovery Clerk · Junior Assistant · DEO CBT-II · English · Numerical · Reasoning · Computer Proficiency · 80 Questions",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 30, "Numerical Ability": 10, "Reasoning": 20, "Computer Knowledge": 20 },
+    questionsFile: "questions/ldc_cbt2_mock03.js",
+    live:        true
+  },
+  {
     id:          "ldc_cbt2_mock02",
     title:       "GSSC LDC CBT-II Full Mock Test 2",
     description: "LDC / Recovery Clerk · Junior Assistant · DEO CBT-II · English · Numerical · Reasoning · Computer Proficiency · 80 Questions",
