@@ -301,7 +301,7 @@ var questions = [
   {
     id: 40641, section: "Civil Engineering",
     text: "The Allen-Hazen formula for determination of coefficient of permeability of soil is:",
-    options: ["k = C·D<sub>10</sub><sup>2</sup>", "k = C·D<sub>10</sub>", "k = C<sup>2</sup>·D<sub>10</sub>", "k = C·√D<sub>10</sub>", "None of the above"],
+    options: ["k = C·D<sub>10</sub><sup>2</sup>", "k = C·D<sub>10</sub>", "k = C<sup>2</sup>·D<sub>10</sub>", "k = C·D<sub>10</sub><sup>3</sup>", "None of the above"],
     answer: "A",
     explanation: "Hazen: k = C·D₁₀²."
   },
