@@ -785,6 +785,17 @@ var PYQ_TESTS = [
     sections:    { "English": 20, "Numerical Ability": 20, "Reasoning": 19 },
     questionsFile:"questions/pyq_ldc_cbt2_2025.js",
     live:        true
+  },
+  {
+    id:          "pyq_ldc_grpc_cbt2_2026",
+    title:       "GSSC Group C CBT-II (Talathi · VP Secretary · Accounts Clerk) — 2026",
+    description: "Adv. No. 3 of 2025 · 80 Q · English 20 | Numerical 10 | Reasoning 10 | History of Goa 20 | Data Interpretation 20",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "History of Goa": 20, "Data Interpretation": 20 },
+    questionsFile:"questions/pyq_ldc_grpc_cbt2_2026.js",
+    live:        true
   }
 ];
 
