@@ -248,14 +248,14 @@ var questions = [
   },
   {
     id: 43134, section: "Numerical Ability",
-    text: "Which of the following is true?<sub>b</sub>",
+    text: "Which of the following is true?",
     options: ["0.43 &lt; 0.043", "0.43 &gt; 0.043", "0.034 &gt;0.3", "0.3 &lt; 0.03", "None of the above"],
     answer: "B",
     explanation: "Official GSSC answer key: option B."
   },
   {
     id: 43135, section: "Numerical Ability",
-    text: "A painter paints a wall of area 12 sq. m in one day. How many days will he take to paint a<br>wall of area 144sq.m?<sup>d</sup>",
+    text: "A painter paints a wall of area 12 sq. m in one day. How many days will he take to paint a<br>wall of area 144sq.m?",
     options: ["10 days", "6 days", "8 days", "12 days", "None of the above"],
     answer: "D",
     explanation: "Official GSSC answer key: option D."
@@ -380,14 +380,14 @@ var questions = [
   },
   {
     id: 43152, section: "Reasoning-II",
-    text: "From the given alternative words, select the word which cannot be formed using the letters of the given<br>word. a ATTRACTION",
+    text: "From the given alternative words, select the word which cannot be formed using the letters of the given<br>word. ATTRACTION",
     options: ["Caution", "Traction", "Action", "Carton", "None of the above"],
     answer: "A",
     explanation: "Official GSSC answer key: option A."
   },
   {
     id: 43153, section: "Reasoning-II",
-    text: "From the given alternative words, select the word which cannot be formed using the letters of the given<br>word. b REASONABLE",
+    text: "From the given alternative words, select the word which cannot be formed using the letters of the given<br>word. REASONABLE",
     options: ["Bones", "Brain", "Arson", "Noble", "None of the above"],
     answer: "B",
     explanation: "Official GSSC answer key: option B."

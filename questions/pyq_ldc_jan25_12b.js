@@ -91,7 +91,7 @@ var questions = [
   },
   {
     id: 43212, section: "English",
-    text: "Below given sentence is divided in parts: A,B,C and D.Choose<br>the alternative which corresponds to the part of the sentence e which is gramatically incorrect.",
+    text: "Below given sentence is divided in parts: A,B,C and D.Choose<br>the alternative which corresponds to the part of the sentence which is gramatically incorrect.",
     options: ["This book is/", "designed to increase/", "a working knowledge of/", "spoken and written English.", "None of the above"],
     answer: "C",
     explanation: "Official GSSC answer key: option C."
@@ -234,7 +234,7 @@ var questions = [
   },
   {
     id: 43232, section: "Numerical Ability",
-    text: "Which of the following decimals have greatest value?<sup>a</sup>",
+    text: "Which of the following decimals have greatest value?",
     options: ["4.723", "4.073", "4.7023", "4.07", "None of the above"],
     answer: "A",
     explanation: "Official GSSC answer key: option A."
@@ -373,21 +373,21 @@ var questions = [
   // ════════════════════════════════════════════════════════════
   {
     id: 43251, section: "Reasoning-II",
-    text: "In the given question, a statement is given followed by two<br>course of actions. Identify which of the following course actions d follow?<br>Statement: Rates of mental health disorders among youth are<br>increasing.<br>Courses of Action:<br>I. Implement mental health education programs in schools to raise<br>awareness, reduce stigma, and teach coping skills.<br>II. Train educators, parents, and caregivers to recognize signs of mental<br>health issues in youth and provide appropriate support.",
+    text: "In the given question, a statement is given followed by two<br>course of actions. Identify which of the following course actions follow?<br>Statement: Rates of mental health disorders among youth are<br>increasing.<br>Courses of Action:<br>I. Implement mental health education programs in schools to raise<br>awareness, reduce stigma, and teach coping skills.<br>II. Train educators, parents, and caregivers to recognize signs of mental<br>health issues in youth and provide appropriate support.",
     options: ["Only I follows", "Only II follows", "Either I or II follows", "Both I and II follows", "None of the above"],
     answer: "D",
     explanation: "Official GSSC answer key: option D."
   },
   {
     id: 43252, section: "Reasoning-II",
-    text: "The positions of how many digits in the number 95364127 will<br>remain the same when the digits are arranged in descending d order?",
+    text: "The positions of how many digits in the number 95364127 will<br>remain the same when the digits are arranged in descending order?",
     options: ["Nil", "One", "Two", "Three", "None of the above"],
     answer: "D",
     explanation: "Official GSSC answer key: option D."
   },
   {
     id: 43253, section: "Reasoning-II",
-    text: "At a family gathering, there are five family members: Adam,<br>Blake, Carol, David, and Emily. They are seated around a a circular table facing center. From the below given clues identify<br>the neighbors of David?<br>• Adam is sitting immediately next to Blake.<br>• Carol is sitting between Adam and Emily.",
+    text: "At a family gathering, there are five family members: Adam,<br>Blake, Carol, David, and Emily. They are seated around a circular table facing center. From the below given clues identify<br>the neighbors of David?<br>• Adam is sitting immediately next to Blake.<br>• Carol is sitting between Adam and Emily.",
     options: ["Emily and Blake", "Emily and Carol", "Carol and Blake", "Adam and Carol", "None of the above"],
     answer: "A",
     explanation: "Official GSSC answer key: option A."
@@ -401,28 +401,28 @@ var questions = [
   },
   {
     id: 43255, section: "Reasoning-II",
-    text: "How many 7’s immediately preceded by 6 but not immediately<br>followed by 4 are there in the series? b 7 4 2 7 6 4 3 6 7 5 3 5 7 8 4 3 7 6 7 2 4 0 6 7 4 3",
+    text: "How many 7’s immediately preceded by 6 but not immediately<br>followed by 4 are there in the series? 7 4 2 7 6 4 3 6 7 5 3 5 7 8 4 3 7 6 7 2 4 0 6 7 4 3",
     options: ["1", "2", "3", "4", "None of the above"],
     answer: "B",
     explanation: "Official GSSC answer key: option B."
   },
   {
     id: 43256, section: "Reasoning-II",
-    text: "In the given question, one statement has been given followed by<br>two conclusions. Find which of the conclusions is true? d<br>Statement: A &lt; B ≤ D &gt; F<br>Conclusion I: A &lt; F<br>Conclusion II: A &lt; D",
+    text: "In the given question, one statement has been given followed by<br>two conclusions. Find which of the conclusions is true? <br>Statement: A &lt; B ≤ D &gt; F<br>Conclusion I: A &lt; F<br>Conclusion II: A &lt; D",
     options: ["Only Conclusion I is true.", "Only Conclusion II is true.", "Either Conclusion I or Conclusion II is true.", "Both Conclusion I and II are true.", "None of the above"],
     answer: "B",
     explanation: "Official GSSC answer key: option B."
   },
   {
     id: 43257, section: "Reasoning-II",
-    text: "If the following scrambled letters are rearranged to form the<br>name of the city, which letter will appear in the middle? b OLKAKTA",
+    text: "If the following scrambled letters are rearranged to form the<br>name of the city, which letter will appear in the middle? OLKAKTA",
     options: ["L", "K", "T", "A", "None of the above"],
     answer: "B",
     explanation: "Official GSSC answer key: option B."
   },
   {
     id: 43258, section: "Reasoning-II",
-    text: "From the given alternative words, select the word which cannot<br>be formed using the letters of the given word. c EDUCATION",
+    text: "From the given alternative words, select the word which cannot<br>be formed using the letters of the given word. EDUCATION",
     options: ["Action", "Caution", "Fiction", "Cation", "None of the above"],
     answer: "C",
     explanation: "Official GSSC answer key: option C."
@@ -436,7 +436,7 @@ var questions = [
   },
   {
     id: 43260, section: "Reasoning-II",
-    text: "From the given alternative words, select the word which cannot<br>be formed using the letters of the given word. c IMMEDIATELY",
+    text: "From the given alternative words, select the word which cannot<br>be formed using the letters of the given word. IMMEDIATELY",
     options: ["Mediate", "Immediate", "Diameter", "Dialect", "None of the above"],
     answer: "C",
     explanation: "Official GSSC answer key: option C."
