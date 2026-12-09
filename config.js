@@ -1611,6 +1611,61 @@ var PYQ_TESTS = [
     sections:    { "Konkani": 9, "English": 20, "Numerical Ability": 15, "Reasoning": 14 },
     questionsFile:"questions/pyq_ldc_grpc_apr26_a26b5.js",
     live:        true
+  },
+  {
+    id:          "pyq_tech_ta_mechelec_cbt2_2025",
+    title:       "GSSC Technical Assistant (Mechanical & Electrical) CBT-II — 2025 · 13 Sep",
+    description: "13 Sep 2025 · 75 Q · English 20 | Mathematics & Numerical 8 | Reasoning 10 | Mechanical & Electrical Engineering 37",
+    password:    "excelbicholim",
+    duration:    5625,
+    totalMarks:  75,
+    sections:    { "English": 20, "Mathematics & Numerical": 8, "Reasoning": 10, "Mechanical & Electrical Engineering": 37 },
+    questionsFile:"questions/pyq_tech_ta_mechelec_cbt2_2025.js",
+    live:        true
+  },
+  {
+    id:          "pyq_tech_jrgeologist_cbt2",
+    title:       "GSSC Junior Geologist CBT-II — official paper",
+    description: "CBT-II · 80 Q · English 20 | Numerical Ability 10 | Reasoning 10 | Geology 40",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "Geology": 40 },
+    questionsFile:"questions/pyq_tech_jrgeologist_cbt2.js",
+    live:        true
+  },
+  {
+    id:          "pyq_tech_asstmechanic_cbt2_2025",
+    title:       "GSSC Assistant Mechanic CBT-II — 2025 · 6 Dec",
+    description: "6 Dec 2025 · 60 Q · English 10 | Numerical & Reasoning 10 | Electrical/Electronics & Mechanical 40",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    { "English": 10, "Numerical & Reasoning": 10, "Electrical/Electronics & Mechanical": 40 },
+    questionsFile:"questions/pyq_tech_asstmechanic_cbt2_2025.js",
+    live:        true
+  },
+  {
+    id:          "pyq_tech_gps_konkani_cbt2_2026",
+    title:       "GSSC Primary Teacher (Govt. Primary School, Konkani) CBT-II — 2026 · 10 May",
+    description: "10 May 2026 · 78 Q · English 10 | Numerical Ability 8 | Reasoning 10 | Konkani 40 | Child Development & Pedagogy 10",
+    password:    "excelbicholim",
+    duration:    5850,
+    totalMarks:  78,
+    sections:    { "English": 10, "Numerical Ability": 8, "Reasoning": 10, "Konkani": 40, "Child Development & Pedagogy": 10 },
+    questionsFile:"questions/pyq_tech_gps_konkani_cbt2_2026.js",
+    live:        true
+  },
+  {
+    id:          "pyq_tech_gps_marathi_cbt2_2026",
+    title:       "GSSC Primary Teacher (Govt. Primary School, Marathi) CBT-II — 2026 · 10 May",
+    description: "10 May 2026 · 79 Q · English 10 | Numerical Ability 10 | Reasoning 9 | Marathi 40 | Child Development & Pedagogy 10",
+    password:    "excelbicholim",
+    duration:    5925,
+    totalMarks:  79,
+    sections:    { "English": 10, "Numerical Ability": 10, "Reasoning": 9, "Marathi": 40, "Child Development & Pedagogy": 10 },
+    questionsFile:"questions/pyq_tech_gps_marathi_cbt2_2026.js",
+    live:        true
   }
 ];
 
