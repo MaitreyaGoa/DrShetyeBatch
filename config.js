@@ -1159,6 +1159,28 @@ var PYQ_TESTS = [
     sections:    { "Konkani": 10, "English": 20, "Reasoning-I": 10, "Numerical Ability": 8, "Reasoning-II": 10 },
     questionsFile:"questions/pyq_ldc_jan25_25b.js",
     live:        true
+  },
+  {
+    id:          "pyq_pol_may26_16b1",
+    title:       "GSSC Police Constable / Forest Guard CBT-I — 2026 · 16 May Batch 1",
+    description: "Adv. No. 2 of 2026 · 16 May 2026, 9:15 AM · 59 Q · Konkani 10 | English 30 | Numerical Ability 10 | Reasoning 9",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  59,
+    sections:    { "Konkani": 10, "English": 30, "Numerical Ability": 10, "Reasoning": 9 },
+    questionsFile:"questions/pyq_pol_may26_16b1.js",
+    live:        true
+  },
+  {
+    id:          "pyq_pol_may26_16b2",
+    title:       "GSSC Police Constable / Forest Guard CBT-I — 2026 · 16 May Batch 2",
+    description: "Adv. No. 2 of 2026 · 16 May 2026, 11:30 AM · 60 Q · Konkani 10 | English 30 | Numerical Ability 10 | Reasoning 10",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    { "Konkani": 10, "English": 30, "Numerical Ability": 10, "Reasoning": 10 },
+    questionsFile:"questions/pyq_pol_may26_16b2.js",
+    live:        true
   }
 ];
 
