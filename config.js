@@ -796,6 +796,17 @@ var PYQ_TESTS = [
     sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "History of Goa": 20, "Data Interpretation": 20 },
     questionsFile:"questions/pyq_ldc_grpc_cbt2_2026.js",
     live:        true
+  },
+  {
+    id:          "pyq_tech_accountant_cbt2_2025",
+    title:       "GSSC Accountant / STI / ASTO CBT-II — 2025 · 6 Dec",
+    description: "6 Dec 2025 · 80 Q · English 10 | Accountancy, Commerce & Taxation 37 | Numerical 13 | Economics 20",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 10, "Accountancy, Commerce & Taxation": 37, "Numerical Ability": 13, "Economics": 20 },
+    questionsFile:"questions/pyq_tech_accountant_cbt2_2025.js",
+    live:        true
   }
 ];
 
