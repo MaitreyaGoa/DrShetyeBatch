@@ -851,6 +851,17 @@ var PYQ_TESTS = [
     sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 9, "Electrical Engineering": 40 },
     questionsFile:"questions/pyq_tech_je_electrical_cbt2_2025.js",
     live:        true
+  },
+  {
+    id:          "pyq_tech_je_mech_cbt2_2025",
+    title:       "GSSC Junior Engineer (Mechanical / Electrical) CBT-II — 2025 · 6 Dec",
+    description: "6 Dec 2025 · 80 Q · English 20 | Numerical 10 | Reasoning 10 | Electrical Engg 20 | Mechanical Engg 20",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 20, "Numerical Ability": 10, "Reasoning": 10, "Electrical Engineering": 20, "Mechanical Engineering": 20 },
+    questionsFile:"questions/pyq_tech_je_mech_cbt2_2025.js",
+    live:        true
   }
 ];
 
