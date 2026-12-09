@@ -807,6 +807,17 @@ var PYQ_TESTS = [
     sections:    { "English": 10, "Accountancy, Commerce & Taxation": 37, "Numerical Ability": 13, "Economics": 20 },
     questionsFile:"questions/pyq_tech_accountant_cbt2_2025.js",
     live:        true
+  },
+  {
+    id:          "pyq_tech_investigator_cbt2",
+    title:       "GSSC Investigator CBT-II",
+    description: "Official GSSC paper · 80 Q · English 10 | Numerical 10 | Reasoning 10 | Statistics 30 | Data Interpretation 20",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "English": 10, "Numerical Ability": 10, "Reasoning": 10, "Statistics": 30, "Data Interpretation": 20 },
+    questionsFile:"questions/pyq_tech_investigator_cbt2.js",
+    live:        true
   }
 ];
 
