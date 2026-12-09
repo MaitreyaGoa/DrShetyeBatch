@@ -86,8 +86,8 @@ var questions = [
     id: 41211, section: "English",
     text: ".....Ganga is .....sacred river.",
     options: ["the,a", "The,a", "An,a", "A,a", "None of the above"],
-    answer: "A",
-    explanation: "Official GSSC answer key: option A."
+    answer: "B",
+    explanation: "Official GSSC answer key as revised in the final result of 08.12.2026: option B (provisional key was A)."
   },
   {
     id: 41212, section: "English",

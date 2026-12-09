@@ -264,8 +264,8 @@ var questions = [
     id: 43036, section: "Numerical Ability",
     text: "How many numbers from 101 to 194 will have 9 in their tens place.",
     options: ["4", "5", "6", "7", "None of the above"],
-    answer: "D",
-    explanation: "Official GSSC answer key: option D."
+    answer: "B",
+    explanation: "Official GSSC answer key as revised in the final result of 08.12.2026: option B (provisional key was D)."
   },
   {
     id: 43037, section: "Numerical Ability",

@@ -414,8 +414,8 @@ var questions = [
     id: 42857, section: "Reasoning",
     text: "Study the following arrangement carefully and answer the question carefully. Y 5 S H @ B ~ 6 M &lt; J % E = 2 X &amp; T G ≥ 4 C # $ F &gt; 3<br>If all the consonants are changed to the next letter in the alphabetical series how many vowels are there?",
     options: ["1", "2", "3", "More than 3", "None of the above"],
-    answer: "B",
-    explanation: "Official GSSC answer key: option B."
+    answer: "C",
+    explanation: "Official GSSC answer key as revised in the final result of 08.12.2026: option C (provisional key was B)."
   },
   {
     id: 42858, section: "Reasoning",

@@ -170,8 +170,8 @@ var questions = [
     id: 41423, section: "English",
     text: "Rearrange the parts PQRS to make a meaningful sentence. P: put by the rescue team<br>Q: Inspite of the best efforts<br>R: is deteriorating from bad to worse<br>S: the condition of the flood victims",
     options: ["PSRQ", "PSQR", "QPSR", "QSRP", "None of the above"],
-    answer: "B",
-    explanation: "Official GSSC answer key: option B."
+    answer: "C",
+    explanation: "Official GSSC answer key as revised in the final result of 08.12.2026: option C (provisional key was B)."
   },
   {
     id: 41424, section: "English",

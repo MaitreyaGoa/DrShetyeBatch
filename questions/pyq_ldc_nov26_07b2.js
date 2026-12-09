@@ -114,8 +114,8 @@ var questions = [
     id: 41115, section: "English",
     text: "The police apprehended the accused when he was trying to run away with the valuables of the house.",
     options: ["Verb", "Noun", "Adjective", "Prepositions", "None of the above"],
-    answer: "C",
-    explanation: "Official GSSC answer key: option C."
+    answer: "A",
+    explanation: "Official GSSC answer key as revised in the final result of 08.12.2026: option A (provisional key was C)."
   },
   {
     id: 41116, section: "English",
@@ -370,48 +370,41 @@ var questions = [
   },
   {
     id: 41151, section: "Reasoning",
-    text: "Arrange the following words in a logical sequence.<br>0. Seed<br>1. Farmer<br>2. Cultivation<br>3. Food",
-    options: ["4,2,3,1", "1,2,3,4", "2,1,3,4", "1,3,4,2", "None of the above"],
-    answer: "C",
-    explanation: "Official GSSC answer key: option C."
-  },
-  {
-    id: 41152, section: "Reasoning",
     text: "Complete the series.<br>6,9,12,15,18, ?",
     options: ["20", "21", "22", "24", "None of the above"],
     answer: "B",
     explanation: "Official GSSC answer key: option B."
   },
   {
-    id: 41153, section: "Reasoning",
+    id: 41152, section: "Reasoning",
     text: "Five friends - Alex, Ben, Chloe, David, and Emily - are having a movie night. They are seated in a row of five seats. Here are some clues: • Three members are seated between Chloe and David.<br>• Ben is sitting to the immediate right of Chloe.<br>• Alex is sitting to the immediate right of Emily.<br>In the above seating arrangement which friend occupies the center position in the row?",
     options: ["Chloe", "Ben", "Emily", "Alex", "None of the above"],
     answer: "C",
     explanation: "Official GSSC answer key: option C."
   },
   {
-    id: 41154, section: "Reasoning",
+    id: 41153, section: "Reasoning",
     text: "Solve the following equation: 5(x-2) = 4(x+3)",
     options: ["18", "20", "22", "24", "None of the above"],
     answer: "C",
     explanation: "Official GSSC answer key: option C."
   },
   {
-    id: 41155, section: "Reasoning",
+    id: 41154, section: "Reasoning",
     text: "Find out the relationship between the first two words and choose the missing word from the given alternatives.<br>Soldier Barrack :: Monk ?",
     options: ["Igloo", "Cottage", "Monastery", "Palace", "None of the above"],
     answer: "C",
     explanation: "Official GSSC answer key: option C."
   },
   {
-    id: 41156, section: "Reasoning",
+    id: 41155, section: "Reasoning",
     text: "Study the following arrangement carefully and answer the question carefully. A 9 B @ M J % E X @ D U 4 C # $ F 2 5 ! J<br>How many such vowels are there in the above arrangement each of which is followed by a symbol but preceded by a consonant?",
     options: ["2", "1", "3", "4", "None of the above"],
     answer: "E",
     explanation: "Official GSSC answer key: option E."
   },
   {
-    id: 41157, section: "Reasoning",
+    id: 41156, section: "Reasoning",
     text: "In the given question, a statement is given followed by two course of actions. Identify which of the following course actions follow?<br>Statement: Rates of mental health disorders among youth are increasing. Courses of Action:<br>I. Implement mental health education programs in schools to raise awareness, reduce stigma, and teach coping skills.<br>II. Train educators, parents, and caregivers to recognize signs of mental health issues in youth and provide appropriate support.",
     options: ["Only I follows", "Only II follows", "Either I or II follows", "Both I and II follows", "None of the above"],
     answer: "D",
