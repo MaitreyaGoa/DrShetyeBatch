@@ -2852,8 +2852,10 @@ var STUDY_SUBJECTS = [
 
 // Results section — newest first. Add a new result portal at the top.
 var RESULT_PORTALS = [
+  { group: "GSSC Advt. No. 2 of 2026 · Goa Police", title: "PC Driver (Grade-III) — CBT-II Result & Merit List",
+    desc: "Provisional result of 13 Dec sorted into a merit list · expected UR/OBC/ST/SC/EWS cut-offs for 111 seats · ties · name search · ExcelBicholim students", url: "DRIVERresult.html", style: "red", badge: "New · 15 Dec 2026" },
   { group: "GSSC Advt. No. 3 of 2026 · LDC / JA / DEO / DTP", title: "LDC Final Result & CBT-II Eligibility (8–9 Dec)",
-    desc: "Final CBT-I result · 1,236 called for CBT-II · cut-offs for every list · answer key changes · search your name", url: "LDCresult.html", style: "red", badge: "New · 9 Dec 2026" },
+    desc: "Final CBT-I result · 1,236 called for CBT-II · cut-offs for every list · answer key changes · search your name", url: "LDCresult.html", style: "dark", badge: "9 Dec 2026" },
   { group: "GSSC Advt. No. 2 of 2026 · Goa Police & Forest", title: "CBT-II Eligibility — Goa Police & Forest (final lists)",
     desc: "PC Male · PC Female · PC Armed · Platoon Cdr · Forest Guard · Round Forester · RFO — rank finder, cut-offs, seats · CBT-II 20 Dec", url: "PCcbt2.html", style: "dark", badge: "CBT-II 20 Dec" },
   { group: "GSSC Advt. No. 2 of 2026 · Goa Police, Jail & Forest", title: "CBT-II Eligibility Analyser",
