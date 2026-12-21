@@ -2840,6 +2840,8 @@ var STUDY_SUBJECTS = [
     img: "notes-img/geography-005.webp", desc: "14 chapters · quick facts · 100 one-liners" },
   { id: "traffic",   group: "core",     name: "Traffic Rules",    notes: "traffic",
     img: "notes-img/traffic-005.webp", desc: "Signs, rules of the road, documents, penalties · for PC Driver" },
+  { id: "computer",  group: "core",     name: "Computer Awareness", notes: "computer",
+    img: "notes-img/computer-001.webp", desc: "12 chapters · notes + 179 practice MCQs · LDC / JA / DEO / MTS CBT-II" },
   { id: "maths",     group: "aptitude", name: "Maths",            sheets: "Numerical Ability", tests: "maths",
     vis: "x² + 2x = 15", visBg: "#EAF0FF", visFg: "#1B2A6B", book: "GOA SSC Maths Reference Book", desc: "12 topics · Number system to mensuration" },
   { id: "reasoning", group: "aptitude", name: "Reasoning",        sheets: "Reasoning", tests: "reasoning",

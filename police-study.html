@@ -327,6 +327,7 @@ var SHEETS = window.PS_SHEETS || [];
 var NOTES_META = [
   {id:"history",  ico:"🏰", bg:"linear-gradient(135deg,#FFF4D6,#FFE29A)", title:"General History of Goa", desc:"Prehistory to statehood — dynasties, Portuguese rule, freedom struggle, Liberation and after, with a master timeline."},
   {id:"geography",ico:"🌴", bg:"linear-gradient(135deg,#E3F7E9,#C5EFD2)", title:"General Geography of Goa", desc:"Location, physiography, rivers, climate, soils, forests, wildlife, agriculture, mining, talukas and quick facts."},
+  {id:"computer", ico:"💻", bg:"linear-gradient(135deg,#EAF0FF,#CFDCFF)", title:"Computer Awareness", desc:"Fundamentals, memory, OS, number systems, MS Word, Excel, PowerPoint, Internet, e-mail, cyber security, shortcuts — for LDC / JA / DEO / MTS CBT-II."},
   {id:"traffic",  ico:"🚦", bg:"linear-gradient(135deg,#E0F2FF,#BFE3FF)", title:"Traffic Rules & Vehicle Maintenance", desc:"Road signs, rules of the road, licences & documents, MV Act penalties and engine/chassis maintenance — for PC Driver."}
 ];
 var SUBJ = [["all","All"],["Numerical Ability","🔢 Numerical"],["Reasoning","🧩 Reasoning"],["English","🔤 English"],["Konkani","🅺 Konkani"],["General History of Goa","🏰 History of Goa"]];
@@ -560,7 +561,7 @@ $("#doc").addEventListener("click",function(e){
   var b=e.target.closest(".mo"); if(!b||b.disabled) return;
   var box=b.closest(".mcq"), a=box.getAttribute("data-a"), k=b.getAttribute("data-k");
   Array.prototype.forEach.call(box.querySelectorAll(".mo"),function(o){ o.disabled=true; var kk=o.getAttribute("data-k"); if(kk===a) o.classList.add("right"); else if(kk===k) o.classList.add("wrong"); });
-  var fb=box.querySelector(".mfb"); if(k===a){fb.className="mfb ok";fb.textContent="✓ Correct!";qstat.r++;} else {fb.className="mfb no";fb.textContent="✗ Correct answer: "+a;}
+  var fb=box.querySelector(".mfb"); if(k===a){fb.className="mfb ok";fb.textContent="✓ Correct!";qstat.r++;} else {fb.className="mfb no";fb.textContent="✗ Correct answer: "+a;} var ex=box.getAttribute("data-e"); if(ex) fb.textContent+=" — "+ex;
   qstat.t++; if($("#qsc")){$("#qsc").textContent=qstat.r;$("#qtr").textContent=qstat.t;}
 });
 $("#zoom").addEventListener("click",function(){ this.classList.remove("on"); });
