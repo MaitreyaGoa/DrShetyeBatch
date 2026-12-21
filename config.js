@@ -100,6 +100,51 @@ var MONTHLY_TESTS = [
 // 1a. GSSC TESTS  (Goa State Service Commission — PC / Clerk / Junior posts)
 // ──────────────────────────────────────────────────────────
 var GSSC_TESTS = [
+  // ── NEW 21 Dec 2026 · GSSC Advt 5 & 6 of 2026 — CBT-I mocks (Konkani 10 · English 20 · Numerical 10 · Reasoning 20) + MTS CBT-II ──
+  {
+    id:          "gssc_advt56_cbt1_mock1",
+    title:       "GSSC Advt 5 & 6 CBT-I Mock 1 (MTS · Driver · Sailor · Vet Asst · FSO)",
+    description: "CBT-I for all 28 posts of Advt 5 & 6 of 2026 · Konkani 10 · English 20 · Numerical 10 · Reasoning 20 · 60 Questions · best official PYQs",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    {"Konkani":  10, "English":  20, "Numerical Ability":  10, "Reasoning":  20},
+    questionsFile: "questions/gssc_advt56_cbt1_mock1.js",
+    live:        true
+  },
+  {
+    id:          "gssc_advt56_cbt1_mock2",
+    title:       "GSSC Advt 5 & 6 CBT-I Mock 2 (MTS · Driver · Sailor · Vet Asst · FSO)",
+    description: "CBT-I for all 28 posts of Advt 5 & 6 of 2026 · Konkani 10 · English 20 · Numerical 10 · Reasoning 20 · 60 Questions · best official PYQs",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    {"Konkani":  10, "English":  20, "Numerical Ability":  10, "Reasoning":  20},
+    questionsFile: "questions/gssc_advt56_cbt1_mock2.js",
+    live:        true
+  },
+  {
+    id:          "gssc_advt56_cbt1_mock3",
+    title:       "GSSC Advt 5 & 6 CBT-I Mock 3 (MTS · Driver · Sailor · Vet Asst · FSO)",
+    description: "CBT-I for all 28 posts of Advt 5 & 6 of 2026 · Konkani 10 · English 20 · Numerical 10 · Reasoning 20 · 60 Questions · best official PYQs",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    {"Konkani":  10, "English":  20, "Numerical Ability":  10, "Reasoning":  20},
+    questionsFile: "questions/gssc_advt56_cbt1_mock3.js",
+    live:        true
+  },
+  {
+    id:          "gssc_advt5_mts_cbt2_mock1",
+    title:       "GSSC MTS / Bailiff / Court Master CBT-II Mock 1",
+    description: "Advt 5 of 2026 CBT-II · English 20 · Numerical 10 · Reasoning 10 · Basic Computer Knowledge 20 · 60 Questions",
+    password:    "excelbicholim",
+    duration:    4500,
+    totalMarks:  60,
+    sections:    {"English":  20, "Numerical Ability":  10, "Reasoning":  10, "Computer Knowledge":  20},
+    questionsFile: "questions/gssc_advt5_mts_cbt2_mock1.js",
+    live:        true
+  },
   // ── History of Goa — Full Mock Tests (GSSC CBT-II pattern, 40 Q each) ──
   {
     id:          "goa_history_mock14",
@@ -256,6 +301,28 @@ var GSSC_TESTS = [
     live:        true
   },
   // ── GSSC LDC / JA / DEO CBT-II Mocks — 2026 pattern (English 30 · Numerical 10 · Reasoning 20 · Computer 20) ──
+  {
+    id:          "ldc_cbt2_mock06",
+    title:       "GSSC LDC CBT-II Full Mock Test 6",
+    description: "LDC / Recovery Clerk · Junior Assistant · DEO · DTP CBT-II (3 Jan 2027) · English 30 · Numerical 10 · Reasoning 20 · Computer 20 · 80 Questions · PYQ-based",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    {"English":  30, "Numerical Ability":  10, "Reasoning":  20, "Computer Knowledge":  20},
+    questionsFile: "questions/ldc_cbt2_mock06.js",
+    live:        true
+  },
+  {
+    id:          "ldc_cbt2_mock05",
+    title:       "GSSC LDC CBT-II Full Mock Test 5",
+    description: "LDC / Recovery Clerk · Junior Assistant · DEO · DTP CBT-II (3 Jan 2027) · English 30 · Numerical 10 · Reasoning 20 · Computer 20 · 80 Questions · PYQ-based",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    {"English":  30, "Numerical Ability":  10, "Reasoning":  20, "Computer Knowledge":  20},
+    questionsFile: "questions/ldc_cbt2_mock05.js",
+    live:        true
+  },
   {
     id:          "ldc_cbt2_mock04",
     title:       "GSSC LDC CBT-II Full Mock Test 4",
