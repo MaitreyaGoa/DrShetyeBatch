@@ -2893,6 +2893,11 @@ var ALL_TESTS = (GSSC_TESTS       || [])
 // Older recruitments stay listed below it.
 // ══════════════════════════════════════════════════════════
 var EXAM_GROUPS = [
+  { key: "advt56", body: "GSSC", short: "Advt. 5 & 6/2026 · MTS & others", title: "GSSC Advt. 5 & 6 of 2026 — 708 posts",
+    tag: "GSSC Advt. No. 5 & 6 of 2026 · apply by 4–5 Jan 2027", sub: "MTS (507) · Drivers · Sailor · Milkman · Police Band · Vet. Assistant · Food Safety Officer and more — common CBT-I mocks plus MTS CBT-II with computer.",
+    pattern: "CBT-I: Konkani 10 · English 20 · Numerical Ability 10 · Reasoning 20 — 60 marks · 75 min · Konkani min 4 · no negative marking",
+    from: "GSSC_TESTS", match: /^gssc_advt5/,
+    pyq: /^pyq_ldc_nov26_|^pyq_pol_may26_|^pyq_pc2026$/, study: ["computer", "maths", "reasoning", "english", "konkani"] },
   { key: "cbt2", body: "GSSC", short: "CBT-II · Advt. 2/2026", title: "GSSC CBT-II Mock Series",
     tag: "GSSC Advt. No. 2 of 2026", sub: "Goa Police, Jail, Forest & technical posts — post-wise mocks on the official CBT-II pattern.",
     pattern: "Police Constable pattern: Reasoning 10 · Numerical Ability 10 · English 20 · History of Goa 20 — 60 marks · 75 min · no negative marking",
@@ -2907,13 +2912,13 @@ var EXAM_GROUPS = [
     tag: "GSSC Advt. No. 3 of 2026", sub: "LDC / Recovery Clerk · Junior Assistant · DEO — full mocks on the 2026 CBT-II pattern, now with Computer Proficiency.",
     pattern: "English & Comprehension 30 · Numerical Ability 10 · Reasoning 20 · Basic Computer Proficiency 20 — 80 marks · 100 min · no negative marking",
     from: "GSSC_TESTS", match: /^ldc_cbt2_mock/,
-    pyq: /^pyq_ldc_cbt2_2025$|^pyq_ldc_grpc_cbt2_2026$/, study: ["english", "reasoning", "maths"] },
+    pyq: /^pyq_ldc_cbt2_2025$|^pyq_ldc_grpc_cbt2_2026$/, study: ["computer", "english", "reasoning", "maths"] },
   { key: "ldc", body: "GSSC", short: "CBT-I LDC · Advt. 3/2026", title: "GSSC CBT-I · LDC / Group C",
     tag: "GSSC Advt. No. 3 of 2026", sub: "LDC · DTP Operator · DEO · Junior Assistant — full mocks and sectional sets.",
     from: "GSSC_TESTS", match: /^ldc_mock/, extraFrom: "PART_TESTS", extraMatch: /_ldc/, extraLabel: "Sectional sets",
     pyq: /^pyq_(ldc2025|jan25|jul25a|jul25b|jul25c|grpc2026b|cbt2026|may26a|may26b|lab2026|gssc3)$|^pyq_ldc_/, study: ["maths", "reasoning", "english", "konkani"] },
-  { key: "jso", body: "GPSC", short: "JSO Pre-Screening", title: "GPSC JSO Pre-Screening",
-    tag: "GPSC", sub: "Junior Scale Officer pre-screening — reasoning and English comprehension.",
+  { key: "jso", body: "GPSC", short: "JSO Pre-Screening & Screening", title: "GPSC JSO — Pre-Screening & Screening",
+    tag: "GPSC", sub: "Junior Scale Officer — pre-screening (reasoning + English) and the new Screening Test mock (75 marks: reasoning, English, polity, current affairs, GK).",
     from: "GPSC_TESTS", pyq: /^pyq_gpsc_/, study: ["reasoning", "english"] },
   { key: "gtet", body: "Teacher Eligibility (TET)", short: "GTET · Goa TET", title: "GTET — Goa Teacher Eligibility Test",
     tag: "GBSHSE · GTET January 2027", sub: "Paper I (Classes I–V) and Paper II (Classes VI–VIII) full mocks on the official pattern. Notes, practice and exam guide: excelbicholim.in/tet.html",
