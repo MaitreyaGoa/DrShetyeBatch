@@ -301,28 +301,8 @@ var GSSC_TESTS = [
     live:        true
   },
   // ── GSSC LDC / JA / DEO CBT-II Mocks — 2026 pattern (English 30 · Numerical 10 · Reasoning 20 · Computer 20) ──
-  {
-    id:          "ldc_cbt2_mock06",
-    title:       "GSSC LDC CBT-II Full Mock Test 6",
-    description: "LDC / Recovery Clerk · Junior Assistant · DEO · DTP CBT-II (3 Jan 2027) · English 30 · Numerical 10 · Reasoning 20 · Computer 20 · 80 Questions · PYQ-based",
-    password:    "excelbicholim",
-    duration:    6000,
-    totalMarks:  80,
-    sections:    {"English":  30, "Numerical Ability":  10, "Reasoning":  20, "Computer Knowledge":  20},
-    questionsFile: "questions/ldc_cbt2_mock06.js",
-    live:        true
-  },
-  {
-    id:          "ldc_cbt2_mock05",
-    title:       "GSSC LDC CBT-II Full Mock Test 5",
-    description: "LDC / Recovery Clerk · Junior Assistant · DEO · DTP CBT-II (3 Jan 2027) · English 30 · Numerical 10 · Reasoning 20 · Computer 20 · 80 Questions · PYQ-based",
-    password:    "excelbicholim",
-    duration:    6000,
-    totalMarks:  80,
-    sections:    {"English":  30, "Numerical Ability":  10, "Reasoning":  20, "Computer Knowledge":  20},
-    questionsFile: "questions/ldc_cbt2_mock05.js",
-    live:        true
-  },
+
+
   {
     id:          "ldc_cbt2_mock04",
     title:       "GSSC LDC CBT-II Full Mock Test 4",
@@ -365,6 +345,28 @@ var GSSC_TESTS = [
     totalMarks:  80,
     sections:    { "English": 30, "Numerical Ability": 10, "Reasoning": 20, "Computer Knowledge": 20 },
     questionsFile: "questions/ldc_cbt2_mock01.js",
+    live:        true
+  },
+  {
+    id:          "ldc_cbt2_mock05",
+    title:       "GSSC LDC CBT-II Full Mock Test 5",
+    description: "LDC / Recovery Clerk · Junior Assistant · DEO · DTP CBT-II (3 Jan 2027) · English 30 · Numerical 10 · Reasoning 20 · Computer 20 · 80 Questions · PYQ-based",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    {"English":  30, "Numerical Ability":  10, "Reasoning":  20, "Computer Knowledge":  20},
+    questionsFile: "questions/ldc_cbt2_mock05.js",
+    live:        true
+  },
+  {
+    id:          "ldc_cbt2_mock06",
+    title:       "GSSC LDC CBT-II Full Mock Test 6",
+    description: "LDC / Recovery Clerk · Junior Assistant · DEO · DTP CBT-II (3 Jan 2027) · English 30 · Numerical 10 · Reasoning 20 · Computer 20 · 80 Questions · PYQ-based",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    {"English":  30, "Numerical Ability":  10, "Reasoning":  20, "Computer Knowledge":  20},
+    questionsFile: "questions/ldc_cbt2_mock06.js",
     live:        true
   },
   // ── GSSC LDC / Recovery Clerk CBT-I Mocks (Konkani 10 · English 20 · Reasoning-I 10 · Numerical 10 · Reasoning-II 10) ──
@@ -561,6 +563,19 @@ var GSSC_TESTS = [
     questionsFile: "questions/gssc_cbt2_rfo_mock3.js",
     live:        true
   },
+
+
+  {
+    id:          "gssc_cbt2_rfo_mock4",
+    title:       "CBT 2 RFO Mock 4",
+    description: "CBT-II · Range Forest Officer · Reasoning · Numerical · English · Subject (Forestry & Science) · 80 Questions · No negative marking",
+    password:    "excelbicholim",
+    duration:    6000,
+    totalMarks:  80,
+    sections:    { "Reasoning": 10, "Numerical Ability": 10, "English": 20, "Subject (Forestry & Science)": 40 },
+    questionsFile: "questions/gssc_cbt2_rfo_mock4.js",
+    live:        true
+  },
   {
     id:          "gssc_cbt2_rfo_mock5",
     title:       "CBT 2 RFO Mock 5",
@@ -581,17 +596,6 @@ var GSSC_TESTS = [
     totalMarks:  80,
     sections:    {"Reasoning":  10, "Numerical Ability":  10, "English":  20, "Subject (Forestry & Science)":  40},
     questionsFile: "questions/gssc_cbt2_rfo_mock6.js",
-    live:        true
-  },
-  {
-    id:          "gssc_cbt2_rfo_mock4",
-    title:       "CBT 2 RFO Mock 4",
-    description: "CBT-II · Range Forest Officer · Reasoning · Numerical · English · Subject (Forestry & Science) · 80 Questions · No negative marking",
-    password:    "excelbicholim",
-    duration:    6000,
-    totalMarks:  80,
-    sections:    { "Reasoning": 10, "Numerical Ability": 10, "English": 20, "Subject (Forestry & Science)": 40 },
-    questionsFile: "questions/gssc_cbt2_rfo_mock4.js",
     live:        true
   },
   {
@@ -792,17 +796,7 @@ var GSSC_TESTS = [
 // ──────────────────────────────────────────────────────────
 var GPSC_TESTS = [
   // ── NEW 21 Dec 2026 · JSO Screening Test (CBRT) — next stage after pre-screening · 75 marks · 90 min ──
-  {
-    id:          "gpsc_jso_screening_mock1",
-    title:       "GPSC JSO Screening Test — Mock 1",
-    description: "Junior Scale Officer (GCS) Screening CBRT pattern · Reasoning 25 · English 10 · Polity 10 · Current Affairs 10 · History 5 · Geography 5 · Environment 5 · Sci & Tech 5 · 75 Q · 90 min",
-    password:    "excelbicholim",
-    duration:    5400,
-    totalMarks:  75,
-    sections:    {"Reasoning & Analytical Ability":  25, "English":  10, "Polity & Governance":  10, "Current Affairs":  10, "History & National Movement":  5, "Geography":  5, "Environment & Ecology":  5, "Science & Technology":  5},
-    questionsFile: "questions/gpsc_jso_screening_mock1.js",
-    live:        true
-  },
+
   {
     id:          "fulltest3",
     title:       "JSO Pre-Screening Test 1",
@@ -846,7 +840,19 @@ var GPSC_TESTS = [
     sections:    { "General Intelligence & Reasoning": 50, "English Comprehension": 10 },
     questionsFile: "questions/fulltest7.js",
     live:        true
+  },
+  {
+    id:          "gpsc_jso_screening_mock1",
+    title:       "GPSC JSO Screening Test — Mock 1",
+    description: "Junior Scale Officer (GCS) Screening CBRT pattern · Reasoning 25 · English 10 · Polity 10 · Current Affairs 10 · History 5 · Geography 5 · Environment 5 · Sci & Tech 5 · 75 Q · 90 min",
+    password:    "excelbicholim",
+    duration:    5400,
+    totalMarks:  75,
+    sections:    {"Reasoning & Analytical Ability":  25, "English":  10, "Polity & Governance":  10, "Current Affairs":  10, "History & National Movement":  5, "Geography":  5, "Environment & Ecology":  5, "Science & Technology":  5},
+    questionsFile: "questions/gpsc_jso_screening_mock1.js",
+    live:        true
   }
+
 ];
 
 // Keep FULL_TESTS as combined for backward compatibility
@@ -867,6 +873,7 @@ var PYQ_TESTS = [
     questionsFile: "questions/pyq_gssc1.js",
     live:        true
   },
+
   {
     id:          "pyq_gssc2",
     title:       "Goa Police Constable — PYQ Paper 2",
