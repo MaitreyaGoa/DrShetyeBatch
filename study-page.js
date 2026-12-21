@@ -129,7 +129,10 @@
       h += '<div class="muted">Loading worksheets…</div>';
     } else if (s.notes) {
       h += '<div class="lrow" style="display:block">Each chapter has practice questions inside. Open a chapter and tap <b>“Hide answers — test yourself”</b>.</div>' +
-        '<a class="lrow" href="police-study.html#notes/' + s.notes + '/' + ((window.EBStudy && EBStudy.CHAPTERS[s.notes]) ? EBStudy.CHAPTERS[s.notes] - 1 : 0) + '"><span>Rapid revision — 100 one-liners</span><span class="r muted">Open →</span></a>';
+        (s.notes === "computer"
+          ? '<a class="lrow" href="police-study.html#notes/computer/0"><span>Start with Chapter 1 — 179 MCQs with explanations</span><span class="r muted">Open →</span></a>' +
+            '<a class="lrow" href="police-study.html#notes/computer/10"><span>Keyboard shortcuts — quick revision</span><span class="r muted">Open →</span></a>'
+          : '<a class="lrow" href="police-study.html#notes/' + s.notes + '/' + ((window.EBStudy && EBStudy.CHAPTERS[s.notes]) ? EBStudy.CHAPTERS[s.notes] - 1 : 0) + '"><span>Rapid revision — 100 one-liners</span><span class="r muted">Open →</span></a>');
     } else {
       h += '<div class="muted">Practice sets coming soon.</div>';
     }
@@ -159,7 +162,10 @@
         }).join("");
       } else if (!window.PS_SHEETS) { h += '<div class="muted">Loading…</div>'; any = true; }
     }
-    if (!any) h += '<div class="lrow" style="display:block">Timed questions on this subject are part of the GSSC CBT-II mocks.</div><a class="lrow" href="tests.html#cbt2"><span>Open CBT-II mock tests</span><span class="r muted">→</span></a>';
+    if (!any && s.id === "computer") h += '<div class="lrow" style="display:block">20 computer questions in every LDC / JA / DEO CBT-II mock and the MTS CBT-II mock.</div>' +
+      '<a class="lrow" href="tests.html#ldc2"><span>LDC / JA / DEO CBT-II mocks</span><span class="r muted">→</span></a>' +
+      '<a class="lrow" href="tests.html#advt56"><span>MTS CBT-II mock · Advt 5 & 6 mocks</span><span class="r muted">→</span></a>';
+    else if (!any) h += '<div class="lrow" style="display:block">Timed questions on this subject are part of the GSSC CBT-II mocks.</div><a class="lrow" href="tests.html#cbt2"><span>Open CBT-II mock tests</span><span class="r muted">→</span></a>';
     el.innerHTML = h;
   }
 
