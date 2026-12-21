@@ -240,6 +240,9 @@ table.ct,table.mt{width:100%;border-collapse:collapse;font-size:14px;}
 .grp{margin:16px 0 6px;font-weight:900;color:var(--navy);font-size:15px;}
 .howto{font-size:13.5px;line-height:1.6;color:var(--ink-2);}
 .howto li{margin:4px 0 0 18px;}
+.vd{display:inline-block;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;margin:3px 0;}
+.vd.v0{background:#DCF5E3;color:#156B2D}.vd.v1{background:#FFF1CC;color:#8A5A00}.vd.v2{background:#FFE3C2;color:#A85400}.vd.v3{background:#F0E3F7;color:#6E3D86}.vd.v4{background:#E3ECFF;color:#1E40AF}.vd.v5{background:#EEF0F4;color:#5B6472}
+.vbig{font-size:14px;padding:6px 14px;margin-left:8px;vertical-align:2px}
 </style>
 <main class="wrap">
 <section class="dh">
@@ -271,7 +274,7 @@ table.ct,table.mt{width:100%;border-collapse:collapse;font-size:14px;}
   <div class="srow" id="filt">
     <input id="fq" placeholder="Search in this post" autocomplete="off"/>
     <select id="fc"><option value="">All categories</option><option>UR</option><option>OBC</option><option>ST</option><option>SC</option><option>EWS</option></select>
-    <select id="fs"><option value="">Everyone</option><option value="S">In seats (incl. ties)</option><option value="C">Missed by 1–2</option><option value="P">Can move up (possible)</option><option value="H">◆ Holds a seat in another post</option><option value="M">In 2 or more lists</option><option value="E">ExcelBicholim students</option></select>
+    <select id="fs"><option value="">Everyone</option><option value="S">In seats (incl. ties)</option><option value="C">Missed by 1–2</option><option value="V2">🟠 Missed by 1 · High chance</option><option value="V3">🟣 Missed by 2 · Still a chance</option><option value="P">Can move up (possible)</option><option value="H">◆ Holds a seat in another post</option><option value="M">In 2 or more lists</option><option value="E">ExcelBicholim students</option></select>
   </div>
   <div class="cnt" id="cnt"></div>
   <div class="tw"><table class="mt" id="mt"></table></div>
@@ -287,6 +290,7 @@ table.ct,table.mt{width:100%;border-collapse:collapse;font-size:14px;}
 <section class="dc small">
   <h2>How to read this</h2>
   <ul class="howto">
+    <li><b>Your chance</b>: ✅ Within the seats · 🟡 On the cut-off (tie) · 🟠 Missed by 1 mark, high chance · 🟣 Missed by 2 marks, still a chance · 🔵 Can move up if others leave · Low chance.</li>
     <li><b>Rank</b> is your position among everyone who qualified in that post. <b>Cat rank</b> is your position within your own category.</li>
     <li><b>◆ seat elsewhere</b>: this person is also within the seats of another post. A candidate can join only one post, so if they choose the other one, their seat here goes to the next person.</li>
     <li><b>Can move up</b>: you are outside the seats by <i>N</i> places, and at least <i>N</i> people above you hold a seat in another post. This is the best case. It assumes all of them pick the other post, so treat it as a chance, not a promise.</li>
@@ -325,12 +329,20 @@ $("mode").onclick=function(e){var b=e.target.closest("button");if(!b)return;mode
 ["fq","fc","fs"].forEach(function(id){$(id).oninput=function(){shown=100;draw()}});
 $("more").onclick=function(){shown+=200;draw()};
 function stPill(r){var c=r[5],cls=c==="S"?"S":c==="T"?"T":c==="A"?"A":c==="F"?"F":(r[9]!=null&&r[9]<=2?"C":"N");return '<span class="s '+cls+'">'+esc(r[6])+'</span>'}
+function verdict(r){var c=r[5],st=r[6];
+  if(c==="S")return [0,"✅ Within the seats"];
+  if(c==="T")return [1,"🟡 On the cut-off (tie)"];
+  if(c==="A")return [6,"Absent"];
+  if(c==="F")return [6,st];
+  if(st==="Missed by 1")return [2,"🟠 Missed by 1 mark · High chance"];
+  if(st==="Missed by 2")return [3,"🟣 Missed by 2 marks · Still a chance"];
+  if(r[9]!=null&&r[10]>=r[9])return [4,"🔵 Can move up if others leave"];
+  return [5,"Low chance"];}
+function vdHTML(r,big){var v=verdict(r);return v[0]>5?'':'<span class="vd v'+v[0]+(big?' vbig':'')+'">'+v[1]+'</span>'}
 function chance(r){
-  if(r[5]==="S")return '<span class="ok">Within seats</span>';
-  if(r[5]==="T")return '<span class="ok">At cut-off (tie)</span>';
-  if(r[5]==="A"||r[5]==="F"||r[9]==null)return '';
-  var t=r[10]>=r[9]?'<span class="mb">Can move up</span><br/>':'';
-  return t+'Needs <b>'+r[9]+'</b> above to leave · <b>'+r[10]+'</b> above hold a seat elsewhere';
+  var v=vdHTML(r);
+  if(r[5]==="S"||r[5]==="T"||r[5]==="A"||r[5]==="F"||r[9]==null)return v;
+  return v+'<br/>Needs <b>'+r[9]+'</b> above to leave · <b>'+r[10]+'</b> above hold a seat elsewhere';
 }
 function nameCell(r){var p=P[r[0]],o=others(r),h=r[11];
   var s='<span class="nm">'+esc(p[0])+'</span>'+(p[2]?'<span class="ebb">ExcelBicholim</span>':'')+(h.length?'<span class="mk" title="Holds a seat in another post">◆ seat elsewhere</span>':'');
@@ -355,6 +367,8 @@ function draw(){
     if(q&&pp[0].toLowerCase().indexOf(q)<0&&r[2].indexOf(q)<0)return false;
     if(fs==="S")return r[5]==="S"||r[5]==="T";
     if(fs==="C")return r[5]==="M"&&r[9]!=null&&r[9]>=1&&r[6].indexOf("Missed by")===0&&+r[6].split(" ")[2]<=2;
+    if(fs==="V2")return verdict(r)[0]===2;
+    if(fs==="V3")return verdict(r)[0]===3;
     if(fs==="P")return r[5]==="M"&&r[9]!=null&&r[10]>=r[9];
     if(fs==="H")return r[11].length>0;
     if(fs==="M")return others(r).length>0;
@@ -369,10 +383,10 @@ draw();
 $("q").oninput=function(){var q=this.value.trim().toLowerCase();if(q.length<3){$("res").innerHTML="";return}
   var hit={};R.forEach(function(r){var n=P[r[0]][0].toLowerCase();if(n.indexOf(q)>=0||("gssc022026"+r[2]).indexOf(q)>=0||r[2].indexOf(q)>=0)hit[r[0]]=1});
   var ks=Object.keys(hit).slice(0,25);
-  $("res").innerHTML=ks.length?ks.map(function(k){var pp=P[k];return '<div class="rc"><h4>'+esc(pp[0])+' <span class="pill c-'+(pp[1]==="UR"?"General":pp[1])+'">'+pp[1]+'</span>'+(pp[2]?'<span class="ebb">ExcelBicholim</span>':'')+'</h4><div class="pg">'+byPerson[k].map(function(r){var p=PO[r[1]];var cut=p.cut[pp[1]]!=null&&pp[1]!=="UR"?p.cut[pp[1]]:p.cut.UR;return '<div><b>'+esc(p.short)+'</b> · marks <b>'+(r[3]==null?'Absent':r[3])+'</b>'+(r[4]?' <span class="car">(same sitting)</span>':'')+'<br/>Rank '+(r[7]||'–')+' · cat rank '+(r[8]||'–')+' · cut-off '+(cut==null?'–':cut)+'<br/>'+stPill(r)+'<div class="ch" style="margin-top:4px">'+chance(r)+'</div></div>'}).join("")+'</div></div>'}).join(""):'<div class="empty">No match. Try your surname or application ID.</div>'};
+  $("res").innerHTML=ks.length?ks.map(function(k){var pp=P[k];return '<div class="rc"><h4>'+esc(pp[0])+' <span class="pill c-'+(pp[1]==="UR"?"General":pp[1])+'">'+pp[1]+'</span>'+(pp[2]?'<span class="ebb">ExcelBicholim</span>':'')+(function(){var b=byPerson[k].slice().sort(function(a,c){return verdict(a)[0]-verdict(c)[0]})[0];return vdHTML(b,true)})()+'</h4><div class="pg">'+byPerson[k].map(function(r){var p=PO[r[1]];var cut=p.cut[pp[1]]!=null&&pp[1]!=="UR"?p.cut[pp[1]]:p.cut.UR;return '<div><b>'+esc(p.short)+'</b> · marks <b>'+(r[3]==null?'Absent':r[3])+'</b>'+(r[4]?' <span class="car">(same sitting)</span>':'')+'<br/>Rank '+(r[7]||'–')+' · cat rank '+(r[8]||'–')+' · cut-off '+(cut==null?'–':cut)+'<div class="ch" style="margin-top:4px">'+chance(r)+'</div></div>'}).join("")+'</div></div>'}).join(""):'<div class="empty">No match. Try your surname or application ID.</div>'};
 // EB table
 var eb=Object.keys(byPerson).filter(function(k){return P[k][2]}).map(function(k){var L=byPerson[k];var best=L.reduce(function(a,r){var g=(r[5]==="S"||r[5]==="T")?0:(r[9]==null?999:r[9]);return Math.min(a,g)},999);return {k:k,L:L,best:best,mx:Math.max.apply(null,L.map(function(r){return r[3]||0}))}}).sort(function(a,b){return a.best-b.best||b.mx-a.mx});
-$("ebt").innerHTML='<tr><th>#</th><th>Name</th><th>Cat</th><th>Posts: marks · status</th></tr>'+eb.map(function(e,i){var pp=P[e.k];return '<tr><td>'+(i+1)+'</td><td class="nm">'+esc(pp[0])+'</td><td>'+pp[1]+'</td><td>'+e.L.map(function(r){return '<div style="margin:2px 0"><b>'+esc(PO[r[1]].short)+'</b> '+(r[3]==null?'Absent':r[3])+' · '+stPill(r)+(r[5]==="M"&&r[10]>=r[9]?' <span class="s C">can move up</span>':'')+'</div>'}).join("")+'</td></tr>'}).join("");
+$("ebt").innerHTML='<tr><th>#</th><th>Name</th><th>Cat</th><th>Posts: marks · status</th></tr>'+eb.map(function(e,i){var pp=P[e.k];return '<tr><td>'+(i+1)+'</td><td class="nm">'+esc(pp[0])+'</td><td>'+pp[1]+'</td><td>'+e.L.map(function(r){return '<div style="margin:2px 0"><b>'+esc(PO[r[1]].short)+'</b> '+(r[3]==null?'Absent':r[3])+' · '+vdHTML(r)+'</div>'}).join("")+'</td></tr>'}).join("");
 })();
 </script>
 </body>
